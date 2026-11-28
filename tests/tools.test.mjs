@@ -326,3 +326,37 @@ test('tools overview: one link each to the two paid products, inside <main> (A-3
     assert.doesNotMatch(tag, /target=/, `${url}: no new tab`);
   }
 });
+
+// A-506 (28.11., Paul R-2974): the two caption tools sell the Caption Style Pack, the slowed
+// maker links WordCaps Studio directly; the plan generator has a share image.
+const BUY_A506 = {
+  'subtitle-converter': 'https://volkster45.gumroad.com/l/tahnup?ref=subtitle-converter',
+  'safe-zone-checker': 'https://volkster45.gumroad.com/l/tahnup?ref=safe-zone-checker',
+  'slowed-reverb': 'https://volkster45.gumroad.com/l/ekgiuk?ref=slowed-reverb',
+};
+test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
+  for (const [slug, url] of Object.entries(BUY_A506)) {
+    const html = read('tools', slug, 'index.html');
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    assert.equal(main.split(`href="${url}"`).length - 1, 1, `${slug}: expected exactly one link to ${url} inside <main>`);
+    const at = main.indexOf(`href="${url}"`);
+    const tag = main.slice(main.lastIndexOf('<a ', at), main.indexOf('>', at) + 1);
+    assert.match(tag, /rel="noopener"/, `${slug}: buy link needs rel="noopener"`);
+    assert.doesNotMatch(tag, /target=/, `${slug}: no new tab`);
+    if (slug !== 'slowed-reverb') assert.match(html, /\.buy\{/, `${slug}: .buy style missing`); // slowed: button in the existing banner
+  }
+});
+
+test('plan generator: og:image is a 1200x630 JPEG that exists, large twitter card (A-506)', () => {
+  const html = read('tools', 'workout-plan-generator', 'index.html');
+  assert.ok(html.includes('<meta property="og:image" content="https://paulvolk-mac.github.io/wordcaps/tools/workout-plan-generator/og.jpg">'), 'og:image tag');
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter card');
+  const buf = readFileSync(join(ROOT, 'tools', 'workout-plan-generator', 'og.jpg'));
+  let i = 2, size = null;
+  while (i < buf.length - 9) {
+    const m = buf[i + 1];
+    if (m >= 0xc0 && m <= 0xc3) { size = [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)]; break; }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  assert.deepEqual(size, [1200, 630]);
+});
