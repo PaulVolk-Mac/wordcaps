@@ -347,12 +347,12 @@ test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
   }
 });
 
-// A-585 (29.11.): the three tool pages without a product box get one below the tool.
+// A-585 (29.11.): the protein calculator and the teleprompter get a product box below the tool.
+// The Pomodoro page stays without one - no product fits it (Paul 29.11.).
 // utm_source=tool_<slug>; the Gumroad connector only reports `referrer`, so Gumroad links carry both (A-519).
 const BUY_A585 = {
   'protein-cost-calculator': 'https://volkster45.gumroad.com/l/ogtgbq',
   'teleprompter': 'https://volkster45.gumroad.com/l/ekgiuk', // swap to WordCaps 2 (ofhrrc) once it is published
-  'pomodoro-noise': 'https://jaulana.itch.io/sleep-ambience-loops',
 };
 test('tool pages: A-585 product box below the tool, tracked per tool, one per page', () => {
   for (const [slug, product] of Object.entries(BUY_A585)) {
@@ -378,6 +378,11 @@ test('tool pages: A-585 product box below the tool, tracked per tool, one per pa
     assert.match(html, /\.buy\{/, `${slug}: .buy style missing`);
     assert.doesNotMatch(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: WordCaps 2 is unpublished, no link yet`);
   }
+});
+
+test('pomodoro page: no product box and no shop link (Paul 29.11.)', () => {
+  const html = read('tools', 'pomodoro-noise', 'index.html');
+  assert.doesNotMatch(html, /class="buy"|gumroad\.com\/l\/|itch\.io\/sleep-ambience-loops/);
 });
 
 test('plan generator: og:image is a 1200x630 JPEG that exists, large twitter card (A-506)', () => {
