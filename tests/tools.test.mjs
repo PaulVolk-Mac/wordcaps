@@ -347,6 +347,39 @@ test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
   }
 });
 
+// A-585 (29.11.): the three tool pages without a product box get one below the tool.
+// utm_source=tool_<slug>; the Gumroad connector only reports `referrer`, so Gumroad links carry both (A-519).
+const BUY_A585 = {
+  'protein-cost-calculator': 'https://volkster45.gumroad.com/l/ogtgbq',
+  'teleprompter': 'https://volkster45.gumroad.com/l/ekgiuk', // swap to WordCaps 2 (ofhrrc) once it is published
+  'pomodoro-noise': 'https://jaulana.itch.io/sleep-ambience-loops',
+};
+test('tool pages: A-585 product box below the tool, tracked per tool, one per page', () => {
+  for (const [slug, product] of Object.entries(BUY_A585)) {
+    const html = read('tools', slug, 'index.html');
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    assert.equal(main.split('<div class="buy">').length - 1, 1, `${slug}: expected exactly one product box`);
+    const at = main.indexOf('<div class="buy">');
+    assert.ok(at > main.lastIndexOf('</section>'), `${slug}: box must come after the tool`);
+    assert.ok(at < main.indexOf('<details'), `${slug}: box must come before the explanations`);
+    const box = main.slice(at, main.indexOf('</div>', at));
+    const links = [...box.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]);
+    assert.equal(links.length, 1, `${slug}: exactly one link in the box`);
+    assert.match(links[0], /rel="noopener"/, `${slug}: needs rel="noopener"`);
+    assert.doesNotMatch(links[0], /target=/, `${slug}: no new tab`);
+    const url = new URL(links[0].match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
+    assert.equal(url.origin + url.pathname, product, `${slug}: wrong product`);
+    assert.equal(url.searchParams.get('utm_source'), `tool_${slug}`);
+    if (url.hostname.endsWith('gumroad.com')) {
+      assert.equal(url.searchParams.get('utm_medium'), 'box');
+      assert.equal(url.searchParams.get('utm_campaign'), 'bruecke');
+      assert.equal(url.searchParams.get('referrer'), `https://tool-${slug}-box.bruecke.invalid`);
+    }
+    assert.match(html, /\.buy\{/, `${slug}: .buy style missing`);
+    assert.doesNotMatch(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: WordCaps 2 is unpublished, no link yet`);
+  }
+});
+
 test('plan generator: og:image is a 1200x630 JPEG that exists, large twitter card (A-506)', () => {
   const html = read('tools', 'workout-plan-generator', 'index.html');
   assert.ok(html.includes('<meta property="og:image" content="https://paulvolk-mac.github.io/wordcaps/tools/workout-plan-generator/og.jpg">'), 'og:image tag');
