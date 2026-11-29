@@ -154,6 +154,7 @@ main.v5{max-width:1040px;margin:0 auto;padding:6px 20px 28px}
 .v5 input:not([type=range]):not([type=checkbox]),.v5 textarea,.v5 select{background:var(--panel)!important;color:var(--fg)!important;border:1px solid var(--line2)!important;border-radius:8px}
 .v5 input::placeholder,.v5 textarea::placeholder{color:var(--dim)}
 .v5 details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:0}
+.v5 .buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:16px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.v5 .buy p{margin:0;flex:1 1 240px;font-size:14px;color:var(--mut)}.v5 .buy p b{color:var(--fg)}.v5 .buy a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}.v5 .buy a:hover{background:var(--soft)}
 .v5 .note{font-size:13.5px;margin:18px 0 0}.v5 .note a{color:var(--fg);text-decoration:underline}
 footer{max-width:1040px!important;padding:18px 20px 28px!important}
 @media(max-width:820px){.v5 .grid{grid-template-columns:1fr}}
@@ -198,6 +199,7 @@ footer{max-width:1040px!important;padding:18px 20px 28px!important}
 <div id="day">I want <input type="number" id="target" min="1" max="500" step="1" inputmode="numeric"> g protein a day → <span id="dayOut"></span></div>
 </section>
 </div>
+<div class="buy"><p><b>Protein sorted &ndash; and the training?</b> The Workout Planner &amp; Tracker (Excel / Google Sheets) logs every set and shows your next target per exercise.</p><a href="https://volkster45.gumroad.com/l/ogtgbq?utm_source=tool_protein-cost-calculator&amp;utm_medium=box&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Ftool-protein-cost-calculator-box.bruecke.invalid" rel="noopener">See the tracker</a></div>
 <details style="margin-top:16px"><summary>How it is calculated</summary>
 <p><b>Protein in the pack</b> = pack size × protein per 100 g ÷ 100.<br><b>Cost per 100 g protein</b> = price ÷ protein in the pack × 100 (lower is better).<br><b>Protein per €/$</b> = protein in the pack ÷ price (higher is better).<br><b>kcal per g protein</b> = kcal per 100 g ÷ protein per 100 g – handy when you cut: lower means leaner protein.</p>
 <p><b>Label says “per bar” or “per serving”?</b> Protein per 100 g = protein per bar ÷ bar weight × 100 (a 60 g bar with 20 g protein = 33 per 100 g). For dry foods (lentils, oats, rice) use the dry values from the pack.</p>
