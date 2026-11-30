@@ -27,10 +27,10 @@ test('page does not claim Studio-only features for WordCaps 2', () => {
   assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically|Spanish, French, Italian/i);
 });
 
-test('ekgiuk appears only in the earlier-version footnote', () => {
-  assert.ok(footnote.includes('https://volkster45.gumroad.com/l/ekgiuk'));
+test('earlier-version footnote keeps Studio on itch.io, its Gumroad link is WordCaps 2', () => {
+  assert.ok(footnote.includes('https://volkster45.gumroad.com/l/ofhrrc'));
   assert.ok(footnote.includes('https://jaulana.itch.io/wordcaps'));
-  assert.equal(html.split('gumroad.com/l/ekgiuk').length - 1, 1);
+  assert.equal(html.split('gumroad.com/l/ekgiuk').length - 1, 0);
 });
 
 test('JSON-LD SoftwareApplication is WordCaps 2 at 16.49 USD', () => {

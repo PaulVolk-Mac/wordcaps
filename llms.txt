@@ -16,7 +16,7 @@ Key facts:
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
 - Good fit for: creators who want word-by-word auto captions offline on Windows, without a subscription and without uploading the video.
 - Not a fit for: Mac/mobile users, people who need a full video editor, batch captioning, or languages other than German and English.
-- Earlier version: WordCaps Studio is a separate, earlier app (itch.io and the previous Gumroad page). It is not WordCaps 2.
+- Earlier version: WordCaps Studio is a separate, earlier app (itch.io). It is not WordCaps 2.
 
 ## Pages
 - [Home and FAQ](https://paulvolk-mac.github.io/wordcaps/): features, comparison, FAQ for WordCaps 2
