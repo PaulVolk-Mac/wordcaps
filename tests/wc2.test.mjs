@@ -56,3 +56,8 @@ test('a second ofhrrc buy button sits directly after the demo clip', () => {
   assert.equal([...hero.matchAll(/Get WordCaps 2 – \$16\.49 once/g)].length, 2);
   assert.ok(!media.includes('ekgiuk'));
 });
+
+test('demo caption names the synthetic voice and does not say Real before/after', () => {
+  assert.equal(html.includes('Real before/after'), false);
+  assert.equal([...html.matchAll(/Demo clip \(synthetic voice\), captioned offline with WordCaps 2\./g)].length, 2);
+});
