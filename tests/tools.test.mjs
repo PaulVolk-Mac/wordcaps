@@ -278,10 +278,14 @@ test('home page links the tools overview and every live tool (crawl path for sea
   for (const t of live) assert.ok(hrefs.includes(`tools/${t.slug}/`), `home links tools/${t.slug}/`);
 });
 
+// A-633: the Gumroad connector only reports `referrer`; a bare ?ref= is invisible to the measurement.
+const tracked = (product, slug) => `https://volkster45.gumroad.com/l/${product}?utm_source=tool_${slug}&amp;utm_medium=box`
+  + `&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Ftool-${slug}-box.bruecke.invalid`;
+
 // A-217 (20.11.): every free tool with a matching paid product shows one plain link to it
 // (buyer path from tool traffic; before this only the plan generator had one).
 const BUY = {
-  'hiit-timer': 'https://volkster45.gumroad.com/l/ogtgbq?ref=hiit-timer',
+  'hiit-timer': tracked('ogtgbq', 'hiit-timer'),
   'noise-machine': 'https://jaulana.itch.io/sleep-ambience-loops',
 };
 test('tool pages: buy link to the matching paid product, inside <main>, opens normally (A-217)', () => {
@@ -317,7 +321,7 @@ test('guides: a page that links the itch.io shop also links the Gumroad shop (A-
 test('tools overview: one link each to the two paid products, inside <main> (A-332)', () => {
   const html = read('tools', 'index.html');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  for (const url of ['https://volkster45.gumroad.com/l/ogtgbq?ref=tools', 'https://jaulana.itch.io/sleep-ambience-loops']) {
+  for (const url of [tracked('ogtgbq', 'overview'), 'https://jaulana.itch.io/sleep-ambience-loops']) {
     const hits = main.split(`href="${url}"`).length - 1;
     assert.equal(hits, 1, `tools overview: expected exactly one link to ${url}`);
     const at = main.indexOf(`href="${url}"`);
@@ -330,9 +334,9 @@ test('tools overview: one link each to the two paid products, inside <main> (A-3
 // A-506 (28.11., Paul R-2974): the two caption tools sell the Caption Style Pack, the slowed
 // maker links WordCaps Studio directly; the plan generator has a share image.
 const BUY_A506 = {
-  'subtitle-converter': 'https://volkster45.gumroad.com/l/tahnup?ref=subtitle-converter',
-  'safe-zone-checker': 'https://volkster45.gumroad.com/l/tahnup?ref=safe-zone-checker',
-  'slowed-reverb': 'https://volkster45.gumroad.com/l/ekgiuk?ref=slowed-reverb',
+  'subtitle-converter': tracked('tahnup', 'subtitle-converter'),
+  'safe-zone-checker': tracked('tahnup', 'safe-zone-checker'),
+  'slowed-reverb': tracked('ekgiuk', 'slowed-reverb'),
 };
 test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
   for (const [slug, url] of Object.entries(BUY_A506)) {
@@ -397,4 +401,22 @@ test('plan generator: og:image is a 1200x630 JPEG that exists, large twitter car
     i += 2 + buf.readUInt16BE(i + 2);
   }
   assert.deepEqual(size, [1200, 630]);
+});
+
+test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
+  const pages = [['overview', ['tools', 'index.html']], ...readdirSync(join(ROOT, 'tools'), { withFileTypes: true })
+    .filter((d) => d.isDirectory()).map((d) => [d.name, ['tools', d.name, 'index.html']])];
+  const found = [];
+  for (const [slug, path] of pages) {
+    for (const m of read(...path).matchAll(/href="(https:\/\/volkster45\.gumroad\.com\/l\/[^"]*)"/g)) {
+      const url = new URL(m[1].replaceAll('&amp;', '&'));
+      assert.equal(url.searchParams.get('referrer'), `https://tool-${slug}-box.bruecke.invalid`, `${slug}: link without referrer tag`);
+      assert.equal(url.searchParams.get('utm_source'), `tool_${slug}`, slug);
+      assert.equal(url.searchParams.get('utm_medium'), 'box', slug);
+      assert.equal(url.searchParams.get('utm_campaign'), 'bruecke', slug);
+      found.push(slug);
+    }
+  }
+  assert.deepEqual(found.sort(), ['hiit-timer', 'overview', 'protein-cost-calculator', 'safe-zone-checker',
+    'slowed-reverb', 'subtitle-converter', 'teleprompter', 'workout-plan-generator']);
 });
