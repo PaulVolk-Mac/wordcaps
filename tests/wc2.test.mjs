@@ -26,9 +26,10 @@ test('box promises nothing the shop page does not: no karaoke, no struck price, 
   assert.doesNotMatch(box, /karaoke|<s>|<del>|line-through|free trial|try .{0,20}free|CYBERMONDAY|€/i);
 });
 
-test('WordCaps Studio buttons stay unchanged', () => {
-  assert.ok(html.includes('<a class="cta" id="get" href="https://jaulana.itch.io/wordcaps">Get WordCaps Studio – €4.99 once</a>'));
-  assert.ok(html.includes('href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad</a>'));
+// Labels carry the shop's own currency since A-624 (itch.io charges USD, Gumroad EUR); links stay.
+test('WordCaps Studio buttons keep their links', () => {
+  assert.ok(html.includes('<a class="cta" id="get" href="https://jaulana.itch.io/wordcaps">Get WordCaps Studio – $4.99 once</a>'));
+  assert.ok(html.includes('href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad – €4.99</a>'));
 });
 
 test('mobile: wide tables scroll inside their own box instead of widening the page', () => {

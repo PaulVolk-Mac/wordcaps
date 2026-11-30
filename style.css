@@ -45,3 +45,4 @@ code{font-family:Consolas,Menlo,monospace;font-size:.92em;color:#e6edf6}
 th[scope=row]{background:transparent;font-weight:inherit}
 #wordcaps2{padding:6px 22px 24px;margin-bottom:10px;color:var(--text)}
 #wordcaps2 h2{margin:14px 0 6px}
+.hero p.buyfacts{font-size:.92em;color:var(--muted);margin:14px 0 0;max-width:36em}
