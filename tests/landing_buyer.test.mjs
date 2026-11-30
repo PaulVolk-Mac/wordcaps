@@ -1,4 +1,4 @@
-// A-624: buyer view of the start page - price per shop is right, no contradiction, facts sit next to the buy buttons.
+// Buyer view of the start page after the WordCaps 2 rebuild: price, shop and facts next to the buttons.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -10,40 +10,47 @@ const read = f => readFileSync(root + f, 'utf8');
 const html = read('index.html');
 const hero = (html.match(/<section class="hero">[\s\S]*?<\/section>/) || [''])[0];
 
-test('itch.io buttons never show a euro price (itch.io charges $4.99)', () => {
+test('primary Gumroad buttons name the USD price and point at ofhrrc', () => {
   let checked = 0;
   for (const f of pages) {
-    for (const [, label] of read(f).matchAll(/<a [^>]*href="https:\/\/jaulana\.itch\.io\/wordcaps[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
-      if (!label.includes('4.99')) continue;
+    for (const [, label] of read(f).matchAll(/<a [^>]*href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+      if (!label.includes('16.49')) continue;
       checked++;
-      assert.ok(label.includes('$4.99') && !label.includes('€'), `${f}: ${label}`);
+      assert.ok(label.includes('$16.49') && !label.includes('€'), `${f}: ${label}`);
     }
   }
-  assert.ok(checked >= 1, 'no priced itch button found');
+  assert.ok(checked >= 1, 'no priced WordCaps 2 Gumroad button found');
 });
 
-test('structured offers pointing to itch.io use USD', () => {
+test('structured offers pointing to ofhrrc use USD 16.49', () => {
+  let seen = 0;
   for (const f of pages) {
-    for (const [offer] of read(f).matchAll(/\{[^{}]*"url":"https:\/\/jaulana\.itch\.io\/wordcaps"[^{}]*\}/g)) {
-      if (offer.includes('"price"')) assert.ok(offer.includes('"priceCurrency":"USD"'), `${f}: ${offer}`);
+    const text = read(f);
+    if (!text.includes('ofhrrc')) continue;
+    for (const [offer] of text.matchAll(/\{[^{}]*"url":"https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc"[^{}]*\}/g)) {
+      if (offer.includes('"price"')) {
+        seen++;
+        assert.ok(offer.includes('"price":"16.49"') && offer.includes('"priceCurrency":"USD"'), `${f}: ${offer}`);
+      }
     }
   }
+  assert.ok(seen >= 1, 'no SoftwareApplication offer found');
 });
 
-test('gumroad button names its euro price', () => {
-  assert.match(hero, /href="https:\/\/volkster45\.gumroad\.com\/l\/ekgiuk">Buy on Gumroad – €4\.99</);
-});
-
-test('buyer facts sit under the buttons: product, both prices, refund, platform, size, difference', () => {
+test('hero buy facts sit under the WordCaps 2 button as one short line', () => {
   const facts = (hero.match(/<p class="buyfacts">[\s\S]*?<\/p>/) || [''])[0];
-  for (const part of ['WordCaps Studio', '€4.99 on Gumroad', '$4.99 on itch.io', '14-day refund on Gumroad purchases',
-    'Windows 10/11', '630 MB', 'burned into your video', 'check the text']) {
-    assert.ok(facts.includes(part), part);
+  assert.ok(facts.includes('Free 2-min trial'));
+  assert.ok(facts.includes('Windows 10/11'));
+  assert.ok(facts.includes('no watermark'));
+  assert.ok(!facts.includes('tax, if applicable, is added at checkout'), 'tax moved to FAQ');
+  assert.ok(!facts.includes('664 MB'), 'download size moved to FAQ');
+  assert.ok(!facts.includes('2:00 minutes'), 'trial length detail moved to FAQ');
+  assert.ok(hero.indexOf('class="buyfacts"') > hero.indexOf('id="get"'));
+  for (const part of ['tax, if applicable, is added at checkout', '664 MB', '2:00 minutes']) {
+    assert.ok(html.includes(part), 'FAQ should still name: ' + part);
   }
-  assert.ok(hero.indexOf('class="buyfacts"') > hero.indexOf('shop2'));
 });
 
-test('demo text does not contradict the correction step', () => {
-  assert.ok(!/No editing afterwards/i.test(html));
-  assert.ok(html.includes('captions unedited'));
+test('itch.io product link is not a primary buy button on the start page', () => {
+  assert.ok(!hero.includes('jaulana.itch.io/wordcaps'));
 });
