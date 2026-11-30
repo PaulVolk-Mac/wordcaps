@@ -1,38 +1,64 @@
-// WordCaps 2 box on the start page: own product, correct link and price, no mix-up with WordCaps Studio.
+// WordCaps 2 is the main product on the start page: correct link and price, Studio only as a footnote.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
-const box = (html.match(/<section id="wordcaps2"[\s\S]*?<\/section>/) || [''])[0];
 const BUY = 'https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid';
+const hero = (html.match(/<section class="hero">[\s\S]*?<\/section>/) || [''])[0];
+const footnote = (html.match(/<section class="altnote" id="studio"[\s\S]*?<\/section>/) || [''])[0];
 
-test('start page has exactly one WordCaps 2 box, between hero and demos', () => {
-  assert.equal(html.split('<section id="wordcaps2"').length - 1, 1);
-  const at = html.indexOf('<section id="wordcaps2"');
-  assert.ok(at > html.indexOf('<section class="hero">') && at < html.indexOf('<section id="demos">'));
+test('primary buy buttons go to ofhrrc and name $16.49', () => {
+  assert.ok(hero.includes(`href="${BUY}"`), 'hero buy link');
+  assert.ok(hero.includes('Get WordCaps 2 – $16.49 once'));
+  assert.ok(!hero.includes('ekgiuk'), 'no Studio Gumroad link in the hero');
+  assert.ok(!hero.includes('jaulana.itch.io/wordcaps'), 'no Studio itch buy button in the hero');
 });
 
-test('box links ofhrrc with referrer, names price, languages and own-product label', () => {
-  assert.ok(box.includes(`href="${BUY}"`), 'buy link');
-  for (const part of ['WordCaps 2', '$16.49', 'English and German', 'Windows 10/11', '(Ad, own product)', 'separate product']) {
-    assert.ok(box.includes(part), part);
+test('page names WordCaps 2, price, languages and Windows', () => {
+  for (const part of ['WordCaps 2', '$16.49', 'German and English', 'Windows 10/11']) {
+    assert.ok(html.includes(part), part);
   }
 });
 
-test('box promises nothing the shop page does not: no karaoke, no struck price, no free trial, no code', () => {
-  assert.ok(box.length > 0);
-  assert.doesNotMatch(box, /karaoke|<s>|<del>|line-through|free trial|try .{0,20}free|CYBERMONDAY|€/i);
+test('page does not claim Studio-only features for WordCaps 2', () => {
+  const body = html.replace(footnote, '');
+  assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically|Spanish, French, Italian/i);
 });
 
-// Labels carry the shop's own currency since A-624 (itch.io charges USD, Gumroad EUR); links stay.
-test('WordCaps Studio buttons keep their links', () => {
-  assert.ok(html.includes('<a class="cta" id="get" href="https://jaulana.itch.io/wordcaps">Get WordCaps Studio – $4.99 once</a>'));
-  assert.ok(html.includes('href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad – €4.99</a>'));
+test('ekgiuk appears only in the earlier-version footnote', () => {
+  assert.ok(footnote.includes('https://volkster45.gumroad.com/l/ekgiuk'));
+  assert.ok(footnote.includes('https://jaulana.itch.io/wordcaps'));
+  assert.equal(html.split('gumroad.com/l/ekgiuk').length - 1, 1);
+});
+
+test('JSON-LD SoftwareApplication is WordCaps 2 at 16.49 USD', () => {
+  assert.match(html, /"@type":"SoftwareApplication"/);
+  assert.match(html, /"name":"WordCaps 2"/);
+  assert.match(html, /"price":"16.49"/);
+  assert.match(html, /"priceCurrency":"USD"/);
+  assert.match(html, /"url":"https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc"/);
 });
 
 test('mobile: wide tables scroll inside their own box instead of widening the page', () => {
   const css = readFileSync(fileURLToPath(new URL('../style.css', import.meta.url)), 'utf8');
   assert.match(css, /@media\(max-width:800px\)\{[^\n]*\btable\{display:block;overflow-x:auto\}/);
+});
+
+test('a second ofhrrc buy button sits directly after the demo clip', () => {
+  const media = (html.match(/<div class="hero-media">[\s\S]*?<\/div>/) || [''])[0];
+  assert.ok(media.includes('demo_wc2_flow_v4c.mp4'), 'demo in hero-media');
+  assert.ok(media.includes('cta-after-demo'), 'after-demo row');
+  assert.ok(media.includes(`href="${BUY}"`), 'same ofhrrc link as the first button');
+  assert.ok(media.includes('Get WordCaps 2 – $16.49 once'));
+  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_flow_v4c.mp4'), 'button comes after the video');
+  assert.equal([...hero.matchAll(/Get WordCaps 2 – \$16\.49 once/g)].length, 2);
+  assert.ok(!media.includes('ekgiuk'));
+});
+
+test('demo caption names the real German voice and does not say synthetic or Real before/after', () => {
+  assert.equal(html.includes('Real before/after'), false);
+  assert.equal(html.includes('synthetic'), false);
+  assert.equal([...html.matchAll(/Demo clip \(real voice, German\), captioned offline with WordCaps 2\./g)].length, 2);
 });

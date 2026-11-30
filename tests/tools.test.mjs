@@ -306,7 +306,7 @@ test('tool pages: buy link to the matching paid product, inside <main>, opens no
 // (2) The tools overview names the two paid products that match its fitness and audio tools.
 test('guides: a page that links the itch.io shop also links the Gumroad shop (A-332)', () => {
   const ITCH = 'href="https://jaulana.itch.io/wordcaps';
-  const GUM = 'href="https://volkster45.gumroad.com/l/ekgiuk';
+  const GUM = 'href="https://volkster45.gumroad.com/l/ofhrrc';
   const guides = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
   let checked = 0;
   for (const f of guides) {
@@ -336,7 +336,7 @@ test('tools overview: one link each to the two paid products, inside <main> (A-3
 const BUY_A506 = {
   'subtitle-converter': tracked('tahnup', 'subtitle-converter'),
   'safe-zone-checker': tracked('tahnup', 'safe-zone-checker'),
-  'slowed-reverb': tracked('ekgiuk', 'slowed-reverb'),
+  'slowed-reverb': tracked('ofhrrc', 'slowed-reverb'),
 };
 test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
   for (const [slug, url] of Object.entries(BUY_A506)) {
@@ -356,7 +356,7 @@ test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
 // utm_source=tool_<slug>; the Gumroad connector only reports `referrer`, so Gumroad links carry both (A-519).
 const BUY_A585 = {
   'protein-cost-calculator': 'https://volkster45.gumroad.com/l/ogtgbq',
-  'teleprompter': 'https://volkster45.gumroad.com/l/ekgiuk', // swap to WordCaps 2 (ofhrrc) once it is published
+  'teleprompter': 'https://volkster45.gumroad.com/l/ofhrrc',
 };
 test('tool pages: A-585 product box below the tool, tracked per tool, one per page', () => {
   for (const [slug, product] of Object.entries(BUY_A585)) {
@@ -380,7 +380,11 @@ test('tool pages: A-585 product box below the tool, tracked per tool, one per pa
       assert.equal(url.searchParams.get('referrer'), `https://tool-${slug}-box.bruecke.invalid`);
     }
     assert.match(html, /\.buy\{/, `${slug}: .buy style missing`);
-    assert.doesNotMatch(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: WordCaps 2 is unpublished, no link yet`);
+    if (slug === 'teleprompter') {
+      assert.match(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: WordCaps 2 buy link missing`);
+    } else {
+      assert.doesNotMatch(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: unexpected WordCaps 2 link`);
+    }
   }
 });
 

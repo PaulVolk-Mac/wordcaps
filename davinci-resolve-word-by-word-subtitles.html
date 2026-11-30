@@ -12,19 +12,19 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HowTo","name":"Add word-by-word subtitles to a video in the free version of DaVinci Resolve","totalTime":"PT5M",
  "step":[{"@type":"HowToStep","name":"Export the audio or the edit","text":"Export the finished edit (or just its audio) from DaVinci Resolve."},
- {"@type":"HowToStep","name":"Create word timestamps","text":"Let a speech model such as Whisper (built into WordCaps Studio) create a subtitle file with one word or a few words per entry."},
- {"@type":"HowToStep","name":"Import the SRT","text":"In DaVinci Resolve, use File > Import > Subtitle and drag the SRT onto a subtitle track, or burn the captions straight into the MP4 with WordCaps Studio."},
+ {"@type":"HowToStep","name":"Create word timestamps","text":"Let a speech model such as Whisper (built into WordCaps 2) create a subtitle file with one word or a few words per entry."},
+ {"@type":"HowToStep","name":"Import the SRT","text":"In DaVinci Resolve, use File > Import > Subtitle and drag the SRT onto a subtitle track, or burn the captions straight into the MP4 with WordCaps 2."},
  {"@type":"HowToStep","name":"Style and render","text":"Style the subtitle track in the Inspector and render with subtitles burned into the video."}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"Can the free version of DaVinci Resolve create subtitles automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Automatic transcription (Create Subtitles from Audio) is a feature of the paid DaVinci Resolve Studio. The free version can import SRT subtitle files and lets you type subtitles by hand."}},
- {"@type":"Question","name":"How do I get word-by-word subtitles in DaVinci Resolve without Studio?","acceptedAnswer":{"@type":"Answer","text":"Create an SRT file with one word or a few words per entry outside Resolve (for example with Whisper or WordCaps Studio) and import it with File > Import > Subtitle. For animated, highlighted words, burn the captions into the MP4 with WordCaps Studio and then edit that file in Resolve."}},
- {"@type":"Question","name":"How do I get a highlighted active word in the free DaVinci Resolve?","acceptedAnswer":{"@type":"Answer","text":"Render the animated captions on a transparent background (for example WordCaps Studio: Also export transparent overlay .mov) and put that file on track V2 above your clip. The animation is in the file, so the free version of Resolve is enough."}},
- {"@type":"Question","name":"Is there a cheap offline tool for word-by-word captions on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps Studio is an offline Windows app for €4.99 one-time. It transcribes on your PC, burns animated word-by-word captions into the video and also exports SRT and ASS files for DaVinci Resolve, Premiere Pro and CapCut."}}]}
+ {"@type":"Question","name":"How do I get word-by-word subtitles in DaVinci Resolve without Studio?","acceptedAnswer":{"@type":"Answer","text":"Create an SRT file with one word or a few words per entry outside Resolve (for example with Whisper or WordCaps 2) and import it with File > Import > Subtitle. For animated, highlighted words, burn the captions into the MP4 with WordCaps 2 and then edit that file in Resolve."}},
+ {"@type":"Question","name":"How do I get a highlighted active word in the free DaVinci Resolve?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 can burn captions into an MP4, or you can import its SRT (no highlighted word). A transparent overlay (.mov) is a WordCaps Studio (earlier version) feature: put that file on track V2 above your clip."}},
+ {"@type":"Question","name":"Is there a cheap offline tool for word-by-word captions on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 is an offline Windows app for $16.49 once. It transcribes German or English on your PC, can burn word-by-word captions into an MP4 in five looks, and also exports SRT and VTT for DaVinci Resolve, Premiere Pro and CapCut. One video at a time."}}]}
 </script>
 </head><body>
-<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">Studio</small></a>
+<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
 <nav><a href="./">Home</a><a href="wordcaps-vs-capcut.html">vs CapCut</a><a href="./#faq">FAQ</a></nav></header>
 <main><article>
 <h1>Word-by-word subtitles in DaVinci Resolve (free version) – 3 ways</h1>
@@ -39,41 +39,45 @@
 <p><b>Limits:</b> Resolve shows every entry in the same style – no highlighted active word, no pop-in animation, unless you build it yourself with Text+ and Fusion.</p>
 <p><b>Cost:</b> 0 €. <b>Time:</b> an evening of setup the first time, Python knowledge helps.</p>
 
-<h2>3. Offline in one window: WordCaps Studio (Windows, €4.99 once)</h2>
-<p>WordCaps Studio does the transcription on your PC and gives you two options:</p>
-<ol><li><b>Burned-in animated captions:</b> drop in your edit, pick one of 8 looks (classic, pop, box, minimal, bounce, karaoke, single word, neon), any colour and font, check the text, press <b>Burn</b>. The active word is highlighted, keywords can pop in a second colour.</li>
-<li><b>SRT/ASS for Resolve:</b> the same run also saves an SRT with 1–5 words per entry. Import it in DaVinci Resolve (File → Import → Subtitle) if you want to keep the captions editable in your timeline.</li></ol>
-<img class="wide" src="screenshot_2_portrait.jpg" alt="WordCaps Studio in three steps: drop a video, pick a look, get word-by-word captions">
-<p>No account, no upload, no watermark, no subscription. It is a captions tool, not a video editor – keep editing in Resolve.</p>
-<p><a class="cta" href="https://jaulana.itch.io/wordcaps">Get WordCaps Studio – $4.99 once</a><a class="cta secondary shop2" href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad</a><a class="cta secondary lite" href="https://github.com/PaulVolk-Mac/wordcaps/releases/latest/download/WordCapsLite_Windows_v9_2_4_free.zip">Try Lite free – first 30 s per video (Windows)</a></p>
+<h2>3. Offline on Windows: WordCaps 2 ($16.49 once)</h2>
+<p>WordCaps 2 transcribes on your PC and can either burn captions into an MP4 or export a subtitle file:</p>
+<ol><li><b>Burned-in captions:</b> choose your edit, pick the video language (German or English) and one of five looks (Clean, Word by word, Pop-in, Marker, Bar), check the lines, then save an MP4.</li>
+<li><b>SRT or VTT for Resolve:</b> the same run can save an SRT or VTT. Import the SRT in DaVinci Resolve (File → Import → Subtitle) if you want to keep the captions editable in your timeline. An imported SRT has no highlighted active word.</li></ol>
+<img class="wide" src="img/wc2_three_steps.jpg" width="1280" height="720" alt="WordCaps 2: choose a video, check the lines, save as SRT, VTT or MP4">
+<p>No account, no upload, no watermark, no subscription. One video at a time. It is a captions tool, not a video editor – keep editing in Resolve.</p>
+<div class="wc2box">
+<p><b>WordCaps 2:</b> German + English, 5 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription.</p>
+<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
+</div>
+<p class="studio-alt"><b>WordCaps Studio</b> is the earlier version (not WordCaps 2). It can caption several videos at once and has eight looks, plus SRT and ASS export. It remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a> and the previous Gumroad page (<a href="https://volkster45.gumroad.com/l/ekgiuk">ekgiuk</a>).</p>
 
-<h2 id="free-version-overlay">Works in the FREE version: animated captions as a transparent overlay</h2>
-<p>An imported SRT in the free Resolve has no highlighted active word. The way around it: let WordCaps Studio render the animated captions <b>on a transparent background</b> and put that file on a second video track.</p>
-<ol><li>In WordCaps Studio, pick a look and switch on <b>Also export transparent overlay (.mov)</b>. You get <code>&lt;clip&gt;_captions_overlay.mov</code> with the same length, size and frame rate as your clip.</li>
+<h2 id="free-version-overlay">WordCaps Studio (earlier version): animated captions as a transparent overlay</h2>
+<p>An imported SRT in the free Resolve has no highlighted active word. A transparent overlay export is a <b>WordCaps Studio (earlier version)</b> feature, not WordCaps 2. If you have that earlier app, you can render the animated captions <b>on a transparent background</b> and put that file on a second video track.</p>
+<ol><li>In WordCaps Studio (earlier version), pick a look and switch on <b>Also export transparent overlay (.mov)</b>. You get <code>&lt;clip&gt;_captions_overlay.mov</code> with the same length, size and frame rate as your clip.</li>
 <li>In DaVinci Resolve (free): your clip on <b>V1</b>, the overlay on <b>V2</b>, both starting on the same frame.</li>
 <li>Done. The highlighted word, pop-in and colours stay exactly as in the preview – no Fusion, no keyframes, no Studio licence.</li></ol>
 <img class="wide" src="resolve_free_overlay.jpg" alt="Left: transparent caption overlay from WordCaps Studio on track V2. Right: the clip on V1 with the word-by-word captions on top" loading="lazy">
 <p><small>Format: QuickTime Animation (QTRLE) with alpha, about 15–40 MB per minute. The same file works in Premiere Pro, Final Cut Pro, Shotcut, Kdenlive and CapCut desktop. Want to change a word? Fix it in WordCaps and export again. Example footage: public-domain NASA video; NASA does not endorse this product.</small></p>
 
 <h2>Which way fits you?</h2>
-<table><thead><tr><td></td><th scope="col">By hand</th><th scope="col">Whisper + SRT</th><th scope="col">WordCaps Studio</th><th scope="col">Resolve Studio</th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td>0 €</td><td>0 €</td><td>€4.99 once</td><td>paid licence</td></tr>
-<tr><th scope="row">Automatic</th><td>no</td><td>yes (setup)</td><td>yes</td><td>yes</td></tr>
-<tr><th scope="row">Highlighted active word</th><td>no</td><td>no</td><td>yes (8 looks)</td><td>check current version</td></tr>
-<tr><th scope="row">Works in free Resolve</th><td>yes</td><td>yes (SRT)</td><td>yes (SRT or overlay)</td><td>no, paid version</td></tr>
-<tr><th scope="row">Offline</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<table><thead><tr><td></td><th scope="col">By hand</th><th scope="col">Whisper + SRT</th><th scope="col">WordCaps 2</th><th scope="col">Resolve Studio</th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td>0 €</td><td>0 €</td><td>$16.49 once</td><td>paid licence</td></tr>
+<tr><th scope="row">Automatic</th><td>no</td><td>yes (setup)</td><td>yes (German and English)</td><td>yes</td></tr>
+<tr><th scope="row">Highlighted active word</th><td>no</td><td>no</td><td>yes, in a burned-in MP4 (5 looks)</td><td>check current version</td></tr>
+<tr><th scope="row">Works in free Resolve</th><td>yes</td><td>yes (SRT)</td><td>yes (import SRT, or use the burned-in MP4)</td><td>no, paid version</td></tr>
+<tr><th scope="row">Offline</th><td>yes</td><td>yes</td><td>yes, Windows 10/11</td><td>yes</td></tr>
 <tr><th scope="row">Mac</th><td>yes</td><td>yes</td><td>no (Windows only)</td><td>yes</td></tr>
 </tbody></table>
 <p><small>If you already own DaVinci Resolve Studio or plan to buy it for other features, use its built-in subtitles. Features as published by Blackmagic Design, November 2026; check the current version.</small></p>
 
 <h2>FAQ</h2>
 <details open><summary>Can the free DaVinci Resolve make subtitles automatically?</summary><p>No, automatic transcription is a Studio feature. The free version imports SRT files and lets you type subtitles by hand.</p></details>
-<details><summary>How do I get a highlighted active word in the free DaVinci Resolve?</summary><p>Export the captions from WordCaps Studio as a transparent overlay (.mov) and put it on track V2 above your clip. The animation is already in the file, so the free version is enough.</p></details>
+<details><summary>How do I get a highlighted active word in the free DaVinci Resolve?</summary><p>WordCaps 2 can burn captions into an MP4, or you can import its SRT (no highlighted word). A transparent overlay (.mov) is a WordCaps Studio (earlier version) feature: put that file on track V2 above your clip.</p></details>
 <details><summary>How many words per subtitle for vertical videos?</summary><p>1–3 words read fastest on a phone. Keep them around the middle of the 9:16 frame, clear of the app buttons at the bottom and right edge.</p></details>
-<details><summary>Does WordCaps Studio work on Mac?</summary><p>Not yet – Windows 10 and 11 only. On Mac, option 2 (Whisper + SRT) works.</p></details>
+<details><summary>Does WordCaps 2 work on Mac?</summary><p>Not yet – Windows 10 and 11 only. On Mac, option 2 (Whisper + SRT) works.</p></details>
 <p>Related: <a href="autosubs-disconnected-davinci-resolve.html">AutoSubs stays “Disconnected” in DaVinci Resolve 21 – what works right now</a> · <a href="shift-subtitle-timing.html">how to shift subtitle timing (SRT offset)</a>.</p>
 <p class="note">DaVinci Resolve is a trademark of Blackmagic Design. This guide is independent and not affiliated with Blackmagic Design.</p>
 </article></main>
-<footer>WordCaps Studio · <a href="./">Home</a> · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a> · <a href="submagic-alternative.html">Submagic alternatives</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<footer>WordCaps 2 · <a href="./">Home</a> · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a> · <a href="submagic-alternative.html">Submagic alternatives</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body></html>
