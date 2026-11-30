@@ -135,3 +135,23 @@ test('no internal link points to a page that does not exist', () => {
   }
   assert.deepEqual(problems, []);
 });
+
+// Search phrases with evidence from search suggestions (W-9, checked 2026-11-30).
+// Only phrases that match what the page really offers.
+const LEAD_TERMS = {
+  'index.html': { title: ['word-by-word auto captions'], desc: ['auto captions', 'burned into', 'tiktok', 'youtube shorts'], text: [] },
+  'burn-subtitles-into-video-free.html': { title: ['burn subtitles into video'], desc: ['burn captions into a video', 'burned-in'], text: ['how do i burn in captions?'] },
+};
+for (const [name, want] of Object.entries(LEAD_TERMS)) {
+  test(`${name} keeps its evidenced search phrases`, () => {
+    const html = readFileSync(path.join(ROOT, name), 'utf8');
+    const title = pick(html, /<title>([\s\S]*?)<\/title>/i).toLowerCase();
+    const desc = pick(html, /<meta[^>]+name=["']description["'][^>]*content="([^"]*)"/i).toLowerCase();
+    const lower = html.toLowerCase();
+    assert.deepEqual([
+      ...want.title.filter((t) => !title.includes(t)).map((t) => `title: ${t}`),
+      ...want.desc.filter((t) => !desc.includes(t)).map((t) => `description: ${t}`),
+      ...want.text.filter((t) => !lower.includes(`<summary>${t}</summary>`) || !lower.includes(`"name":"${t}"`)).map((t) => `FAQ visible + JSON-LD: ${t}`),
+    ], []);
+  });
+}
