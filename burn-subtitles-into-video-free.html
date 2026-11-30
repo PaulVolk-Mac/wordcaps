@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Burn Subtitles into Video Free (No Watermark) – HandBrake</title>
-<meta name="description" content="Burn (hardcode) subtitles into an MP4 for free and without watermark on Windows: HandBrake, FFmpeg and VLC step by step, even without a subtitle file.">
+<meta name="description" content="Burn captions into a video free, no watermark: burned-in (hardcoded) subtitles into MP4 on Windows with HandBrake, FFmpeg or VLC, even without a subtitle file.">
 <link rel="canonical" href="https://paulvolk-mac.github.io/wordcaps/burn-subtitles-into-video-free.html">
 <meta property="og:title" content="Burn subtitles into a video for free – no watermark, 3 offline ways">
 <meta property="og:image" content="https://paulvolk-mac.github.io/wordcaps/screenshot_2_portrait.jpg">
@@ -20,6 +20,7 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I burn in captions?","acceptedAnswer":{"@type":"Answer","text":"Captions and subtitles are burned in the same way: load your SRT or ASS file in HandBrake and tick Burn In, or use the FFmpeg command above. The video is re-encoded and the text becomes part of the picture."}},
  {"@type":"Question","name":"How can I burn subtitles into a video for free without a watermark?","acceptedAnswer":{"@type":"Answer","text":"Use HandBrake (Subtitles tab → Import Subtitle → tick Burn In) or FFmpeg (ffmpeg -i video.mp4 -vf subtitles=subs.srt -c:a copy out.mp4). Both are free, open source, run offline on Windows, Mac and Linux and add no watermark."}},
  {"@type":"Question","name":"What is the difference between hardcoded and soft subtitles?","acceptedAnswer":{"@type":"Answer","text":"Hardcoded (burned-in) subtitles are part of the picture and show on every player and platform, including TikTok, Instagram and WhatsApp. Soft subtitles are a separate track or file that the viewer can switch off, but many social apps ignore them."}},
  {"@type":"Question","name":"Can VLC burn subtitles into a video?","acceptedAnswer":{"@type":"Answer","text":"Yes, via Media → Convert / Save with the option Overlay subtitles on the video in the profile settings. It works for simple jobs but is slow and fails more often than HandBrake or FFmpeg."}},
@@ -73,7 +74,8 @@
 <p><small>Menu names as in HandBrake 1.8, FFmpeg 7 and VLC 3, November 2026; check your version.</small></p>
 
 <h2>FAQ</h2>
-<details open><summary>Will burned-in subtitles lower the video quality?</summary><p>The video is re-encoded, so there is a small loss. With HandBrake’s default quality (RF 20–22) or FFmpeg’s default x264 settings it is not visible on a phone.</p></details>
+<details open><summary>How do I burn in captions?</summary><p>Captions and subtitles are burned in the same way: load your SRT or ASS file in HandBrake and tick Burn In, or use the FFmpeg command above. The video is re-encoded and the text becomes part of the picture.</p></details>
+<details><summary>Will burned-in subtitles lower the video quality?</summary><p>The video is re-encoded, so there is a small loss. With HandBrake’s default quality (RF 20–22) or FFmpeg’s default x264 settings it is not visible on a phone.</p></details>
 <details><summary>Can I remove burned-in subtitles later?</summary><p>No – they are part of the picture. Keep the original video and the subtitle file.</p></details>
 <details><summary>SRT or ASS?</summary><p>SRT is plain text with times, every tool reads it. ASS also stores font, colour, outline, position and per-word effects – use it when the look matters.</p></details>
 <details><summary>How do I burn subtitles on Android or iPhone?</summary><p>Mobile editors such as CapCut can add captions on the phone; free tiers may limit styles or exports. The offline tools on this page are for desktop.</p></details>
