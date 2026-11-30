@@ -1,23 +1,26 @@
-# WordCaps Studio – offline word-by-word captions for Windows
+# WordCaps 2 – offline word-by-word auto captions for Windows
 
-**WordCaps Studio** is a small Windows app that adds animated, word-by-word highlighted captions to your videos (TikTok, YouTube Shorts, Instagram Reels). Think CapCut- or Submagic-style captions, but **100 % offline**, with **no subscription, no account, no upload and no watermark**.
+**WordCaps 2** is a Windows app that adds word-by-word auto captions to your videos (TikTok, YouTube Shorts, Instagram Reels). It runs **offline on your PC**, with **no subscription, no account and no upload of your video**.
 
 - Website & FAQ: https://paulvolk-mac.github.io/wordcaps/
-- Get it (itch.io, €4.99 one-time): https://jaulana.itch.io/wordcaps
-- Also on Gumroad: https://volkster45.gumroad.com/l/ekgiuk
+- Buy (Gumroad, $16.49 once; tax, if applicable, is added at checkout): https://volkster45.gumroad.com/l/ofhrrc
 
-## What it does
-- Speech-to-text runs on your PC (open Whisper model), captions are burned in with FFmpeg.
-- 8 caption looks: classic, pop, box, minimal, bounce, karaoke, single word, neon glow – any colour, any installed font, size S–XL, position bottom/middle/top, 1–5 words on screen.
-- Keywords (numbers, names) pop in a second colour.
-- Check and fix the text before it is burned in.
-- Batch mode for several videos at once.
-- Exports MP4 plus SRT and ASS for CapCut, Premiere Pro and DaVinci Resolve.
-- Windows 10/11, 64-bit. NVIDIA GPU optional (faster), works on CPU.
+## What it does (version 1.0.1)
+- Speech recognition runs on your PC (Whisper small). Your video stays on the PC.
+- German and English (other languages are not promised).
+- Check and fix the lines before you save; dictionary for brand names.
+- Line length “normal” or short lines for Shorts (1–3 words).
+- Export SRT and VTT, optionally an MP4 with burned-in captions in five looks: Clean, Word by word, Pop-in, Marker, Bar.
+- Windows 10/11, 64-bit. No graphics card needed.
+- Without a license key: all features, no watermark, no account, videos up to 2:00 minutes.
+- License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
+
+## Earlier version
+WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It remains available on [itch.io](https://jaulana.itch.io/wordcaps) and the previous Gumroad page.
 
 ## Guides
 - [How to make word-by-word captions (all ways)](https://paulvolk-mac.github.io/wordcaps/how-to-make-word-by-word-captions.html)
-- [WordCaps Studio vs CapCut auto captions](https://paulvolk-mac.github.io/wordcaps/wordcaps-vs-capcut.html)
+- [WordCaps 2 vs CapCut auto captions](https://paulvolk-mac.github.io/wordcaps/wordcaps-vs-capcut.html)
 - [CapCut auto captions without Pro: 3 ways](https://paulvolk-mac.github.io/wordcaps/capcut-auto-captions-without-pro.html)
 - [Free & offline Submagic alternatives](https://paulvolk-mac.github.io/wordcaps/submagic-alternative.html)
 - [Free auto captions for YouTube Shorts](https://paulvolk-mac.github.io/wordcaps/free-auto-captions-youtube-shorts.html)
@@ -36,7 +39,7 @@
 - [Free browser tools: subtitle converter (SRT/VTT/ASS), safe zone checker, timers](https://paulvolk-mac.github.io/wordcaps/tools/)
 
 ## About this repository
-This repository only hosts the website (GitHub Pages). The app itself is closed-source and sold on itch.io. It is not related to other open-source projects named "wordcaps".
+This repository only hosts the website (GitHub Pages). The current app, WordCaps 2, is closed-source and sold on Gumroad. It is not related to other open-source projects named "wordcaps".
 
 ## Free tools: one list for everything
 

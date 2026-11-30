@@ -22,16 +22,16 @@
  {"@type":"Question","name":"How do I make karaoke subtitles for free?","acceptedAnswer":{"@type":"Answer","text":"Create word timestamps with Whisper, write an ASS subtitle file with a \\k or \\kf karaoke tag before each word, and burn it into the video with FFmpeg. Aegisub can also time karaoke by hand. It costs nothing but needs some setup."}},
  {"@type":"Question","name":"Can Premiere Pro make karaoke style captions?","acceptedAnswer":{"@type":"Answer","text":"Premiere Pro can split captions into single words, but its captions use one style for the whole caption and do not highlight the spoken word on their own. The usual ways are a third-party plugin or tool, or burning the karaoke captions into the clip first and editing that clip in Premiere."}},
  {"@type":"Question","name":"What is the difference between \\k and \\kf in ASS subtitles?","acceptedAnswer":{"@type":"Answer","text":"\\k switches the whole word from the secondary to the primary colour at once when it starts. \\kf (also written \\K) fills the word from left to right over its duration. \\ko changes only the outline."}},
- {"@type":"Question","name":"Is there a one-click offline tool for karaoke captions on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps Studio (€4.99 once, Windows 10/11) transcribes on your PC and burns word-by-word captions with a highlighted active word into the MP4. Karaoke is one of 8 looks, with any colour and font, plus SRT and ASS export. No account, no upload, no watermark."}}]}
+ {"@type":"Question","name":"Is there a one-click offline tool for karaoke captions on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 ($16.49 once, Windows 10/11) transcribes on your PC and can burn word-by-word captions into an MP4 in five looks (Clean, Word by word, Pop-in, Marker, Bar), plus SRT and VTT. German and English, one video at a time. No account, no upload, no watermark."}}]}
 </script>
 </head><body>
-<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">Studio</small></a>
+<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
 <nav><a href="./">Home</a><a href="wordcaps-vs-capcut.html">vs CapCut</a><a href="./#faq">FAQ</a></nav></header>
 <main><article>
 <h1>Karaoke style captions – every word lights up as it is spoken</h1>
 <p><b>Karaoke style captions</b> (also called karaoke subtitles) colour each word at the exact moment it is spoken, like lyrics on a karaoke screen. On TikTok, Reels and YouTube Shorts they are usually combined with <a href="how-to-make-word-by-word-captions.html">word-by-word captions</a>: only 1–3 words on screen, the active one in a second colour. The eye always knows where to look, even with the sound off.</p>
 
-<figure class="demo" style="max-width:270px;margin:1.2em auto"><video src="demo_stoic.mp4" poster="poster_stoic.jpg" controls muted loop playsinline preload="none" width="270" height="480" aria-label="Karaoke style captions made with WordCaps Studio: English quote, each word highlighted as it is spoken, 13 s"></video><figcaption><b>Karaoke look</b> – unedited output, made offline</figcaption></figure>
+<figure class="demo" style="max-width:270px;margin:1.2em auto"><video src="demo_wc2_vorher_nachher.mp4" poster="demo_wc2_vorher_nachher.jpg" controls muted loop playsinline preload="none" width="270" height="480" aria-label="Before/after clip captioned with WordCaps 2 1.0.1 (Marker look), 15 seconds"></video><figcaption><b>Karaoke look</b> – unedited output, made offline</figcaption></figure>
 
 <h2>Quick answer</h2>
 <table><tr><th>You use</th><th>Way to get karaoke captions</th><th>Cost</th></tr>
@@ -39,7 +39,7 @@
 <tr><td>Premiere Pro</td><td>No built-in active-word highlight – plugin, or burn in first</td><td>Premiere licence + tool</td></tr>
 <tr><td>DaVinci Resolve</td><td>Text+ / Fusion by hand, or import a finished clip</td><td>0 € (slow)</td></tr>
 <tr><td>Anything, free</td><td>Whisper + ASS <code>\k</code> tags + FFmpeg</td><td>0 €, some setup</td></tr>
-<tr><td>Anything, Windows, one click</td><td>WordCaps Studio (offline)</td><td>€4.99 once</td></tr></table>
+<tr><td>Anything, Windows</td><td>WordCaps 2 (offline, 5 looks, burned into an MP4)</td><td>$16.49 once</td></tr></table>
 
 <h2>Karaoke style captions in CapCut</h2>
 <p>CapCut gets the look from <b>auto captions</b> plus a caption template that highlights the spoken word. Since the 2025 pricing change, auto captions show a Pro prompt for most users, and some templates are Pro-only. Free workarounds are on <a href="capcut-auto-captions-without-pro.html">CapCut auto captions without Pro</a>.</p>
@@ -64,11 +64,18 @@
 <p>If you would rather time karaoke by hand, the free subtitle editor <b>Aegisub</b> has a karaoke timing mode, and <b>Subtitle Edit 5.4</b> can apply a karaoke effect automatically (<a href="subtitle-edit-word-by-word-karaoke.html">Subtitle Edit karaoke guide</a>). More detail on the free method: <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles into a video for free</a>.</p>
 <p><b>Limits:</b> the first setup takes an evening, and a pop-in or bounce animation means writing more ASS tags by hand.</p>
 
-<h2>One click, offline: WordCaps Studio (Windows, €4.99 once)</h2>
-<p>WordCaps Studio does all of the above in one window: drop in your video, pick the <b>Karaoke</b> look (or one of 7 others: classic, pop, box, minimal, bounce, single word, neon), choose any colour and font, check the text, press <b>Burn</b>. The active word lights up as it is spoken; numbers and names can pop in a second colour. You also get an SRT and an ASS file with the karaoke tags, so you can keep editing in CapCut, Premiere or Resolve.</p>
-<img class="wide" src="screenshot_3_styles.jpg" width="1240" height="930" alt="WordCaps Studio caption looks, including karaoke style with the spoken word highlighted">
-<p>Runs on your PC – no account, no upload, no watermark, no subscription. English, German and many more languages are detected automatically. It is a captions tool, not a video editor.</p>
-<p><a class="cta" href="https://jaulana.itch.io/wordcaps">Get WordCaps Studio – $4.99 once</a><a class="cta secondary shop2" href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad</a><a class="cta secondary lite" href="https://github.com/PaulVolk-Mac/wordcaps/releases/latest/download/WordCapsLite_Windows_v9_2_4_free.zip">Try Lite free – first 30 s per video (Windows)</a></p>
+<h2>Offline on Windows: WordCaps 2 ($16.49 once)</h2>
+<p>WordCaps 2 burns word-by-word captions into an MP4 on your PC, without a subscription:</p>
+<ol><li>Choose one video and the video language (German or English).</li>
+<li>Pick one of five looks: Clean, Word by word, Pop-in, Marker or Bar.</li>
+<li>Check the lines, then save SRT, VTT, or an optional MP4 with burned-in captions.</li></ol>
+<img class="wide" src="img/wc2_cover_five_looks.jpg" width="1280" height="720" alt="WordCaps 2 graphic of five caption looks: Clean, Word by word, Pop-in, Marker and Bar">
+<p>No account, no upload, no watermark. One video at a time.</p>
+<div class="wc2box">
+<p><b>WordCaps 2:</b> German + English, 5 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription.</p>
+<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
+</div>
+<p class="studio-alt"><b>WordCaps Studio</b> is the earlier version (not WordCaps 2). It can caption several videos at once and has eight looks, plus SRT and ASS export. It remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a> and the previous Gumroad page (<a href="https://volkster45.gumroad.com/l/ekgiuk">ekgiuk</a>).</p>
 
 <h2>Tips for karaoke captions that people actually read</h2>
 <ul><li><b>1–3 words per line</b> on vertical video; whole sentences make the highlight jump too far.</li>
@@ -81,9 +88,9 @@
 <details><summary>How do I make karaoke subtitles for free?</summary><p>Whisper word timestamps → ASS file with a <code>\k</code> tag per word → burn in with FFmpeg. Or time it by hand in Aegisub.</p></details>
 <details><summary>Can Premiere Pro highlight the spoken word?</summary><p>Not on its own – caption tracks use one style. Use a plugin, keyframe the highlight by hand, or burn the captions in first.</p></details>
 <details><summary>\k or \kf?</summary><p><code>\k</code> switches the whole word at once (TikTok look), <code>\kf</code> fills it from left to right (sing-along look).</p></details>
-<details><summary>Does WordCaps Studio work on Mac?</summary><p>Not yet – Windows 10 and 11 only. On Mac, the free ASS + FFmpeg way works.</p></details>
+<details><summary>Does WordCaps 2 work on Mac?</summary><p>Not yet – Windows 10 and 11 only. On Mac, the free ASS + FFmpeg way works.</p></details>
 <p class="note">CapCut, Premiere Pro and DaVinci Resolve are trademarks of their owners and are named only for comparison. This guide is independent. Features as published in November 2026; check the current version.</p>
 </article></main>
-<footer>WordCaps Studio · <a href="./">Home</a> · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word by word</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve subtitles</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles free</a> · <a href="subtitle-edit-word-by-word-karaoke.html">Subtitle Edit karaoke</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<footer>WordCaps 2 · <a href="./">Home</a> · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word by word</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve subtitles</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles free</a> · <a href="subtitle-edit-word-by-word-karaoke.html">Subtitle Edit karaoke</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body></html>

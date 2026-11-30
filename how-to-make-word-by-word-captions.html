@@ -23,10 +23,10 @@
  {"@type":"Question","name":"What are word-by-word captions?","acceptedAnswer":{"@type":"Answer","text":"Captions that show only 1 to 3 words at a time, timed to the speech, often with the spoken word highlighted in a second colour. It is the standard caption look on TikTok, YouTube Shorts and Instagram Reels."}},
  {"@type":"Question","name":"How do I make word-by-word captions for free?","acceptedAnswer":{"@type":"Answer","text":"Transcribe with the open-source Whisper model with word timestamps, write an ASS subtitle file with one karaoke tag per word, and burn it in with FFmpeg. It costs nothing but takes some setup. In DaVinci Resolve free and older Premiere versions you can also split captions by hand."}},
  {"@type":"Question","name":"Can CapCut, Premiere Pro or DaVinci Resolve highlight the active word?","acceptedAnswer":{"@type":"Answer","text":"CapCut has highlight caption styles, but auto captions moved into the Pro plan for most users in 2025. Premiere Pro 26.3 can make single-word captions, but in one style without an active-word highlight. DaVinci Resolve creates subtitles automatically only in the paid Studio version and has no built-in highlight."}},
- {"@type":"Question","name":"What is the easiest offline way on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps Studio (€4.99 once, Windows 10/11) transcribes on your PC and burns animated word-by-word captions with a highlighted active word into the MP4, with 8 looks, any colour and font, and an SRT/ASS export. No account, no upload, no watermark."}}]}
+ {"@type":"Question","name":"What is the easiest offline way on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 ($16.49 once, Windows 10/11) transcribes on your PC and can burn word-by-word captions into an MP4 in five looks (Clean, Word by word, Pop-in, Marker, Bar), plus SRT and VTT. German and English, one video at a time. No account, no upload, no watermark."}}]}
 </script>
 </head><body>
-<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">Studio</small></a>
+<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
 <nav><a href="./">Home</a><a href="wordcaps-vs-capcut.html">vs CapCut</a><a href="./#faq">FAQ</a></nav></header>
 <main><article>
 <h1>How to make word-by-word captions – every way in one guide</h1>
@@ -38,10 +38,10 @@
 <tr><td>Premiere Pro 26.3+</td><td>Create captions → <i>Single Word</i></td><td>no (one style)</td><td>subscription</td></tr>
 <tr><td>DaVinci Resolve (free)</td><td>Import a word-level SRT</td><td>no</td><td>0 €</td></tr>
 <tr><td>Any editor, free</td><td>Whisper + ASS karaoke file + FFmpeg</td><td>yes</td><td>0 €, some setup</td></tr>
-<tr><td>Any editor, Windows, one click</td><td>WordCaps Studio (offline)</td><td>yes (8 looks)</td><td>€4.99 once</td></tr></table>
+<tr><td>Any editor, Windows</td><td>WordCaps 2 (offline)</td><td>yes (5 looks, burned into an MP4)</td><td>$16.49 once</td></tr></table>
 
 <h2>1. In CapCut</h2>
-<p>CapCut makes the look with <b>auto captions</b> plus a caption template that highlights the spoken word. Since the 2025 pricing change, auto captions show a Pro prompt for most users. Importing an SRT and styling it as text still works without Pro. Details and free workarounds: <a href="capcut-auto-captions-without-pro.html">CapCut auto captions without Pro – 3 ways</a> · <a href="wordcaps-vs-capcut.html">WordCaps Studio vs CapCut</a>.</p>
+<p>CapCut makes the look with <b>auto captions</b> plus a caption template that highlights the spoken word. Since the 2025 pricing change, auto captions show a Pro prompt for most users. Importing an SRT and styling it as text still works without Pro. Details and free workarounds: <a href="capcut-auto-captions-without-pro.html">CapCut auto captions without Pro – 3 ways</a> · <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a>.</p>
 
 <h2>2. In Premiere Pro</h2>
 <p>From Premiere 26.3 (June 2026): <b>Window → Text → Transcript</b>, transcribe, <b>Create captions → Single Word</b>. Every word is synced, but all words share one style – no colour on the word being spoken. Older versions use the “7 characters” workaround. Step by step: <a href="premiere-pro-word-by-word-captions.html">Word-by-word captions in Premiere Pro</a>.</p>
@@ -65,10 +65,18 @@ Colours in ASS are written as <code>&amp;HAABBGGRR</code> (blue-green-red), so <
 <li><b>Burn it in:</b> <code>ffmpeg -i video.mp4 -vf ass=captions.ass -c:a copy out.mp4</code>. More options (HandBrake, VLC): <a href="burn-subtitles-into-video-free.html">Burn subtitles into a video for free</a>.</li></ol>
 <p><b>Cost:</b> 0 €. <b>Time:</b> an evening of setup the first time; a small Python script does steps 2–3 for every next video.</p>
 
-<h2>5. One click, offline: WordCaps Studio (Windows, €4.99 once)</h2>
-<p>WordCaps Studio does way 4 for you in one window: drop in a video (or several), pick one of <b>8 looks</b> (classic, pop, box, minimal, bounce, karaoke, single word, neon), any colour, any installed font, size and position, and 1–5 words on screen. Keywords like numbers and names can pop in a second colour. It transcribes <b>on your PC</b>, lets you fix the text, then burns the captions into the MP4 and saves an <b>SRT and ASS</b> for CapCut, Premiere or Resolve. No account, no upload, no watermark, no subscription.</p>
-<img class="wide" src="screenshot_3_styles.jpg" alt="WordCaps Studio caption looks: word-by-word captions with highlighted active word">
-<p><a class="cta" href="https://jaulana.itch.io/wordcaps">Get WordCaps Studio – $4.99 once</a><a class="cta secondary shop2" href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad</a><a class="cta secondary lite" href="https://github.com/PaulVolk-Mac/wordcaps/releases/latest/download/WordCapsLite_Windows_v9_2_4_free.zip">Try Lite free – first 30 s per video (Windows)</a></p>
+<h2>5. Offline on Windows: WordCaps 2 ($16.49 once)</h2>
+<p>WordCaps 2 adds word-by-word auto captions on your PC, without a subscription:</p>
+<ol><li>Choose one video and the video language (German or English).</li>
+<li>Pick one of five looks: Clean, Word by word, Pop-in, Marker or Bar.</li>
+<li>Check the lines, fix misheard words, then save SRT, VTT, or an optional MP4 with burned-in captions.</li></ol>
+<img class="wide" src="img/wc2_cover_five_looks.jpg" width="1280" height="720" alt="WordCaps 2 graphic of five caption looks: Clean, Word by word, Pop-in, Marker and Bar">
+<p>No account, no upload, no watermark. One video at a time. Windows 10/11, 64-bit.</p>
+<div class="wc2box">
+<p><b>WordCaps 2:</b> German + English, 5 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription.</p>
+<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
+</div>
+<p class="studio-alt"><b>WordCaps Studio</b> is the earlier version (not WordCaps 2). It can caption several videos at once and has eight looks, plus SRT and ASS export. It remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a> and the previous Gumroad page (<a href="https://volkster45.gumroad.com/l/ekgiuk">ekgiuk</a>).</p>
 <p><small>Windows 10/11 only. On Mac, use way 4 or the built-in options of your editor.</small></p>
 
 <h2>Tips that make word-by-word captions readable</h2>
@@ -81,11 +89,11 @@ Colours in ASS are written as <code>&amp;HAABBGGRR</code> (blue-green-red), so <
 
 <h2>FAQ</h2>
 <details open><summary>What is the difference between word-by-word and normal subtitles?</summary><p>Normal subtitles show a full line for a few seconds. Word-by-word captions show 1–3 words, change with every word or two and often highlight the word being spoken. They are made for short vertical videos watched without sound.</p></details>
-<details><summary>Can I make word-by-word captions without an editor subscription?</summary><p>Yes: way 4 (Whisper + ASS + FFmpeg) is completely free, and WordCaps Studio is a one-time €4.99 purchase. DaVinci Resolve free can show word-level captions from an imported SRT, without a highlight.</p></details>
+<details><summary>Can I make word-by-word captions without an editor subscription?</summary><p>Yes: way 4 (Whisper + ASS + FFmpeg) is completely free, and WordCaps 2 is a one-time $16.49 purchase (German and English, five looks, one video at a time). DaVinci Resolve free can show word-level captions from an imported SRT, without a highlight.</p></details>
 <details><summary>Are word-by-word captions possible on a phone?</summary><p>Mobile editors such as CapCut offer them in the app; check which styles your plan includes. The free and offline methods on this page are for desktop.</p></details>
 <details><summary>Which languages work?</summary><p>Whisper, which ways 4 and 5 use, recognises around 100 languages; English, German, Spanish and other large languages work best.</p></details>
 <p class="note">CapCut, Premiere Pro, DaVinci Resolve, FFmpeg and Whisper are trademarks or projects of their owners and are named only to explain how to use them. This guide is independent and not affiliated with them. Features as of November 2026; check your current version.</p>
 </article></main>
-<footer>WordCaps Studio · <a href="./">Home</a> · <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word-by-word</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve word-by-word</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles free</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="submagic-alternative.html">Submagic alternatives</a> · <a href="subtitle-edit-word-by-word-karaoke.html">Subtitle Edit karaoke</a> · <a href="llms.txt">llms.txt</a> · <a href="auto-captions-instagram-reels.html">Instagram Reels captions</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<footer>WordCaps 2 · <a href="./">Home</a> · <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word-by-word</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve word-by-word</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles free</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="submagic-alternative.html">Submagic alternatives</a> · <a href="subtitle-edit-word-by-word-karaoke.html">Subtitle Edit karaoke</a> · <a href="llms.txt">llms.txt</a> · <a href="auto-captions-instagram-reels.html">Instagram Reels captions</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body></html>

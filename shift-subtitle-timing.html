@@ -18,7 +18,7 @@
  {"@type":"Question","name":"Can I shift subtitles in VLC permanently?","acceptedAnswer":{"@type":"Answer","text":"No. The subtitle delay in VLC (keys G and H, 50 ms per press) only applies while you watch. To change the file itself, shift it with a converter, Subtitle Edit or FFmpeg."}}]}
 </script>
 </head><body>
-<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">Studio</small></a>
+<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
 <nav><a href="./">Home</a><a href="tools/">Tools</a><a href="./#faq">FAQ</a></nav></header>
 <main><article>
 <h1>How to shift subtitle timing (SRT offset)</h1>
@@ -64,9 +64,14 @@ ffmpeg -itsoffset -0.5 -i in.srt out.srt    (0.5 s earlier)</pre>
 <li><b>Strange characters</b> (Ã¤ instead of ä): save the file as UTF-8.</li></ul>
 
 <h2 id="alternative">Avoid the problem: make captions from the final video</h2>
-<p>Captions made from the finished edit are in sync from the start. <a href="./">WordCaps Studio</a> (Windows, our app) transcribes the final MP4 on your PC, burns animated word-by-word captions into it and also writes an SRT. No account, no upload, no subscription. Disclosure: we make it, so weigh that accordingly. More free ways: <a href="how-to-make-word-by-word-captions.html">how to make word-by-word captions</a>.</p>
+<p>Captions made from the finished edit are in sync from the start. <a href="./">WordCaps 2</a> (Windows, our app) transcribes the final MP4 on your PC (German or English), can burn word-by-word captions into it in five looks, and also writes SRT and VTT. One video at a time. No account, no upload, no subscription. Disclosure: we make it, so weigh that accordingly. More free ways: <a href="how-to-make-word-by-word-captions.html">how to make word-by-word captions</a>.</p>
 <p>Related: <a href="import-srt-into-capcut.html">import an SRT file into CapCut</a> · <a href="burn-subtitles-into-video-free.html">burn subtitles into a video for free</a> · <a href="tools/">all free browser tools</a>.</p>
-<p><a class="cta" href="tools/subtitle-converter/">Open the free subtitle converter</a><a class="cta secondary" href="https://jaulana.itch.io/wordcaps">See WordCaps Studio on itch.io</a><a class="cta secondary shop2" href="https://volkster45.gumroad.com/l/ekgiuk">Buy on Gumroad</a></p>
+<p><a class="cta" href="tools/subtitle-converter/">Open the free subtitle converter</a></p>
+<div class="wc2box">
+<p><b>WordCaps 2:</b> German + English, 5 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription.</p>
+<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
+</div>
+<p class="studio-alt"><b>WordCaps Studio</b> is the earlier version (not WordCaps 2). It can caption several videos at once and has eight looks, plus SRT and ASS export. It remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a> and the previous Gumroad page (<a href="https://volkster45.gumroad.com/l/ekgiuk">ekgiuk</a>).</p>
 
 <h2>FAQ</h2>
 <details open><summary>How do I shift an SRT file by a few seconds?</summary><p>Open the <a href="tools/subtitle-converter/">subtitle converter</a>, drop the file, type the offset under <i>Shift timing</i> and download. Nothing is uploaded.</p></details>
@@ -75,6 +80,6 @@ ffmpeg -itsoffset -0.5 -i in.srt out.srt    (0.5 s earlier)</pre>
 <details><summary>Can I shift subtitles in VLC permanently?</summary><p>No, the VLC delay (G / H) only applies while you watch. Change the file with a converter, Subtitle Edit or FFmpeg.</p></details>
 <p class="note">VLC, HandBrake, Subtitle Edit and FFmpeg are projects of their respective owners; this guide is independent. Menu names can change between versions. Sources: FFmpeg documentation, option <code>-itsoffset</code> (ffmpeg.org/ffmpeg-all.html); VLC hotkeys (Tools → Preferences → Hotkeys).</p>
 </article></main>
-<footer>WordCaps Studio · <a href="./">Home</a> · <a href="tools/">Free tools</a> · <a href="import-srt-into-capcut.html">Import SRT into CapCut</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles in for free</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<footer>WordCaps 2 · <a href="./">Home</a> · <a href="tools/">Free tools</a> · <a href="import-srt-into-capcut.html">Import SRT into CapCut</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles in for free</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body></html>
