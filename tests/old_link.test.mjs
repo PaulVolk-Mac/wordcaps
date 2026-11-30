@@ -39,3 +39,11 @@ test('all 18 Studio notes keep Studio on itch.io and sell only WordCaps 2 on Gum
     assert.match(note, /The current product on Gumroad is <a [^>]+>WordCaps 2<\/a>, a different app/, rel);
   }
 });
+
+test('sentences after the new WordCaps 2 sentence still say they mean Studio', () => {
+  const text = Object.fromEntries(notes);
+  assert.ok(text['index.html'].includes('A free Lite build of WordCaps Studio (first 30 seconds per video)'));
+  const long = text['long-video-batch-auto-captions-offline.html'];
+  assert.ok(long.includes('WordCaps Studio is built for short clips.'));
+  assert.ok(!long.includes('It is built for short clips.'));
+});
