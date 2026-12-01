@@ -48,16 +48,17 @@ test('mobile: wide tables scroll inside their own box instead of widening the pa
 
 test('a second ofhrrc buy button sits directly after the demo clip', () => {
   const media = (html.match(/<div class="hero-media">[\s\S]*?<\/div>/) || [''])[0];
-  assert.ok(media.includes('demo_wc2_vorher_nachher.mp4'), 'demo in hero-media');
+  assert.ok(media.includes('demo_wc2_flow_v4c.mp4'), 'demo in hero-media');
   assert.ok(media.includes('cta-after-demo'), 'after-demo row');
   assert.ok(media.includes(`href="${BUY}"`), 'same ofhrrc link as the first button');
   assert.ok(media.includes('Get WordCaps 2 – $16.49 once'));
-  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_vorher_nachher.mp4'), 'button comes after the video');
+  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_flow_v4c.mp4'), 'button comes after the video');
   assert.equal([...hero.matchAll(/Get WordCaps 2 – \$16\.49 once/g)].length, 2);
   assert.ok(!media.includes('ekgiuk'));
 });
 
-test('demo caption names the synthetic voice and does not say Real before/after', () => {
+test('demo caption names the real German voice and does not say synthetic or Real before/after', () => {
   assert.equal(html.includes('Real before/after'), false);
-  assert.equal([...html.matchAll(/Demo clip \(synthetic voice\), captioned offline with WordCaps 2\./g)].length, 2);
+  assert.equal(html.includes('synthetic'), false);
+  assert.equal([...html.matchAll(/Demo clip \(real voice, German\), captioned offline with WordCaps 2\./g)].length, 2);
 });

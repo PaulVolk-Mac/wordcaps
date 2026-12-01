@@ -43,7 +43,8 @@ test('every WordCaps 2 buy page states German + English, 5 looks, one video at a
     const html = readFileSync(p, 'utf8');
     const rel = relative(root, p);
     const hasBox = html.includes('class="wc2box"') && html.includes('German + English, 5 looks, one video at a time');
-    const hasPhrase = html.includes('German + English, 5 looks, one video at a time');
+    const hasPhrase = html.includes('German + English, 5 looks, one video at a time')
+      || html.includes('Deutsch und Englisch, 5 Looks, ein Video nach dem anderen');
     const isIndex = rel === 'index.html';
     if (isIndex) {
       assert.ok(html.includes('one video at a time') && html.includes('five looks') || html.includes('Five looks'), rel);
@@ -79,7 +80,8 @@ test('guide ofhrrc buttons name $16.49 and do not use a Studio price', () => {
         assert.ok(!label.includes('€4.99'), rel + ' ' + label);
         // "WordCaps 2" contains a digit; only treat an actual price as a price.
         if (/[€$]|\d+\.\d+/.test(label)) {
-          assert.ok(label.includes('$16.49'), rel + ': ' + label);
+          const german = /^de[\\/]/.test(rel);
+          assert.ok(label.includes(german ? '16,49 $' : '$16.49'), rel + ': ' + label);
         }
       }
     }

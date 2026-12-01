@@ -28,8 +28,9 @@ test('no text still points readers to a previous Gumroad page', () => {
 });
 
 test('all 18 Studio notes keep Studio on itch.io and sell only WordCaps 2 on Gumroad', () => {
-  assert.equal(notes.length, 18);
-  for (const [rel, note] of notes) {
+  const english = notes.filter(([rel]) => !rel.startsWith('de'));
+  assert.equal(english.length, 18);
+  for (const [rel, note] of english) {
     assert.ok(note.includes('href="https://jaulana.itch.io/wordcaps"'), rel + ' itch link');
     const gum = [...note.matchAll(/<a [^>]*href="(https:\/\/volkster45\.gumroad\.com[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
     assert.equal(gum.length, 1, rel + ' exactly one Gumroad link');
@@ -46,4 +47,19 @@ test('sentences after the new WordCaps 2 sentence still say they mean Studio', (
   const long = text['long-video-batch-auto-captions-offline.html'];
   assert.ok(long.includes('WordCaps Studio is built for short clips.'));
   assert.ok(!long.includes('It is built for short clips.'));
+});
+
+test('German start page: Studio note keeps Studio on itch.io and sells only WordCaps 2 on Gumroad (A-710)', () => {
+  const german = notes.filter(([rel]) => rel.replace(/\/g, '/') === 'de/index.html');
+  assert.equal(german.length, 1);
+  const note = german[0][1];
+  assert.ok(note.includes('href="https://jaulana.itch.io/wordcaps"'), 'itch link');
+  const gum = [...note.matchAll(/<a [^>]*href="(https:\/\/volkster45\.gumroad\.com[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(gum.length, 1, 'exactly one Gumroad link');
+  assert.ok(gum[0][1].startsWith('https://volkster45.gumroad.com/l/ofhrrc?'), gum[0][1]);
+  assert.ok(gum[0][1].includes('utm_campaign=bruecke'), 'measurable');
+  assert.equal(gum[0][2], 'WordCaps 2', 'link text names the product it opens');
+  assert.match(note, /Das aktuelle Produkt auf Gumroad ist <a [^>]+>WordCaps 2<\/a>, eine andere App/);
+  assert.ok(note.includes('Eine kostenlose Lite-Version von WordCaps Studio (die ersten 30 Sekunden je Video)'));
+  assert.doesNotMatch(note, /früheren Gumroad-Seite/);
 });
