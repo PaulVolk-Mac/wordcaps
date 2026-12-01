@@ -16,7 +16,7 @@
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
 
 ## Earlier version
-WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It remains available on [itch.io](https://jaulana.itch.io/wordcaps) and the previous Gumroad page.
+WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It remains available on [itch.io](https://jaulana.itch.io/wordcaps).
 
 ## Guides
 - [How to make word-by-word captions (all ways)](https://paulvolk-mac.github.io/wordcaps/how-to-make-word-by-word-captions.html)
