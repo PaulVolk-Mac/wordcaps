@@ -226,8 +226,9 @@ test('workout plan generator: engine.js loads in <head>, plan renders before fir
 
 test('karaoke-style-captions: demo video + screenshot reserve their size (CLS 0.219 -> <0.1, A-217)', () => {
   const html = read('karaoke-style-captions.html');
-  assert.match(html, /<video src="demo_stoic\.mp4"[^>]*width="270" height="480"/);
-  assert.match(html, /<img class="wide" src="screenshot_3_styles\.jpg" width="1240" height="930"/);
+  assert.match(html, /<video src="demo_wc2_vorher_nachher\.mp4"[^>]*width="270" height="480"/);
+  for (const f of ['demo_wc2_vorher_nachher.mp4', 'demo_wc2_vorher_nachher.jpg', 'img/wc2_cover_five_looks.jpg']) assert.ok(existsSync(new URL('../' + f, import.meta.url)), f + ' fehlt');
+  assert.match(html, /<img class="wide" src="img\/wc2_cover_five_looks\.jpg" width="1280" height="720"/);
   const css = read('style.css');
   assert.match(css, /\.demo video\{[^}]*aspect-ratio:9\/16/);
   assert.match(css, /img\.wide\{[^}]*height:auto/, 'width/height attributes must not stretch the image');

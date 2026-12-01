@@ -12,7 +12,7 @@
 - Line length “normal” or short lines for Shorts (1–3 words).
 - Export SRT and VTT, optionally an MP4 with burned-in captions in five looks: Clean, Word by word, Pop-in, Marker, Bar.
 - Windows 10/11, 64-bit. No graphics card needed.
-- Without a license key: all features, no watermark, no account, videos up to 2:00 minutes.
+- Without a license key: all features, no watermark, no account, videos up to 30 seconds. [Download the free trial](https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.2/WordCaps2_1.0.2_portable.zip) (ZIP, about 508 MB).
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
 
 ## Earlier version

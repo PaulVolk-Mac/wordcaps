@@ -1,0 +1,28 @@
+// A-670: free 30-second trial is downloadable from the home page; no page keeps the old 2-minute claim.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const html = read('index.html');
+const URL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.2/WordCaps2_1.0.2_portable.zip';
+
+test('hero has exactly one trial download button next to the buy button', () => {
+  const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('class="buyfacts"'));
+  assert.equal(hero.split(`href="${URL_ZIP}"`).length - 1, 1);
+  assert.ok(hero.indexOf(URL_ZIP) > hero.indexOf('id="get"'), 'buy button stays first');
+  assert.match(hero, /Try free \(videos up to 30 sec\)/);
+});
+
+test('trial answer names the limit, the download and its size, visible and in JSON-LD', () => {
+  const answer = 'Without a license key: all features, no watermark, no account, videos up to 30 seconds.';
+  assert.equal(html.split(answer).length - 1, 2);
+  assert.match(html, /508 MB/);
+});
+
+test('no page, README or llms.txt still promises the 2-minute trial', () => {
+  for (const f of ['index.html', 'README.md', 'llms.txt']) {
+    assert.doesNotMatch(read(f), /2:00|2-min|2 minutes/i, f);
+    assert.match(read(f), /30[ -]sec/i, f);
+  }
+});
