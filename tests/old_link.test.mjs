@@ -28,7 +28,7 @@ test('no text still points readers to a previous Gumroad page', () => {
 });
 
 test('all 18 Studio notes keep Studio on itch.io and sell only WordCaps 2 on Gumroad', () => {
-  const english = notes.filter(([rel]) => !rel.startsWith('de'));
+  const english = notes.filter(([rel]) => !/^de[\\/]/.test(rel));
   assert.equal(english.length, 18);
   for (const [rel, note] of english) {
     assert.ok(note.includes('href="https://jaulana.itch.io/wordcaps"'), rel + ' itch link');
@@ -50,7 +50,7 @@ test('sentences after the new WordCaps 2 sentence still say they mean Studio', (
 });
 
 test('German start page: Studio note keeps Studio on itch.io and sells only WordCaps 2 on Gumroad (A-710)', () => {
-  const german = notes.filter(([rel]) => rel.replace(/\/g, '/') === 'de/index.html');
+  const german = notes.filter(([rel]) => /^de[\\/]index\.html$/.test(rel));
   assert.equal(german.length, 1);
   const note = german[0][1];
   assert.ok(note.includes('href="https://jaulana.itch.io/wordcaps"'), 'itch link');
