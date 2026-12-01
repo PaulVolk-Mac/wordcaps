@@ -39,14 +39,14 @@ test('structured offers pointing to ofhrrc use USD 16.49', () => {
 
 test('hero buy facts sit under the WordCaps 2 button as one short line', () => {
   const facts = (hero.match(/<p class="buyfacts">[\s\S]*?<\/p>/) || [''])[0];
-  assert.ok(facts.includes('Free 2-min trial'));
+  assert.ok(facts.includes('Free 30-sec trial'));
   assert.ok(facts.includes('Windows 10/11'));
   assert.ok(facts.includes('no watermark'));
   assert.ok(!facts.includes('tax, if applicable, is added at checkout'), 'tax moved to FAQ');
   assert.ok(!facts.includes('664 MB'), 'download size moved to FAQ');
-  assert.ok(!facts.includes('2:00 minutes'), 'trial length detail moved to FAQ');
+  assert.ok(!facts.includes('30 seconds'), 'trial length detail moved to FAQ');
   assert.ok(hero.indexOf('class="buyfacts"') > hero.indexOf('id="get"'));
-  for (const part of ['tax, if applicable, is added at checkout', '664 MB', '2:00 minutes']) {
+  for (const part of ['tax, if applicable, is added at checkout', '664 MB', 'videos up to 30 seconds']) {
     assert.ok(html.includes(part), 'FAQ should still name: ' + part);
   }
 });
