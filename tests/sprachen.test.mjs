@@ -49,3 +49,12 @@ test('sitemap lists both German pages', () => {
   const map = read('sitemap.xml');
   for (const u of [BASE + 'de/', BASE + 'coach-kit/de/']) assert.ok(map.includes(`<loc>${u}</loc>`), u);
 });
+
+test('German page offers the same 30-second trial as the English page', () => {
+  const zip = en.match(/id="trial" href="([^"]+)"/)[1];
+  assert.equal(de.split(`href="${zip}"`).length, en.split(`href="${zip}"`).length);
+  assert.ok(de.indexOf(`id="trial" href="${zip}"`) > de.indexOf('id="get"'), 'buy button stays first');
+  assert.doesNotMatch(de, /2:00|2[ -]Min/i);
+  assert.match(de, /bis 30 Sekunden/);
+  assert.match(de, /508 MB/);
+});
