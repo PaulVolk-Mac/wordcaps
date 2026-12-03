@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = 'https://paulvolk-mac.github.io/wordcaps/';
+const BASE = 'https://wordcaps.onkeljaulana.com/';
 const MAX_DEPTH = 2; // clicks from the home page
 
 const sitemap = readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');

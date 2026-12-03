@@ -23,7 +23,7 @@ test('head: title, description, canonical, one h1', () => {
   const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
   assert.ok(desc.length >= 120 && desc.length <= 170, `description ${desc.length}`);
   assert.ok(desc.includes('€14.99'));
-  assert.match(html, /<link rel="canonical" href="https:\/\/paulvolk-mac\.github\.io\/wordcaps\/coach-kit\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/wordcaps\.onkeljaulana\.com\/coach-kit\/">/);
   assert.equal([...html.matchAll(/<h1[ >]/g)].length, 1);
   assert.ok(!/noindex/i.test(html));
 });

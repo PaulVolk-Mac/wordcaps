@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const BASE = 'https://paulvolk-mac.github.io/wordcaps/';
+const BASE = 'https://wordcaps.onkeljaulana.com/';
 const read = f => readFileSync(root + f, 'utf8');
 const en = read('index.html');
 const de = read('de/index.html');
