@@ -73,7 +73,7 @@ t(L.ranges([], 1).length === 0, 'ranges of nothing');
 
 // --- page
 for (const m of new Set([...html.matchAll(/\$\('(\w+)'\)/g)].map(x => x[1]))) t(html.includes(`id="${m}"`), `ID exists: ${m}`);
-t(html.includes('<link rel="canonical" href="https://paulvolk-mac.github.io/wordcaps/tools/safe-zone-checker/">'), 'canonical unchanged');
+t(html.includes('<link rel="canonical" href="https://wordcaps.onkeljaulana.com/tools/safe-zone-checker/">'), 'canonical unchanged');
 t(html.includes('?ref=p03'), 'WordCaps link ?ref=p03');
 t(html.includes('data-cf-beacon') && html.includes('<!-- look-v4 -->') && html.includes('<!-- handy-ergo -->'), 'beacon, look v4 and phone ergonomics kept');
 t(!/\b(130|140|420|360) px\b/.test(html), 'no old approximations left in the texts');

@@ -1,6 +1,6 @@
 {
   "_readme": "Single source for the tool overview (tools/index.html) and the 'More free tools' block on every tool page. Edit here, then run: node scripts/build-tools.mjs  (check: node --test). Only tools with status 'live' are linked.",
-  "base": "https://paulvolk-mac.github.io/wordcaps/tools/",
+  "base": "https://wordcaps.onkeljaulana.com/tools/",
   "categories": [
     { "id": "video", "label": "Video" },
     { "id": "audio", "label": "Audio" },

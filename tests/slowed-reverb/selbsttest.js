@@ -50,7 +50,7 @@ const pk2=E.wavePeaks(new Float32Array(400).map((_,i)=>i%4===0?(i<200?0.2:0.9):0
 const d=E.demoSound(8000);t('Demo 8 s stereo',d.length===2&&d[0].length===64000);t('Demo hoerbar, nicht uebersteuert',E.peak(d)>0.2&&E.peak(d)<1.2);
 // HTML
 const ids=[...new Set([...js.matchAll(/\$\('([a-zA-Z0-9]+)'\)/g)].map(x=>x[1]))];t('alle IDs vorhanden ('+ids.length+')',ids.every(i=>h.includes('id="'+i+'"')));
-t('canonical',h.includes('<link rel="canonical" href="https://paulvolk-mac.github.io/wordcaps/tools/slowed-reverb/">'));
+t('canonical',h.includes('<link rel="canonical" href="https://wordcaps.onkeljaulana.com/tools/slowed-reverb/">'));
 t('WordCaps-Link ref=p15',h.includes('wordcaps/?ref=p15'));t('Slowed-Kanal-Link',h.includes('youtube.com/@slowedJaulana'));
 t('keine Platzhalter',!h.includes('/*ENGINE*/')&&!/TODO|lorem/i.test(h));t('Rechte-Hinweis',h.includes('does not change who owns it'));
 t('kein Server-Upload (kein fetch/XHR)',!/fetch\(|XMLHttpRequest|sendBeacon/.test(js));

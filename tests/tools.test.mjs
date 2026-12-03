@@ -10,7 +10,7 @@ import { ROOT, MARK, loadData, liveTools, plan, renderList, renderRelated, putRe
 
 const data = loadData();
 const live = liveTools(data);
-const SITE = 'https://paulvolk-mac.github.io/wordcaps/';
+const SITE = 'https://wordcaps.onkeljaulana.com/';
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8');
 
 function htmlFiles(dir = ROOT) {
@@ -396,7 +396,7 @@ test('pomodoro page: no product box and no shop link (Paul 29.11.)', () => {
 
 test('plan generator: og:image is a 1200x630 JPEG that exists, large twitter card (A-506)', () => {
   const html = read('tools', 'workout-plan-generator', 'index.html');
-  assert.ok(html.includes('<meta property="og:image" content="https://paulvolk-mac.github.io/wordcaps/tools/workout-plan-generator/og.jpg">'), 'og:image tag');
+  assert.ok(html.includes('<meta property="og:image" content="https://wordcaps.onkeljaulana.com/tools/workout-plan-generator/og.jpg">'), 'og:image tag');
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter card');
   const buf = readFileSync(join(ROOT, 'tools', 'workout-plan-generator', 'og.jpg'));
   let i = 2, size = null;
