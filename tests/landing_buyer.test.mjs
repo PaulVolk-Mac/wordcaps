@@ -46,7 +46,7 @@ test('hero buy facts sit under the WordCaps 2 button as one short line', () => {
   assert.ok(!facts.includes('664 MB'), 'download size moved to FAQ');
   assert.ok(!facts.includes('30 seconds'), 'trial length detail moved to FAQ');
   assert.ok(hero.indexOf('class="buyfacts"') > hero.indexOf('id="get"'));
-  for (const part of ['tax, if applicable, is added at checkout', '664 MB', 'videos up to 30 seconds']) {
+  for (const part of ['tax, if applicable, is added at checkout', '664 MB', 'the first 30 seconds of any video']) {
     assert.ok(html.includes(part), 'FAQ should still name: ' + part);
   }
 });
