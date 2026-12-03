@@ -135,7 +135,7 @@ test('tool pages: block with exactly the 3 related tools, between </main> and <f
     const b = html.indexOf(MARK.related[1]);
     assert.ok(a > html.indexOf('</main>') && b > a && b < html.indexOf('<footer'), `${t.slug}: position`);
     const hrefs = [...html.slice(a, b).matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-    assert.deepEqual(hrefs, [...t.related.map((r) => `../${r}/`), '../'], t.slug);
+    assert.deepEqual(hrefs, [...t.related.map((r) => `../${r}/`), ...(t.guides || []).map((g) => `../../${g.file}`), '../'], t.slug);
     assert.equal(html.split('<!-- related-tools:start').length, 2, `${t.slug}: block exists once`);
   }
 });
@@ -147,6 +147,20 @@ test('build helpers: escaping, idempotent regions, unknown related tool fails', 
   assert.equal(putRegion(once, MARK.related, 'BODY', '<footer'), once);
   assert.ok(once.indexOf('BODY') < once.indexOf('<footer'));
   assert.throws(() => renderRelated(data, { slug: 'x', related: ['no-such-tool'] }), /missing or not live/);
+  assert.throws(() => renderRelated(data, { slug: 'x', related: [], guides: [{ file: 'no-such-guide.html', title: 'x' }] }), /does not exist/);
+  assert.throws(() => renderRelated(data, { slug: 'x', related: [], guides: [{ file: '../index.html', title: 'x' }] }), /does not exist/);
+});
+
+test('caption tools link their step-by-step guides; tools without guides stay unchanged', () => {
+  for (const t of liveTools(data)) {
+    const html = read('tools', t.slug, 'index.html');
+    const links = [...html.matchAll(/<li><a href="\.\.\/\.\.\/([a-z0-9-]+\.html)">/g)].map((m) => m[1]);
+    assert.deepEqual(links, (t.guides || []).map((g) => g.file), `${t.slug}: guide links`);
+    for (const f of links) assert.ok(existsSync(join(ROOT, f)), `${t.slug}: ${f} missing`);
+    assert.equal(html.includes('Step-by-step guides'), links.length > 0, `${t.slug}: guide heading`);
+  }
+  assert.ok(liveTools(data).find((t) => t.slug === 'subtitle-converter').guides.length >= 2);
+  assert.ok(liveTools(data).find((t) => t.slug === 'safe-zone-checker').guides.length >= 2);
 });
 
 test('link checker: no dead internal links, tool links only to live tools', () => {

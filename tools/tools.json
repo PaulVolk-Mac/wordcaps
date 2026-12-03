@@ -17,7 +17,12 @@
       "categories": ["video"],
       "keywords": ["srt", "vtt", "ass", "txt", "subtitles", "captions", "timing", "sync", "shift"],
       "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 15h4M13 15h4M7 11h10\"/>",
-      "related": ["safe-zone-checker", "slowed-reverb", "teleprompter"]
+      "related": ["safe-zone-checker", "slowed-reverb", "teleprompter"],
+      "guides": [
+        { "file": "shift-subtitle-timing.html", "title": "How to shift subtitle timing (SRT offset)" },
+        { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
+        { "file": "burn-subtitles-into-video-free.html", "title": "Burn subtitles into a video for free" }
+      ]
     },
     {
       "slug": "safe-zone-checker",
@@ -28,7 +33,12 @@
       "categories": ["video"],
       "keywords": ["tiktok", "reels", "shorts", "instagram", "youtube", "overlay", "template", "safe area", "9:16"],
       "icon": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M9 6h6M9 18h3\"/>",
-      "related": ["subtitle-converter", "slowed-reverb", "hiit-timer"]
+      "related": ["subtitle-converter", "slowed-reverb", "hiit-timer"],
+      "guides": [
+        { "file": "free-auto-captions-youtube-shorts.html", "title": "Free auto captions for YouTube Shorts" },
+        { "file": "auto-captions-instagram-reels.html", "title": "Auto captions for Instagram Reels" },
+        { "file": "capcut-auto-captions-without-pro.html", "title": "CapCut auto captions without Pro" }
+      ]
     },
     {
       "slug": "hiit-timer",

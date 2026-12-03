@@ -90,6 +90,12 @@ const REL_CSS =
   '@media(max-width:820px){.rel ul{grid-template-columns:1fr}}' +
   '@media print{.rel{display:none}}';
 
+const GUIDE_CSS =
+  '.rel .gh{margin-top:20px}' +
+  '.rel ul.gl{display:block}' +
+  '.rel .gl li{margin:0 0 6px}' +
+  '.rel .gl li a{display:inline;min-height:0;padding:0;background:none;border:0;border-radius:0;color:var(--fg);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}';
+
 /** Tool page: three related tools + link to the overview. */
 export function renderRelated(data, tool) {
   const bySlug = Object.fromEntries(liveTools(data).map((t) => [t.slug, t]));
@@ -98,13 +104,21 @@ export function renderRelated(data, tool) {
     if (!t) throw new Error(`${tool.slug}: related tool "${slug}" is missing or not live`);
     return `<li><a href="../${esc(t.slug)}/">${icon(t)}<span><b>${esc(t.name)}</b><span>${esc(t.tagline)}</span></span></a></li>`;
   });
+  // Optional: step-by-step guides on the main site that fit this tool (file names in the site root).
+  const guides = (tool.guides || []).map((g) => {
+    if (!/^[a-z0-9-]+\.html$/.test(g.file) || !existsSync(join(ROOT, g.file))) {
+      throw new Error(`${tool.slug}: guide "${g.file}" does not exist`);
+    }
+    return `<li><a href="../../${esc(g.file)}">${esc(g.title)}</a></li>`;
+  });
   return [
-    `<style>${REL_CSS}</style>`,
+    `<style>${REL_CSS}${guides.length ? GUIDE_CSS : ''}</style>`,
     `<nav class="rel" aria-labelledby="rel-h">`,
     `<h2 id="rel-h">More free tools</h2>`,
     `<ul>`,
     ...items,
     `</ul>`,
+    ...(guides.length ? [`<h2 class="gh">Step-by-step guides</h2>`, `<ul class="gl">`, ...guides, `</ul>`] : []),
     `<p class="all"><a href="../">All free tools →</a></p>`,
     `</nav>`,
   ].join('\n');
