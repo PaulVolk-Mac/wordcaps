@@ -2,7 +2,7 @@
 
 **WordCaps 2** is a Windows app that adds word-by-word auto captions to your videos (TikTok, YouTube Shorts, Instagram Reels). It runs **offline on your PC**, with **no subscription, no account and no upload of your video**.
 
-- Website & FAQ: https://paulvolk-mac.github.io/wordcaps/
+- Website & FAQ: https://wordcaps.onkeljaulana.com/
 - Buy (Gumroad, $16.49 once; tax, if applicable, is added at checkout): https://volkster45.gumroad.com/l/ofhrrc
 
 ## What it does (version 1.0.1)
@@ -19,24 +19,24 @@
 WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It remains available on [itch.io](https://jaulana.itch.io/wordcaps).
 
 ## Guides
-- [How to make word-by-word captions (all ways)](https://paulvolk-mac.github.io/wordcaps/how-to-make-word-by-word-captions.html)
-- [WordCaps 2 vs CapCut auto captions](https://paulvolk-mac.github.io/wordcaps/wordcaps-vs-capcut.html)
-- [CapCut auto captions without Pro: 3 ways](https://paulvolk-mac.github.io/wordcaps/capcut-auto-captions-without-pro.html)
-- [Free & offline Submagic alternatives](https://paulvolk-mac.github.io/wordcaps/submagic-alternative.html)
-- [Free auto captions for YouTube Shorts](https://paulvolk-mac.github.io/wordcaps/free-auto-captions-youtube-shorts.html)
-- [Word-by-word subtitles in DaVinci Resolve (free version)](https://paulvolk-mac.github.io/wordcaps/davinci-resolve-word-by-word-subtitles.html)
-- [Word-by-word captions in Premiere Pro](https://paulvolk-mac.github.io/wordcaps/premiere-pro-word-by-word-captions.html)
-- [Burn subtitles into a video for free (no watermark)](https://paulvolk-mac.github.io/wordcaps/burn-subtitles-into-video-free.html)
-- [Karaoke style captions (highlight each word as it is spoken)](https://paulvolk-mac.github.io/wordcaps/karaoke-style-captions.html)
-- [Best offline subtitle generators for Windows (no upload)](https://paulvolk-mac.github.io/wordcaps/offline-subtitle-generator.html)
-- [CapCut auto captions not working? 8 fixes](https://paulvolk-mac.github.io/wordcaps/capcut-auto-captions-not-working.html)
-- [How to import an SRT file into CapCut](https://paulvolk-mac.github.io/wordcaps/import-srt-into-capcut.html)
-- [How to shift subtitle timing (SRT offset): 5 free ways](https://paulvolk-mac.github.io/wordcaps/shift-subtitle-timing.html)
-- [AutoSubs stays "Disconnected" in DaVinci Resolve – what works right now](https://paulvolk-mac.github.io/wordcaps/autosubs-disconnected-davinci-resolve.html)
-- [Subtitle Edit: word-by-word and karaoke highlight captions](https://paulvolk-mac.github.io/wordcaps/subtitle-edit-word-by-word-karaoke.html)
-- [Auto captions for long videos and many files – offline](https://paulvolk-mac.github.io/wordcaps/long-video-batch-auto-captions-offline.html)
-- [Auto captions for Instagram Reels: free ways, word by word](https://paulvolk-mac.github.io/wordcaps/auto-captions-instagram-reels.html)
-- [Free browser tools: subtitle converter (SRT/VTT/ASS), safe zone checker, timers](https://paulvolk-mac.github.io/wordcaps/tools/)
+- [How to make word-by-word captions (all ways)](https://wordcaps.onkeljaulana.com/how-to-make-word-by-word-captions.html)
+- [WordCaps 2 vs CapCut auto captions](https://wordcaps.onkeljaulana.com/wordcaps-vs-capcut.html)
+- [CapCut auto captions without Pro: 3 ways](https://wordcaps.onkeljaulana.com/capcut-auto-captions-without-pro.html)
+- [Free & offline Submagic alternatives](https://wordcaps.onkeljaulana.com/submagic-alternative.html)
+- [Free auto captions for YouTube Shorts](https://wordcaps.onkeljaulana.com/free-auto-captions-youtube-shorts.html)
+- [Word-by-word subtitles in DaVinci Resolve (free version)](https://wordcaps.onkeljaulana.com/davinci-resolve-word-by-word-subtitles.html)
+- [Word-by-word captions in Premiere Pro](https://wordcaps.onkeljaulana.com/premiere-pro-word-by-word-captions.html)
+- [Burn subtitles into a video for free (no watermark)](https://wordcaps.onkeljaulana.com/burn-subtitles-into-video-free.html)
+- [Karaoke style captions (highlight each word as it is spoken)](https://wordcaps.onkeljaulana.com/karaoke-style-captions.html)
+- [Best offline subtitle generators for Windows (no upload)](https://wordcaps.onkeljaulana.com/offline-subtitle-generator.html)
+- [CapCut auto captions not working? 8 fixes](https://wordcaps.onkeljaulana.com/capcut-auto-captions-not-working.html)
+- [How to import an SRT file into CapCut](https://wordcaps.onkeljaulana.com/import-srt-into-capcut.html)
+- [How to shift subtitle timing (SRT offset): 5 free ways](https://wordcaps.onkeljaulana.com/shift-subtitle-timing.html)
+- [AutoSubs stays "Disconnected" in DaVinci Resolve – what works right now](https://wordcaps.onkeljaulana.com/autosubs-disconnected-davinci-resolve.html)
+- [Subtitle Edit: word-by-word and karaoke highlight captions](https://wordcaps.onkeljaulana.com/subtitle-edit-word-by-word-karaoke.html)
+- [Auto captions for long videos and many files – offline](https://wordcaps.onkeljaulana.com/long-video-batch-auto-captions-offline.html)
+- [Auto captions for Instagram Reels: free ways, word by word](https://wordcaps.onkeljaulana.com/auto-captions-instagram-reels.html)
+- [Free browser tools: subtitle converter (SRT/VTT/ASS), safe zone checker, timers](https://wordcaps.onkeljaulana.com/tools/)
 
 ## About this repository
 This repository only hosts the website (GitHub Pages). The current app, WordCaps 2, is closed-source and sold on Gumroad. It is not related to other open-source projects named "wordcaps".
