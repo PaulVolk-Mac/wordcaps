@@ -55,6 +55,6 @@ test('German page offers the same 30-second trial as the English page', () => {
   assert.equal(de.split(`href="${zip}"`).length, en.split(`href="${zip}"`).length);
   assert.ok(de.indexOf(`id="trial" href="${zip}"`) > de.indexOf('id="get"'), 'buy button stays first');
   assert.doesNotMatch(de, /2:00|2[ -]Min/i);
-  assert.match(de, /bis 30 Sekunden/);
+  assert.match(de, /ersten 30 Sekunden jedes Videos/);
   assert.match(de, /508 MB/);
 });
