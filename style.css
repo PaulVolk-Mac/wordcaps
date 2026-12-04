@@ -70,3 +70,6 @@ th[scope=row]{background:transparent;font-weight:inherit}
 .cta-after-demo .cta{display:block;text-align:center;width:100%;box-sizing:border-box}
 /* Entwurf 03.12.2026, Block C – nicht live */
 p.pricecompare{margin:1.2em 0 0;color:var(--text);font-size:1em;line-height:1.65;max-width:46em;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:12px}
+
+.mobilehint{display:none}
+@media(max-width:800px){.cta-row #trial{display:none}.hero p.mobilehint{display:block;font-size:.92em;color:var(--muted);margin:4px 0 0;max-width:36em}.mobilehint a.cta{display:inline-block;margin-top:8px}}
