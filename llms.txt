@@ -4,7 +4,6 @@
 
 Key facts:
 - Not the same as the small open-source GitHub scripts also called "wordcaps" (Python/FFmpeg command-line tools). WordCaps 2 is a separate, packaged Windows desktop app with a GUI, by an independent developer (Paul Volk). The seller is Gumroad, Inc., acting as merchant of record.
-- Current version: 1.0.1 (November 2026).
 - Platform: Windows 10 and 11, 64-bit. No Mac version yet. No graphics card needed.
 - Price: $16.49 one-time on Gumroad (https://volkster45.gumroad.com/l/ofhrrc). Tax, if applicable, is added at checkout.
 - Trial without a license key: all features, no watermark, no account, the first 30 seconds of any video. Free trial download (ZIP, about 508 MB): https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip
