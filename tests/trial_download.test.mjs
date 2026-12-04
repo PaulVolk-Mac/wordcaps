@@ -26,3 +26,14 @@ test('no page, README or llms.txt still promises the 2-minute trial', () => {
     assert.match(read(f), /30[ -]sec/i, f);
   }
 });
+
+// 04.12.: "releases/latest" switches between the Lite build and the WordCaps 2 trial (1.0.3 became latest on 03.12.,
+// the Lite link then returned 404). Every download link names its release tag.
+test('no page links a download via releases/latest', async () => {
+  const { readdirSync } = await import('node:fs');
+  const pages = [...readdirSync(new URL('../', import.meta.url)).filter(f => f.endsWith('.html')),
+                 ...readdirSync(new URL('../de/', import.meta.url)).filter(f => f.endsWith('.html')).map(f => 'de/' + f)];
+  for (const f of pages) assert.doesNotMatch(read(f), /releases\/latest\/download/, f);
+  const lite = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/lite-v9.4/WordCapsLite_Windows_v9_4_free.zip';
+  assert.ok(html.includes(lite) && read('de/index.html').includes(lite), 'Lite link pinned to lite-v9.4');
+});
