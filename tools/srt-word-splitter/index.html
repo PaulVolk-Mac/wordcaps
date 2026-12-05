@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free SRT Word Splitter – Word-by-Word Subtitles Online</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%23e8542a%22/%3E%3Cg transform=%22translate%282.4 2.4%29 scale%28.8%29%22 fill=%22none%22 stroke=%22%230a0c11%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%223%22/%3E%3Cpath d=%22M7 11h4M13 11h4M7 15h7%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/">
+<!-- seo-meta -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free SRT Word Splitter – Word-by-Word Subtitles Online">
+<meta property="og:description" content="Split any SRT into word-by-word subtitles: 1, 2 or 3 words per caption for Shorts, Reels and TikTok. Free, runs in your browser, no upload, no sign-up.">
+<meta property="og:url" content="https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/">
+<meta property="og:image" content="https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/og.jpg">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "SRT Word Splitter", "url": "https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/", "description": "Split any SRT into word-by-word subtitles: 1, 2 or 3 words per caption for Shorts, Reels and TikTok. Free, runs in your browser, no upload, no sign-up.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/og.jpg"}
+</script>
+<!-- /seo-meta -->
+<meta name="description" content="Split any SRT into word-by-word subtitles: 1, 2 or 3 words per caption for Shorts, Reels and TikTok. Free, runs in your browser, no upload, no sign-up.">
+<meta name="theme-color" content="#0a0c11">
+<style>
+:root{--bg:#0a0c11;--panel:#11141b;--panel2:#161a23;--line:#ffffff12;--line2:#ffffff1f;--fg:#eef1f6;--mut:#8a93a5;--dim:#5d6577;
+--acc:#ff8a65;--acc2:#ff6f4d;--brk:#6fd3a0;--cur:var(--acc);--r:18px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1b2030 0%,var(--bg) 60%) fixed,var(--bg);color:var(--fg);
+font:15px/1.5 "Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body.brk{--cur:var(--brk)}
+a{color:inherit}
+header{max-width:1040px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;font-size:15px}
+.mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 4px 14px #ff6f4d40}
+.mark svg{width:16px;height:16px}
+.ghost{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:550;color:var(--mut);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;cursor:pointer;transition:color .15s,border-color .15s}
+.ghost:hover{color:var(--fg);border-color:#ffffff40}.ghost svg{width:14px;height:14px}
+main{max-width:1040px;margin:0 auto;padding:10px 20px 28px;display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:880px){main{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 50px #00000059}
+/* timer */
+.timer{display:flex;flex-direction:column;align-items:center}
+.seg{display:inline-flex;background:#0000004d;border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;margin-bottom:18px}
+.seg button{font:inherit;font-size:13px;font-weight:600;color:var(--mut);background:transparent;border:0;border-radius:9px;padding:7px 13px;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.seg button:hover{color:var(--fg)}.seg button.on{background:#ffffff14;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line2)}
+.ring{position:relative;width:min(78vw,330px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .track{stroke:#ffffff0f}
+.ring .prog{stroke:var(--cur);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .4s;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--cur) 45%,transparent))}
+.inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pill{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--cur);background:color-mix(in srgb,var(--cur) 14%,transparent);border-radius:999px;padding:4px 11px;transition:color .4s,background .4s}
+#clock{font-size:min(17vw,76px);font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+#phase{font-size:13px;color:var(--mut)}
+.dots{display:flex;gap:7px;margin-top:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff1f;transition:background .3s}.dots i.done{background:var(--cur)}.dots i.now{background:transparent;box-shadow:inset 0 0 0 1.5px var(--cur)}
+.ctrl{display:flex;align-items:center;gap:18px;margin-top:20px}
+.ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:#ffffff08;color:var(--mut);display:grid;place-items:center;cursor:pointer;transition:color .15s,background .15s}
+.ib:hover{color:var(--fg);background:#ffffff12}.ib svg{width:20px;height:20px}
+.play{width:76px;height:76px;border-radius:50%;border:0;background:var(--cur);color:#0a0c11;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px color-mix(in srgb,var(--cur) 40%,transparent);transition:transform .12s,background .4s}
+.play:hover{transform:scale(1.04)}.play:active{transform:scale(.97)}.play svg{width:30px;height:30px}
+.hint{margin-top:14px;font-size:12px;color:var(--dim)}.hint kbd{font:inherit;border:1px solid var(--line2);border-radius:5px;padding:0 5px;color:var(--mut)}
+/* sound */
+h2{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.tile{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:13px;border-radius:14px;border:1px solid var(--line);background:#ffffff06;color:var(--fg);cursor:pointer;text-align:left;font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--line2);background:#ffffff0b}
+.tile svg{width:22px;height:22px;color:var(--mut);transition:color .15s}
+.tile.on{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}.tile.on svg{color:var(--acc)}
+details.mix{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.mix summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+details.mix summary::-webkit-details-marker{display:none}details.mix summary::after{content:"+";font-size:18px;font-weight:400}details.mix[open] summary::after{content:"–"}
+.ch{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:12px;padding:9px 0}
+.ch b{font-size:13px;font-weight:550}.ch span{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--p,0%) 100% no-repeat,#ffffff17;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0008;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.opts{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font-size:14px;cursor:pointer}
+.sw small{display:block;color:var(--dim);font-size:12px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .t{flex:none;width:38px;height:22px;border-radius:999px;background:#ffffff1f;position:relative;transition:background .2s}
+.sw .t::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+.t{background:var(--acc)}.sw input:checked+.t::after{transform:translateX(16px)}
+button:focus-visible,.sw input:focus-visible+.t,input[type=range]:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.info{grid-column:1/-1;color:var(--mut);font-size:14px}
+.info details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.info summary{cursor:pointer;font-weight:600;color:var(--fg)}
+.info p{margin:10px 0 0}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 34px;color:var(--dim);font-size:13px}
+footer a{color:var(--mut)}footer a:hover{color:var(--fg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--acc:#7aa2ff;--acc2:#5b7cf0;--ok:#6fd3a0;--warn:#f5c451}
+.mark{background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 4px 14px #5b7cf040}
+h1{font:inherit;margin:0}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);background:color-mix(in srgb,var(--ok) 8%,transparent);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.badge svg{width:14px;height:14px}
+main{grid-template-columns:1fr}
+@media(min-width:880px){main{grid-template-columns:1fr 1fr}}
+.card h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 .tag{font-size:11px;letter-spacing:.06em;border-radius:999px;padding:3px 9px;background:#ffffff0d;color:var(--mut)}
+.card h2 .tag.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.card h2 .tag.bad{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.drop{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--line2);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s;margin-bottom:12px}
+.drop:hover,.drop.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.drop svg{flex:none;width:26px;height:26px;color:var(--acc)}
+.drop b{display:block;font-size:14px}.drop small{color:var(--dim);font-size:12px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+textarea{width:100%;min-height:230px;resize:vertical;background:#00000040;color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:12.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;outline:none;transition:border-color .15s}
+textarea:focus{border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+textarea::placeholder{color:var(--dim)}
+#stats{margin-top:10px;font-size:13px;color:var(--mut);min-height:20px;font-variant-numeric:tabular-nums}#stats b{color:var(--fg);font-weight:600}
+.tiles{grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{gap:8px;padding:11px 10px}
+.tile span{display:flex;flex-direction:column;line-height:1.25}
+.tile small{color:var(--dim);font-weight:500;font-size:11px}
+.shift{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 12px;padding:10px 12px;background:#ffffff06;border:1px solid var(--line);border-radius:14px}
+.shift>span{font-size:13px;font-weight:600}.shift>span small{display:block;color:var(--dim);font-size:12px;font-weight:400}
+.st{display:grid;grid-template-columns:30px 76px 30px;align-items:center;gap:4px}
+.st button{font:inherit;font-size:17px;line-height:1;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer;padding:0}
+.st button:hover{color:var(--fg);border-color:#ffffff40}
+.st input{font:inherit;font-size:17px;font-weight:600;text-align:center;width:100%;min-width:0;border:0;background:transparent;color:var(--fg);padding:2px 0;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.st input::-webkit-outer-spin-button,.st input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.st input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.sync{margin:0 0 12px;border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.sync summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;font-size:13px;font-weight:600}
+.sync summary small{display:block;color:var(--dim);font-size:12px;font-weight:400}
+.sync summary::-webkit-details-marker{display:none}.sync summary::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}.sync[open] summary::after{content:"–"}
+.sync .seg{display:flex;margin:2px 0 12px}.sync .seg button{flex:1;padding-inline:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.row.pt{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.row label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);min-width:0}
+.row select,.row input{font:inherit;font-size:14px;color:var(--fg);background:var(--soft,#ffffff0d);border:1px solid var(--line2);border-radius:10px;padding:9px 10px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.row select:focus-visible,.row input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{font-size:12px;color:var(--dim);margin:0 0 12px}
+textarea[readonly]#inp{opacity:.85}
+.acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14px;font-weight:650;border-radius:999px;padding:11px 20px;cursor:pointer;border:0;background:var(--acc);color:#0a0c11;box-shadow:0 8px 24px #5b7cf040;transition:transform .12s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}.btn svg{width:17px;height:17px}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.acts .ghost{font-size:14px;padding:10px 16px}
+#msg{margin-top:10px;font-size:13px;min-height:20px;color:var(--mut)}#msg.ok{color:var(--ok)}#msg.bad{color:var(--warn)}
+.cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.cta h2{text-transform:none;letter-spacing:-.01em;font-size:17px;color:var(--fg);margin:0 0 4px}
+.cta p{margin:0;color:var(--mut);max-width:640px;font-size:14px}
+.cta a.btn{text-decoration:none;white-space:nowrap}
+.buy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.buy p{margin:0;flex:1 1 240px;font-size:14px;color:var(--mut)}.buy p b{color:var(--fg)}.buy a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}.buy a:hover{background:var(--soft,#ffffff0d)}
+.info{display:grid;gap:10px}
+@media(max-width:560px){h1{font-size:14px}.badge span{display:none}.badge{padding:7px}.card{padding:18px}
+.tiles{grid-template-columns:repeat(6,1fr)}.tile{grid-column:span 2}.tile:nth-child(n+4){grid-column:span 3}textarea{min-height:170px}.acts .btn{flex:1 1 auto}}
+</style>
+<!-- look-v4 -->
+<style>
+/* v4 "Schlicht" (Paul R-1395, 16.11.): weiss und ruhig, Hell/Dunkel folgt Windows (prefers-color-scheme), Umschalter Auto/Light/Dark.
+   Nur Optik als Ueberlagerung, Engine unveraendert. Systemschrift (Segoe UI Variable) = keine externen Schriften. */
+:root{color-scheme:light;--bg:#fafafa;--panel:#ffffff;--panel2:#ffffff;--line:#e6e6e9;--line2:#d4d4d8;--fg:#18181b;--mut:#52525b;--dim:#5f5f67;--ok:#166534;
+--acc:#e0531f;--acc2:#e0531f;--brk:#16a34a;--soft:#f4f4f5;--onacc:#ffffff;--shadow:0 1px 2px #18181b0d,0 1px 1px #18181b08;--r:12px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1c1c;--panel:#262626;--panel2:#262626;--line:#ffffff17;--line2:#ffffff26;--fg:#f4f4f5;--mut:#b4b4bb;--dim:#9d9da6;--ok:#6fd3a0;
+--acc:#ff8a5c;--acc2:#ff8a5c;--brk:#4ade80;--soft:#ffffff0d;--onacc:#1c1c1c;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c1c1c;--panel:#262626;--panel2:#262626;--line:#ffffff17;--line2:#ffffff26;--fg:#f4f4f5;--mut:#b4b4bb;--dim:#9d9da6;--ok:#6fd3a0;
+--acc:#ff8a5c;--acc2:#ff8a5c;--brk:#4ade80;--soft:#ffffff0d;--onacc:#1c1c1c;--shadow:none}}
+body{background:var(--bg)!important;color:var(--fg)!important;font:15px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif!important}
+.mark{background:var(--fg)!important;box-shadow:none!important;border-radius:8px!important}.mark svg{stroke:var(--bg)}
+.brand{font-weight:600!important}
+.ghost{background:var(--panel)!important;color:var(--fg)!important;border-color:var(--line2)!important;border-radius:8px!important}
+.ghost:hover{border-color:var(--dim)!important}
+.card{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:var(--shadow)!important}
+.seg{background:var(--soft)!important;border:0!important;border-radius:10px!important}
+.seg button.on{background:var(--panel)!important;color:var(--fg)!important;box-shadow:0 0 0 1px var(--line2),var(--shadow)!important}
+.ring circle{stroke-width:5!important}.ring .track{stroke:var(--line)!important}.ring .prog{filter:none!important}
+#clock{font-weight:600!important;letter-spacing:-.035em!important;color:var(--fg)}
+.pill{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+.dots i{background:var(--line2)!important}.dots i.done{background:var(--cur)!important}.dots i.now{background:transparent!important}
+.ib{background:var(--panel)!important;border-color:var(--line2)!important;color:var(--fg)!important}
+.ib:hover{background:var(--soft)!important}
+.play{background:var(--cur)!important;color:var(--onacc)!important;box-shadow:none!important}
+.hint kbd{background:var(--soft)!important;border-color:var(--line2)!important}
+h2{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600!important;color:var(--fg)!important}
+.tile{background:var(--panel)!important;border-color:var(--line)!important;color:var(--fg)!important;border-radius:10px!important}
+.tile:hover{background:var(--soft)!important;border-color:var(--line2)!important}
+.tile.on{background:color-mix(in srgb,var(--acc) 9%,var(--panel))!important;border-color:var(--acc)!important}
+input[type=range]{background:linear-gradient(var(--acc),var(--acc)) 0/var(--p,0%) 100% no-repeat,var(--line2)!important}
+input[type=range]::-webkit-slider-thumb{background:var(--panel)!important;box-shadow:0 0 0 1.5px var(--acc),0 1px 3px #0003!important}
+input[type=range]::-moz-range-thumb{background:var(--panel)!important;box-shadow:0 0 0 1.5px var(--acc)}
+.sw .t{background:var(--line2)!important}.sw .t::after{box-shadow:0 1px 2px #0003}
+.sw input:checked+.t{background:var(--acc)!important}
+.info details{background:var(--panel)!important;border-color:var(--line)!important}
+footer a{color:var(--fg)!important}
+/* Umschalter Auto / Light / Dark */
+.theme{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px;gap:2px;margin-left:auto}
+.theme button{font:inherit;font-size:12.5px;font-weight:550;color:var(--mut);background:transparent;border:0;border-radius:6px;padding:5px 10px;cursor:pointer}
+.theme button[aria-pressed=true]{background:var(--panel);color:var(--fg);box-shadow:0 0 0 1px var(--line2)}
+.theme button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:480px){.theme button{padding:5px 7px;font-size:12px}.ghost svg+span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* v4 Einbau: Reste aus v2 (dunkle Flaechen) */
+textarea,.wave{background:var(--soft)!important}
+.wave .ph{background:var(--fg)!important;box-shadow:none!important}
+.ic{background:var(--soft)!important}
+.bar2{background:var(--line)!important}
+</style>
+<script data-look="v4">
+/* v4 Umschalter: Auto (wie Windows) / Light / Dark, Wahl in localStorage. Laeuft vor dem ersten Zeichnen. */
+(function(){var K="tool-theme",d=document.documentElement,m=document.querySelector('meta[name=theme-color]');
+function setz(w){if(w==="light"||w==="dark")d.setAttribute("data-theme",w);else d.removeAttribute("data-theme");
+ if(m)m.setAttribute("content",getComputedStyle(d).getPropertyValue("--bg").trim()||"#fafafa");
+ document.querySelectorAll(".theme button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===w))});}
+var w="auto";try{w=localStorage.getItem(K)||"auto"}catch(e){}
+if(w!=="auto")d.setAttribute("data-theme",w);
+document.addEventListener("DOMContentLoaded",function(){var h=document.querySelector("header");if(!h)return;
+ var g=h.querySelector(".theme");if(!g){g=document.createElement("div");g.className="theme";g.setAttribute("role","group");g.setAttribute("aria-label","Appearance");
+  [["auto","Auto"],["light","Light"],["dark","Dark"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.t=x[0];b.textContent=x[1];
+   b.title=x[0]==="auto"?"Follow your system (Windows/phone setting)":x[1]+" mode";g.appendChild(b)});
+  h.insertBefore(g,h.querySelector(".ghost"))}
+ g.querySelectorAll("button").forEach(function(b){b.onclick=function(){w=b.dataset.t;try{localStorage.setItem(K,w)}catch(e){}setz(w)}});setz(w);
+ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){setz(w)});});})();
+
+</script>
+<!-- /look-v4 -->
+<!-- handy-ergo -->
+<style>
+@media (pointer:coarse),(max-width:600px){
+button,.btn,select,[role=button],input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px!important}
+a.btn{display:inline-flex!important;align-items:center;justify-content:center}
+summary{padding-block:12px!important}
+/* Regler: 44 px hohe Tippflaeche, sichtbare Spur bleibt duenn (Hintergrund nur im Inhaltsbereich) */
+input[type=range]{box-sizing:content-box!important;height:8px!important;padding-block:18px!important;
+  background-clip:content-box!important;background-origin:content-box!important}
+small,.tag,.tile span{font-size:12px!important}
+/* Schmale Knoepfe (Backlog spiel 16.11., nach #42): gezielt je Bauteil statt pauschaler Mindestbreite */
+.theme button,.ghost{min-width:44px!important;justify-content:center}
+/* Stepper -/+: Tippflaeche 44x44, sichtbarer Ring bleibt klein (transparenter Rand + innerer Schatten) */
+.st button{width:44px!important;height:44px!important;border:8px solid transparent!important;background-clip:padding-box!important;
+  box-shadow:inset 0 0 0 1px var(--line2)!important}
+.num .st{grid-template-columns:44px minmax(0,1fr) 44px!important;gap:0!important}
+.num{padding-inline:4px!important}
+.st:not(.num .st){grid-template-columns:44px 76px 44px!important;gap:0!important}
+/* Noise-Machine Timer: 7 Segmente brauchen 7x44 px -> Leiste nutzt die Kartenpolsterung mit */
+.player .seg{gap:0!important;padding:2px!important;width:calc(100% + 12px)!important;margin-inline:-6px!important}
+}
+</style>
+<!-- /handy-ergo -->
+<style>.shift{flex-wrap:wrap}.shift>span{flex:1 1 170px}.shift .seg{margin:0}#sizes{grid-template-columns:repeat(3,1fr)}#sizes .tile{grid-column:auto}#sizes .tile span{font-size:14px}</style>
+<!-- faq-ld:start (generated from tools/tools.json by scripts/build-tools.mjs - do not edit by hand) -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I split an SRT file into single words?","acceptedAnswer":{"@type":"Answer","text":"Drop or paste the subtitle file, keep “1 word” selected and press Download. Every subtitle is cut into captions of one word each. Together they fill exactly the time of the original line, so nothing moves out of sync between lines."}},{"@type":"Question","name":"How is the time of each word calculated?","acceptedAnswer":{"@type":"Answer","text":"It is estimated. A subtitle file only stores when a line starts and ends, not when each word is spoken. “By word length” gives longer words more time and adds a short pause after commas and full stops. “Even” gives every word the same time. Both look right for normal speech. If someone pauses in the middle of a line, single words can be a few tenths of a second early or late."}},{"@type":"Question","name":"Can I get two or three words per caption?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick “2 words” or “3 words”. A caption never runs across the end of a sentence, so a new sentence always starts a new caption. This is easier to read when people speak fast."}},{"@type":"Question","name":"Some words flash by too fast – what can I do?","acceptedAnswer":{"@type":"Answer","text":"The status line shows the shortest caption. If it is below about 0.15 seconds, the line holds too many words for one-word captions. Switch to 2 or 3 words per caption."}},{"@type":"Question","name":"How do I use the file in CapCut, DaVinci Resolve or Premiere Pro?","acceptedAnswer":{"@type":"Answer","text":"Save it as SRT and import it like any other subtitle file. Each word is then its own subtitle clip on the timeline, and one style applies to all of them. The step-by-step guides are linked below."}},{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The splitting is plain JavaScript in this page. Once the page has loaded it even works offline."}},{"@type":"Question","name":"Does it work in every language?","acceptedAnswer":{"@type":"Answer","text":"It works for every language that puts spaces between words, including accents and umlauts. Chinese, Japanese and Thai are written without spaces and cannot be split this way."}},{"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Input: SRT, VTT and ASS/SSA. Output: SRT, VTT or ASS (1080×1920). Styling tags are removed, and two-line subtitles are joined before splitting."}}]}</script>
+<!-- faq-ld:end -->
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0c11" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h4M13 11h4M7 15h7"/></svg></span><h1>SRT Word Splitter – word-by-word subtitles</h1></div>
+  <span class="badge" title="Your file never leaves your computer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>100% in your browser · no upload</span></span>
+<div class="theme" role="group" aria-label="Appearance"><button type="button" data-t="auto" title="Follow your system (Windows/phone setting)" aria-pressed="true">Auto</button><button type="button" data-t="light" title="Light mode" aria-pressed="false">Light</button><button type="button" data-t="dark" title="Dark mode" aria-pressed="false">Dark</button></div>
+  </header>
+<main>
+<section class="card" aria-label="Input">
+  <h2>Your subtitles <span class="tag" id="detected">no file yet</span></h2>
+  <label class="drop" id="drop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    <span><b id="fname">Drop a subtitle file here or click to choose</b><small>.srt · .vtt · .ass – or paste the text below</small></span>
+    <input type="file" id="file" accept=".srt,.vtt,.ass,.ssa,.txt">
+  </label>
+  <textarea id="inp" spellcheck="false" aria-label="Subtitles to split" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here"></textarea>
+  <div id="stats">Reads SRT, WebVTT and ASS/SSA. Nothing is uploaded.</div>
+</section>
+<section class="card" aria-label="Output">
+  <h2>Words per caption</h2>
+  <div class="tiles" id="sizes" role="radiogroup" aria-label="Words per caption"><button type="button" class="tile on" role="radio" aria-checked="true" data-n="1"><span>1 word<small>one at a time</small></span></button><button type="button" class="tile" role="radio" aria-checked="false" data-n="2"><span>2 words<small>short pairs</small></span></button><button type="button" class="tile" role="radio" aria-checked="false" data-n="3"><span>3 words<small>easier to read</small></span></button></div>
+  <div class="shift">
+    <span>Timing inside a line<small>estimated – a subtitle file has no time per word</small></span>
+    <div class="seg" id="modes" role="group" aria-label="Timing inside a line"><button type="button" class="on" aria-pressed="true" data-m="len">By word length</button><button type="button" aria-pressed="false" data-m="even">Even</button></div>
+  </div>
+  <div class="shift">
+    <span>Look<small>common for Shorts, Reels and TikTok</small></span>
+    <div class="seg" role="group" aria-label="Look"><button type="button" id="up" aria-pressed="false">UPPERCASE</button><button type="button" id="np" aria-pressed="false">No punctuation</button></div>
+  </div>
+  <div class="shift">
+    <span>Save as<small>ASS is 1080×1920, for CapCut and Aegisub</small></span>
+    <div class="seg" id="fmts" role="group" aria-label="Output format"><button type="button" class="on" aria-pressed="true" data-f="srt">SRT</button><button type="button" aria-pressed="false" data-f="vtt">VTT</button><button type="button" aria-pressed="false" data-f="ass">ASS</button></div>
+  </div>
+  <textarea id="out" readonly spellcheck="false" aria-label="Word-by-word subtitles" placeholder="Your word-by-word subtitles appear here"></textarea>
+  <div class="acts">
+    <button class="btn" id="dl" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/></svg><span id="dlt">Download .srt</span></button>
+    <button class="ghost" id="cp" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button>
+    <button class="ghost" id="clr" type="button"><span>Clear</span></button>
+  </div>
+  <div id="msg" role="status"></div>
+</section>
+<div class="buy"><p><b>Need the real timing of every word?</b> This tool has to estimate it, because a subtitle file only knows when a line starts and ends. WordCaps 2 listens to the audio of your video and times each word – offline on Windows, one-time purchase, no subscription. WordCaps 2: German + English, 5 looks, one video at a time.</p><a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=tool_srt-word-splitter&amp;utm_medium=box&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Ftool-srt-word-splitter-box.bruecke.invalid" rel="noopener">See WordCaps 2</a></div>
+<div class="info" id="how">
+<details><summary>How do I split an SRT file into single words?</summary><p>Drop or paste the subtitle file, keep “1 word” selected and press Download. Every subtitle is cut into captions of one word each. Together they fill exactly the time of the original line, so nothing moves out of sync between lines.</p></details>
+<details><summary>How is the time of each word calculated?</summary><p>It is estimated. A subtitle file only stores when a line starts and ends, not when each word is spoken. “By word length” gives longer words more time and adds a short pause after commas and full stops. “Even” gives every word the same time. Both look right for normal speech. If someone pauses in the middle of a line, single words can be a few tenths of a second early or late.</p></details>
+<details><summary>Can I get two or three words per caption?</summary><p>Yes. Pick “2 words” or “3 words”. A caption never runs across the end of a sentence, so a new sentence always starts a new caption. This is easier to read when people speak fast.</p></details>
+<details><summary>Some words flash by too fast – what can I do?</summary><p>The status line shows the shortest caption. If it is below about 0.15 seconds, the line holds too many words for one-word captions. Switch to 2 or 3 words per caption.</p></details>
+<details><summary>How do I use the file in CapCut, DaVinci Resolve or Premiere Pro?</summary><p>Save it as SRT and import it like any other subtitle file. Each word is then its own subtitle clip on the timeline, and one style applies to all of them. The step-by-step guides are linked below.</p></details>
+<details><summary>Is my file uploaded?</summary><p>No. The splitting is plain JavaScript in this page. Once the page has loaded it even works offline.</p></details>
+<details><summary>Does it work in every language?</summary><p>It works for every language that puts spaces between words, including accents and umlauts. Chinese, Japanese and Thai are written without spaces and cannot be split this way.</p></details>
+<details><summary>Which formats are supported?</summary><p>Input: SRT, VTT and ASS/SSA. Output: SRT, VTT or ASS (1080×1920). Styling tags are removed, and two-line subtitles are joined before splitting.</p></details>
+</div>
+</main>
+<!-- related-tools:start (generated from tools/tools.json by scripts/build-tools.mjs - do not edit by hand) -->
+<style>.rel{max-width:1040px;margin:0 auto;padding:0 20px 26px}.rel h2{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0 0 10px;color:var(--fg)}.rel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.rel li a{display:flex;gap:12px;align-items:center;height:100%;min-height:64px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--fg);text-decoration:none;transition:border-color .15s}.rel li a:hover{border-color:var(--line2)}.rel a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.rel .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center}.rel .ic svg{width:18px;height:18px;stroke:var(--fg);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rel b{display:block;font-weight:600;font-size:14.5px;line-height:1.3}.rel li span span{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}.rel .all{margin:12px 0 0;font-size:14px}.rel .all a{display:inline-block;padding:10px 0;color:var(--fg);font-weight:600}@media(max-width:820px){.rel ul{grid-template-columns:1fr}}@media print{.rel{display:none}}.rel .gh{margin-top:20px}.rel ul.gl{display:block}.rel .gl li{margin:0 0 6px}.rel .gl li a{display:inline;min-height:0;padding:0;background:none;border:0;border-radius:0;color:var(--fg);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}</style>
+<nav class="rel" aria-labelledby="rel-h">
+<h2 id="rel-h">More free tools</h2>
+<ul>
+<li><a href="../subtitle-converter/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></span><span><b>Subtitle Converter</b><span>SRT, VTT, ASS and TXT – convert and shift timing.</span></span></a></li>
+<li><a href="../safe-zone-checker/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 6h6M9 18h3"/></svg></span><span><b>TikTok / Reels / Shorts Safe Zone Checker</b><span>See what TikTok, Reels and Shorts buttons cover.</span></span></a></li>
+<li><a href="../teleprompter/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h10M7 12h6"/></svg></span><span><b>Online Teleprompter</b><span>Scrolling script with speed, mirror mode and timer.</span></span></a></li>
+</ul>
+<h2 class="gh">Step-by-step guides</h2>
+<ul class="gl">
+<li><a href="../../import-srt-into-capcut.html">How to import an SRT file into CapCut</a></li>
+<li><a href="../../davinci-resolve-word-by-word-subtitles.html">Word-by-word subtitles in DaVinci Resolve</a></li>
+<li><a href="../../premiere-pro-word-by-word-captions.html">Word-by-word captions in Premiere Pro</a></li>
+</ul>
+<p class="all"><a href="../">All free tools →</a></p>
+</nav>
+<!-- related-tools:end -->
+<footer>Free tool by the maker of <a href="../../">WordCaps 2</a>. More free tools: <a href="../subtitle-converter/">Subtitle converter</a> · <a href="../safe-zone-checker/">Safe zone checker</a> · <a href="../">all tools</a>. Not affiliated with TikTok, YouTube, CapCut, Blackmagic Design or Adobe. · <a href="../../impressum.html">Legal notice (Impressum)</a></footer>
+<script>
+"use strict";
+function t2ms(s){s=s.trim().replace(',', '.');const p=s.split(':');let h=0,m=0,sec=0;
+  if(p.length===3){h=+p[0];m=+p[1];sec=+p[2];}else if(p.length===2){m=+p[0];sec=+p[1];}else return NaN;
+  return Math.round(((h*60+m)*60+sec)*1000);}
+function pad(n,l){return String(n).padStart(l,'0');}
+function ms2(ms,sep){ms=Math.max(0,Math.round(ms));const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60,r=ms%1000;return pad(h,2)+':'+pad(m,2)+':'+pad(s,2)+sep+pad(r,3);}
+function ms2ass(ms){ms=Math.max(0,Math.round(ms));const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60,cs=Math.floor((ms%1000)/10);return h+':'+pad(m,2)+':'+pad(s,2)+'.'+pad(cs,2);}
+function clean(t){return t.replace(/<[^>]+>/g,'').replace(/\{[^}]*\}/g,'').trim();}
+function parse(src){
+  src=src.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const cues=[];
+  if(/^\s*\[Script Info\]/i.test(src)||/^Dialogue:/m.test(src)){
+    let fields=null;
+    for(const line of src.split('\n')){
+      if(/^Format:/i.test(line)&&fields===null&&/Start/i.test(line)&&/Text/i.test(line)){fields=line.slice(7).split(',').map(x=>x.trim().toLowerCase());continue;}
+      if(!/^Dialogue:/i.test(line))continue;
+      const f=fields||['layer','start','end','style','name','marginl','marginr','marginv','effect','text'];
+      const parts=line.slice(9).split(',');const ti=f.indexOf('text');
+      const rec={};f.forEach((k,i)=>{rec[k]=i===ti?parts.slice(i).join(','):(parts[i]||'').trim();});
+      const text=clean(rec.text.replace(/\\N/gi,'\n').replace(/\\n/g,'\n').replace(/\\h/g,' '));
+      const a=t2ms(rec.start),b=t2ms(rec.end);if(!isNaN(a)&&!isNaN(b)&&text)cues.push({a,b,text});
+    }
+    return cues;
+  }
+  const blocks=src.split(/\n\s*\n/);
+  for(const bl of blocks){
+    const lines=bl.split('\n').filter(l=>l.trim()!=='');
+    const i=lines.findIndex(l=>l.includes('-->'));if(i<0)continue;
+    const m=lines[i].match(/([\d:.,]+)\s*-->\s*([\d:.,]+)/);if(!m)continue;
+    const a=t2ms(m[1]),b=t2ms(m[2]);if(isNaN(a)||isNaN(b))continue;
+    const text=lines.slice(i+1).map(clean).filter(Boolean).join('\n');
+    if(text)cues.push({a,b,text});
+  }
+  return cues;
+}
+function build(cues,fmt){
+  if(fmt==='srt')return cues.map((c,i)=>(i+1)+'\n'+ms2(c.a,',')+' --> '+ms2(c.b,',')+'\n'+c.text).join('\n\n')+'\n';
+  if(fmt==='vtt')return 'WEBVTT\n\n'+cues.map(c=>ms2(c.a,'.')+' --> '+ms2(c.b,'.')+'\n'+c.text).join('\n\n')+'\n';
+  if(fmt==='txt')return cues.map(c=>c.text.replace(/\n/g,' ')).join('\n')+'\n';
+  if(fmt==='txtt')return cues.map(c=>'['+ms2(c.a,'.').slice(0,8)+'] '+c.text.replace(/\n/g,' ')).join('\n')+'\n';
+  const head='[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,60,60,420,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n';
+  return head+cues.map(c=>'Dialogue: 0,'+ms2ass(c.a)+','+ms2ass(c.b)+',Default,,0,0,0,,'+c.text.replace(/\n/g,'\\N')).join('\n')+'\n';
+}
+
+
+// ===== Word splitting =====
+// A subtitle file only knows when a line starts and ends. The time inside a line is shared
+// among its words here - an estimate, never a measurement.
+const LET=/[\p{L}\p{N}]/u,LETS=/[\p{L}\p{N}]/gu,EDGE_A=/^[^\p{L}\p{N}]+/u,EDGE_B=/[^\p{L}\p{N}]+$/u;
+const STOP=/[.!?…]["'”’)\]]*$/,PAUSE=/[,;:]["'”’)\]]*$/;
+// Words of one subtitle: {t: text to show, end: closes a sentence, w: weight for timing by word length}.
+// A dash between two words splits them. A token without any letter (a lone "-" or "...") never
+// stands alone: it joins the next word, or the previous one at the end of the line.
+function toks(text,o){o=o||{};
+  const raw=String(text).replace(/\s+/g,' ').replace(/([—–])(?=\S)/g,'$1 ').trim().split(' ').filter(Boolean);
+  const list=[];let pre='';
+  for(const w of raw){
+    if(!LET.test(w)){if(!o.nopunct)pre=pre?pre+' '+w:w;continue;}
+    list.push(pre?pre+' '+w:w);pre='';
+  }
+  if(pre){if(list.length)list[list.length-1]+=' '+pre;else list.push(pre);}
+  return list.map((w,i)=>{
+    let t=o.nopunct?w.replace(EDGE_A,'').replace(EDGE_B,''):w;if(o.upper)t=t.toUpperCase();
+    const end=STOP.test(w),last=i===list.length-1;
+    return {t,end,w:Math.max(1,(w.match(LETS)||[]).length)+2+(last?0:end?3:PAUSE.test(w)?2:0)};
+  });
+}
+function tokens(text,o){return toks(text,o).map(x=>x.t);}
+// o: {n: 1-3 words per caption, mode: 'len' (default) | 'even', upper, nopunct}
+function splitCues(cues,o){o=o||{};const n=Math.min(3,Math.max(1,parseInt(o.n,10)||1)),even=o.mode==='even',out=[];
+  for(const c of cues){
+    const ws=toks(c.text,o);if(!ws.length)continue;
+    if(!(c.b>c.a)){out.push({a:c.a,b:c.b,text:c.text});continue;}
+    const groups=[];let g=[];
+    ws.forEach((w,i)=>{g.push(w);if(g.length===n||w.end||i===ws.length-1){groups.push(g);g=[];}});
+    const wt=groups.map(x=>x.reduce((s,w)=>s+(even?1:w.w),0)),W=wt.reduce((s,x)=>s+x,0),D=c.b-c.a;
+    let acc=0,prev=c.a;
+    groups.forEach((x,i)=>{acc+=wt[i];let end=i===groups.length-1?c.b:c.a+Math.round(D*acc/W);if(end<prev)end=prev;
+      out.push({a:prev,b:end,text:x.map(w=>w.t).join(' ')});prev=end;});
+  }
+  return out;
+}
+function splitSrt(src,fmt,o){const cues=parse(src),out=splitCues(cues,o);let words=0,shortest=0;
+  for(const c of cues)words+=toks(c.text,o).length;
+  out.forEach((c,i)=>{const d=c.b-c.a;if(i===0||d<shortest)shortest=d;});
+  return {out:out.length?build(out,fmt):'',n:out.length,cuesIn:cues.length,words,shortest,end:out.length?out[out.length-1].b:0};
+}
+
+if(typeof document!=='undefined'&&document.body){
+const $=id=>document.getElementById(id);
+const DROP='Drop a subtitle file here or click to choose',IDLE='Reads SRT, WebVTT and ASS/SSA. Nothing is uploaded.';
+let n=1,mode='len',fmt='srt',upper=false,nopunct=false,name='subtitles',tmr=0;
+try{const s=JSON.parse(localStorage.getItem('wordsplit1')||'null');
+  if(s){if([1,2,3].includes(s.n))n=s.n;if(s.mode==='even')mode='even';if(['srt','vtt','ass'].includes(s.fmt))fmt=s.fmt;upper=s.upper===true;nopunct=s.nopunct===true;}}catch(e){}
+function keep(){try{localStorage.setItem('wordsplit1',JSON.stringify({n,mode,fmt,upper,nopunct}))}catch(e){}}
+function detect(s){s=s.replace(/^﻿/,'').trimStart();if(!s)return '';if(/^\[Script Info\]/i.test(s)||/^Dialogue:/m.test(s))return 'ASS';if(/^WEBVTT/.test(s))return 'VTT';if(/\d,\d{3}\s*-->/.test(s))return 'SRT';if(/-->/.test(s))return 'VTT';return '?'}
+function msg(t,c){$('msg').textContent=t;$('msg').className=c||''}
+function mark(box,key,val,attr){[...$(box).children].forEach(b=>{const on=b.dataset[key]===String(val);b.classList.toggle('on',on);b.setAttribute(attr,on)})}
+function run(){
+  mark('sizes','n',n,'aria-checked');mark('modes','m',mode,'aria-pressed');mark('fmts','f',fmt,'aria-pressed');
+  [['up',upper],['np',nopunct]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',on)});
+  $('dlt').textContent='Download .'+fmt;
+  const src=$('inp').value,d=detect(src),tg=$('detected');
+  if(!d){tg.textContent='no file yet';tg.className='tag';$('out').value='';$('stats').textContent=IDLE;msg('');$('dl').disabled=$('cp').disabled=true;return}
+  const r=splitSrt(src,fmt,{n,mode,upper,nopunct});$('out').value=r.out;$('dl').disabled=$('cp').disabled=!r.n;
+  if(r.n){tg.textContent=(d==='?'?'subtitles':d)+' detected';tg.className='tag ok';
+    $('stats').innerHTML='<b>'+r.cuesIn+'</b> subtitle'+(r.cuesIn>1?'s':'')+' · <b>'+r.words+'</b> word'+(r.words>1?'s':'')+' · <b>'+r.n+'</b> caption'+(r.n>1?'s':'')+' · shortest <b>'+(r.shortest/1000).toFixed(2)+' s</b>';
+    if(r.shortest<120)msg('Some captions are shorter than 0.12 s and will flash by. Try 2 or 3 words per caption.','bad');
+    else msg(r.n+' caption'+(r.n>1?'s':'')+' ready. The timing inside each line is estimated.','ok')}
+  else{tg.textContent='not recognised';tg.className='tag bad';$('stats').textContent='';msg(parse(src).length?'These subtitles contain no words to split.':'No subtitles found – is this SRT, VTT or ASS?','bad')}
+}
+function later(){clearTimeout(tmr);tmr=setTimeout(run,150)}
+function readFiles(list){const f=[...(list||[])][0];if(!f)return;
+  f.text().then(text=>{name=f.name.replace(/\.[^.]+$/,'')||'subtitles';$('fname').textContent=f.name;$('inp').value=text;run()},()=>msg('Could not read the file.','bad'))}
+function save(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('file').onchange=e=>readFiles(e.target.files);
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over')}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'||!e.relatedTarget)$('drop').classList.remove('over')}));
+document.addEventListener('drop',e=>{if(e.dataTransfer)readFiles(e.dataTransfer.files)});
+$('inp').addEventListener('input',later);
+[...$('sizes').children].forEach(b=>b.onclick=()=>{n=+b.dataset.n;keep();run()});
+[...$('modes').children].forEach(b=>b.onclick=()=>{mode=b.dataset.m;keep();run()});
+[...$('fmts').children].forEach(b=>b.onclick=()=>{fmt=b.dataset.f;keep();run()});
+$('up').onclick=()=>{upper=!upper;keep();run()};$('np').onclick=()=>{nopunct=!nopunct;keep();run()};
+$('dl').onclick=()=>{clearTimeout(tmr);run();if(!$('out').value)return;const fn=name+'_words.'+fmt;
+  save(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}),fn);msg('Saved as '+fn,'ok')};
+$('cp').onclick=()=>{if($('out').value&&navigator.clipboard)navigator.clipboard.writeText($('out').value).then(()=>msg('Copied to clipboard.','ok'),()=>msg('Copy blocked by the browser – select the text and press Ctrl+C.','bad'))};
+$('clr').onclick=()=>{$('inp').value='';$('file').value='';name='subtitles';$('fname').textContent=DROP;run();$('inp').focus()};
+if(location.hash==='#demo'){$('inp').value='1\n00:00:01,000 --> 00:00:03,200\nOkay, so this is the bar everyone\nis talking about.\n\n2\n00:00:03,400 --> 00:00:05,900\n20 grams of protein, 190 calories.\n\n3\n00:00:06,100 --> 00:00:08,800\nLet’s see if it actually tastes good.\n';name='bar_review';$('fname').textContent='bar_review.srt'}
+run();
+}
+if(typeof module!=='undefined')module.exports={parse,build,tokens,splitCues,splitSrt,ms2,ms2ass};
+</script>
+</body>
+</html>
