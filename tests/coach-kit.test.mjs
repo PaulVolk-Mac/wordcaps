@@ -39,7 +39,7 @@ test('static demo values equal the computed ones (Epley only, like the app)', ()
 test('price, buy links and Product data agree', () => {
   const buys = [...html.matchAll(/<a class="btn" id="buy-(?:top|bottom)" href="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(buys.length, 2);
-  for (const b of buys) assert.ok(b.startsWith(BUY + '?ref='), b);
+  for (const b of buys) assert.ok(b.startsWith(BUY + '?') && b.includes('&amp;referrer=https%3A%2F%2Fcoach-kit-seite.bruecke.invalid'), b);
   const p = ld('ld-product');
   assert.equal(p['@type'], 'Product');
   assert.equal(p.offers.price, '14.99');
