@@ -346,11 +346,13 @@ test('tools overview: one link each to the two paid products, inside <main> (A-3
   }
 });
 
-// A-506 (28.11., Paul R-2974): the two caption tools sell the Caption Style Pack, the slowed
-// maker links WordCaps Studio directly; the plan generator has a share image.
+// A-506 (28.11., Paul R-2974): the slowed maker links WordCaps 2 directly; the plan generator has a share image.
+// 05.12.: the two caption tools no longer sell the Caption Style Pack (7 days, ~150 visits, 0 box clicks;
+// visitors come for something free). Their box offers the free WordCaps 2 trial, pinned to its release tag.
+const TRIAL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip';
 const BUY_A506 = {
-  'subtitle-converter': tracked('tahnup', 'subtitle-converter'),
-  'safe-zone-checker': tracked('tahnup', 'safe-zone-checker'),
+  'subtitle-converter': TRIAL_ZIP,
+  'safe-zone-checker': TRIAL_ZIP,
   'slowed-reverb': tracked('ofhrrc', 'slowed-reverb'),
 };
 test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
@@ -436,6 +438,6 @@ test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
       found.push(slug);
     }
   }
-  assert.deepEqual(found.sort(), ['hiit-timer', 'overview', 'protein-cost-calculator', 'safe-zone-checker',
-    'slowed-reverb', 'subtitle-converter', 'teleprompter', 'workout-plan-generator']);
+  assert.deepEqual(found.sort(), ['hiit-timer', 'overview', 'protein-cost-calculator',
+    'slowed-reverb', 'teleprompter', 'workout-plan-generator']);
 });
