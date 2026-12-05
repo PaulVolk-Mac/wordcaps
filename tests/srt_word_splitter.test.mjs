@@ -142,7 +142,7 @@ test('page: one product box below the tool: free trial first, then one measurabl
     assert.doesNotMatch(l, /target=/);
   }
   // 05.12.: tool visitors come for something free (see A-506 in tools.test.mjs), so the trial comes first.
-  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip');
+  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip');
   assert.match(box, /Free trial: all features for the first 30 seconds/);
   const url = new URL(links[1].match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
   assert.equal(url.origin + url.pathname, 'https://volkster45.gumroad.com/l/ofhrrc');

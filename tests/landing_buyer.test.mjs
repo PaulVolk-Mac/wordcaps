@@ -43,10 +43,10 @@ test('hero buy facts sit under the WordCaps 2 button as one short line', () => {
   assert.ok(facts.includes('Windows 10/11'));
   assert.ok(facts.includes('no watermark'));
   assert.ok(!facts.includes('tax, if applicable, is added at checkout'), 'tax moved to FAQ');
-  assert.ok(!facts.includes('508 MB'), 'download size moved to FAQ');
+  assert.ok(!facts.includes('515 MB'), 'download size moved to FAQ');
   assert.ok(!facts.includes('30 seconds'), 'trial length detail moved to FAQ');
   assert.ok(hero.indexOf('class="buyfacts"') > hero.indexOf('id="get"'));
-  for (const part of ['tax, if applicable, is added at checkout', '508 MB', 'the first 30 seconds of any video']) {
+  for (const part of ['tax, if applicable, is added at checkout', '515 MB', 'the first 30 seconds of any video']) {
     assert.ok(html.includes(part), 'FAQ should still name: ' + part);
   }
 });
