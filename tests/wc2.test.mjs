@@ -1,7 +1,7 @@
 // WordCaps 2 is the main product on the start page: correct link and price, Studio only as a footnote.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
@@ -24,7 +24,32 @@ test('page names WordCaps 2, price, languages and Windows', () => {
 
 test('page does not claim Studio-only features for WordCaps 2', () => {
   const body = html.replace(footnote, '');
-  assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically|Spanish, French, Italian/i);
+  assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically/i);
+});
+
+test('looks and fonts match WordCaps 2 1.2.0: nine looks, five fonts, in English and German', () => {
+  const de = readFileSync(fileURLToPath(new URL('../de/index.html', import.meta.url)), 'utf8');
+  for (const part of ['nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box', '5 bold fonts, 7 colors', 'one of five fonts', 'img/wc2_looks_120.jpg']) {
+    assert.ok(html.includes(part), part);
+  }
+  for (const part of ['neun Looks: Klar, Wort für Wort, Pop-in, Marker, Pille, Neon, Karaoke, Kasten', '5 kräftige Schriften, 7 Farben', 'eine von fünf Schriften', 'img/wc2_looks_120.jpg']) {
+    assert.ok(de.includes(part), part);
+  }
+  // 1.2.0 removed Comic, Elegant and Handwriting; the old counts must not come back.
+  assert.doesNotMatch(html, /five looks|5 looks|six fonts|6 fonts|Elegant|wc2_cover_five_looks/i);
+  assert.doesNotMatch(de, /fünf Looks|5 Looks|sechs Schriften|6 Schriften|Elegant|wc2_cover_five_looks/i);
+  for (const f of ['img/wc2_looks_120.jpg', 'img/wc2_fonts_colors.jpg', 'img/wc2_emojis.jpg']) {
+    assert.ok(existsSync(new URL('../' + f, import.meta.url)), f);
+  }
+});
+
+test('further languages are only named as beta (since WordCaps 2 1.1.0), never as a plain promise', () => {
+  const body = html.replace(footnote, '');
+  const hits = [...body.matchAll(/Spanish, French, Italian/g)];
+  for (const h of hits) {
+    const before = body.slice(Math.max(0, h.index - 40), h.index);
+    assert.match(before, /in beta(?: and less tested)?: $/i, body.slice(Math.max(0, h.index - 60), h.index + 30));
+  }
 });
 
 test('earlier-version footnote keeps Studio on itch.io, its Gumroad link is WordCaps 2', () => {

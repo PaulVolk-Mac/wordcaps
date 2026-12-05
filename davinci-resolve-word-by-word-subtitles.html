@@ -21,7 +21,7 @@
  {"@type":"Question","name":"Can the free version of DaVinci Resolve create subtitles automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Automatic transcription (Create Subtitles from Audio) is a feature of the paid DaVinci Resolve Studio. The free version can import SRT subtitle files and lets you type subtitles by hand."}},
  {"@type":"Question","name":"How do I get word-by-word subtitles in DaVinci Resolve without Studio?","acceptedAnswer":{"@type":"Answer","text":"Create an SRT file with one word or a few words per entry outside Resolve (for example with Whisper or WordCaps 2) and import it with File > Import > Subtitle. For animated, highlighted words, burn the captions into the MP4 with WordCaps 2 and then edit that file in Resolve."}},
  {"@type":"Question","name":"How do I get a highlighted active word in the free DaVinci Resolve?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 can burn captions into an MP4, or you can import its SRT (no highlighted word). A transparent overlay (.mov) is a WordCaps Studio (earlier version) feature: put that file on track V2 above your clip."}},
- {"@type":"Question","name":"Is there a cheap offline tool for word-by-word captions on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 is an offline Windows app for $16.49 once. It transcribes German or English on your PC, can burn word-by-word captions into an MP4 in five looks, and also exports SRT and VTT for DaVinci Resolve, Premiere Pro and CapCut. One video at a time."}}]}
+ {"@type":"Question","name":"Is there a cheap offline tool for word-by-word captions on Windows?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 is an offline Windows app for $16.49 once. It transcribes German or English on your PC, can burn word-by-word captions into an MP4 in nine looks, and also exports SRT and VTT for DaVinci Resolve, Premiere Pro and CapCut. One video at a time."}}]}
 </script>
 </head><body>
 <header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
@@ -41,15 +41,15 @@
 
 <h2>3. Offline on Windows: WordCaps 2 ($16.49 once)</h2>
 <p>WordCaps 2 transcribes on your PC and can either burn captions into an MP4 or export a subtitle file:</p>
-<ol><li><b>Burned-in captions:</b> choose your edit, pick the video language (German or English) and one of five looks (Clean, Word by word, Pop-in, Marker, Bar), check the lines, then save an MP4.</li>
+<ol><li><b>Burned-in captions:</b> choose your edit, pick the video language (German or English) and one of nine looks (Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar), check the lines, then save an MP4.</li>
 <li><b>SRT or VTT for Resolve:</b> the same run can save an SRT or VTT. Import the SRT in DaVinci Resolve (File → Import → Subtitle) if you want to keep the captions editable in your timeline. An imported SRT has no highlighted active word.</li></ol>
 <img class="wide" src="img/wc2_three_steps.jpg" width="1280" height="720" alt="WordCaps 2: choose a video, check the lines, save as SRT, VTT or MP4">
 <p>No account, no upload, no watermark, no subscription. One video at a time. It is a captions tool, not a video editor – keep editing in Resolve.</p>
 <div class="wc2box">
-<p><b>WordCaps 2:</b> German + English, 5 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription.</p>
+<p><b>WordCaps 2:</b> German + English, 9 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription.</p>
 <p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fguide-davinci-resolve-word-by-word-subtitles.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p>
 </div>
-<p class="studio-alt"><b>WordCaps Studio</b> is the earlier version (not WordCaps 2). It can caption several videos at once and has eight looks, plus SRT and ASS export. It remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a>. The current product on Gumroad is <a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;utm_content=studionote&amp;referrer=https%3A%2F%2Fwordcaps-studionote.bruecke.invalid">WordCaps 2</a>, a different app (German or English, five looks, one video at a time).</p>
+<p class="studio-alt"><b>WordCaps Studio</b> is the earlier version (not WordCaps 2). It can caption several videos at once and has eight looks, plus SRT and ASS export. It remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a>. The current product on Gumroad is <a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;utm_content=studionote&amp;referrer=https%3A%2F%2Fwordcaps-studionote.bruecke.invalid">WordCaps 2</a>, a different app (German or English, nine looks, one video at a time).</p>
 
 <h2 id="free-version-overlay">WordCaps Studio (earlier version): animated captions as a transparent overlay</h2>
 <p>An imported SRT in the free Resolve has no highlighted active word. A transparent overlay export is a <b>WordCaps Studio (earlier version)</b> feature, not WordCaps 2. If you have that earlier app, you can render the animated captions <b>on a transparent background</b> and put that file on a second video track.</p>
@@ -63,7 +63,7 @@
 <table><thead><tr><td></td><th scope="col">By hand</th><th scope="col">Whisper + SRT</th><th scope="col">WordCaps 2</th><th scope="col">Resolve Studio</th></tr></thead><tbody>
 <tr><th scope="row">Price</th><td>0 €</td><td>0 €</td><td>$16.49 once</td><td>paid licence</td></tr>
 <tr><th scope="row">Automatic</th><td>no</td><td>yes (setup)</td><td>yes (German and English)</td><td>yes</td></tr>
-<tr><th scope="row">Highlighted active word</th><td>no</td><td>no</td><td>yes, in a burned-in MP4 (5 looks)</td><td>check current version</td></tr>
+<tr><th scope="row">Highlighted active word</th><td>no</td><td>no</td><td>yes, in a burned-in MP4 (9 looks)</td><td>check current version</td></tr>
 <tr><th scope="row">Works in free Resolve</th><td>yes</td><td>yes (SRT)</td><td>yes (import SRT, or use the burned-in MP4)</td><td>no, paid version</td></tr>
 <tr><th scope="row">Offline</th><td>yes</td><td>yes</td><td>yes, Windows 10/11</td><td>yes</td></tr>
 <tr><th scope="row">Mac</th><td>yes</td><td>yes</td><td>no (Windows only)</td><td>yes</td></tr>

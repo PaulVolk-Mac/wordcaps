@@ -36,18 +36,20 @@ function ofhrrcSections(html) {
 
 const pages = walk(root);
 
-test('every WordCaps 2 buy page states German + English, 5 looks, one video at a time', () => {
+test('every WordCaps 2 buy page states German + English, 9 looks, one video at a time', () => {
   const ofhrrcPages = pages.filter(p => readFileSync(p, 'utf8').includes('volkster45.gumroad.com/l/ofhrrc'));
   assert.ok(ofhrrcPages.length >= 16, 'expected many ofhrrc pages, got ' + ofhrrcPages.length);
   for (const p of ofhrrcPages) {
     const html = readFileSync(p, 'utf8');
     const rel = relative(root, p);
-    const hasBox = html.includes('class="wc2box"') && html.includes('German + English, 5 looks, one video at a time');
-    const hasPhrase = html.includes('German + English, 5 looks, one video at a time')
-      || html.includes('Deutsch und Englisch, 5 Looks, ein Video nach dem anderen');
+    const hasBox = html.includes('class="wc2box"') && html.includes('German + English, 9 looks, one video at a time');
+    const hasPhrase = html.includes('German + English, 9 looks, one video at a time')
+      || html.includes('Deutsch und Englisch, 9 Looks, ein Video nach dem anderen');
+    // 1.2.0 has nine looks: a list that jumps from Marker straight to Bar is the old five-look list.
+    assert.doesNotMatch(html, /Pop-in, Marker(,| or| and| und| oder) (Bar|Balken)/, rel + ' still lists only five looks');
     const isIndex = rel === 'index.html';
     if (isIndex) {
-      assert.ok(html.includes('one video at a time') && html.includes('five looks') || html.includes('Five looks'), rel);
+      assert.ok(html.includes('one video at a time') && html.includes('nine looks'), rel);
       continue;
     }
     assert.ok(hasBox || hasPhrase, rel + ' is missing the WordCaps 2 honesty line');
