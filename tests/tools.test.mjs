@@ -116,7 +116,7 @@ test('overview: filter script finds the right tools and never rewrites the addre
   for (const c of data.categories)
     { chip(c.id); assert.deepEqual(shown(), live.filter((t) => t.categories.includes(c.id)).map((t) => t.slug), c.id); }
   chip('all');
-  type('srt'); assert.deepEqual(shown(), ['subtitle-converter']);
+  type('srt'); assert.deepEqual(shown(), ['subtitle-converter', 'srt-word-splitter']);
   type('  SLEEP   timer '); assert.deepEqual(shown(), ['noise-machine']);
   type('tabata'); assert.deepEqual(shown(), ['hiit-timer']);
   type('nightcore'); chip('video');
@@ -439,5 +439,5 @@ test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
     }
   }
   assert.deepEqual(found.sort(), ['hiit-timer', 'overview', 'protein-cost-calculator',
-    'slowed-reverb', 'teleprompter', 'workout-plan-generator']);
+    'slowed-reverb', 'srt-word-splitter', 'teleprompter', 'workout-plan-generator']);
 });

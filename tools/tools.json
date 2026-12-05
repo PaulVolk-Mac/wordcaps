@@ -17,11 +17,27 @@
       "categories": ["video"],
       "keywords": ["srt", "vtt", "ass", "txt", "subtitles", "captions", "timing", "sync", "shift"],
       "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 15h4M13 15h4M7 11h10\"/>",
-      "related": ["safe-zone-checker", "slowed-reverb", "teleprompter"],
+      "related": ["srt-word-splitter", "safe-zone-checker", "teleprompter"],
       "guides": [
         { "file": "shift-subtitle-timing.html", "title": "How to shift subtitle timing (SRT offset)" },
         { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
         { "file": "burn-subtitles-into-video-free.html", "title": "Burn subtitles into a video for free" }
+      ]
+    },
+    {
+      "slug": "srt-word-splitter",
+      "status": "live",
+      "name": "SRT Word Splitter",
+      "desc": "Split an SRT into word-by-word subtitles – 1, 2 or 3 words per caption for Shorts, Reels and TikTok. A free SRT word splitter that runs in your browser, no upload.",
+      "tagline": "Turn any SRT into word-by-word captions.",
+      "categories": ["video"],
+      "keywords": ["srt", "word by word", "one word", "single word", "split", "splitter", "captions", "subtitles", "karaoke", "capcut", "davinci", "premiere", "shorts", "tiktok", "reels"],
+      "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 12h2M11 12h2M15 12h2\"/>",
+      "related": ["subtitle-converter", "safe-zone-checker", "teleprompter"],
+      "guides": [
+        { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
+        { "file": "davinci-resolve-word-by-word-subtitles.html", "title": "Word-by-word subtitles in DaVinci Resolve" },
+        { "file": "premiere-pro-word-by-word-captions.html", "title": "Word-by-word captions in Premiere Pro" }
       ]
     },
     {
@@ -33,7 +49,7 @@
       "categories": ["video"],
       "keywords": ["tiktok", "reels", "shorts", "instagram", "youtube", "overlay", "template", "safe area", "9:16"],
       "icon": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M9 6h6M9 18h3\"/>",
-      "related": ["subtitle-converter", "slowed-reverb", "hiit-timer"],
+      "related": ["subtitle-converter", "srt-word-splitter", "slowed-reverb"],
       "guides": [
         { "file": "free-auto-captions-youtube-shorts.html", "title": "Free auto captions for YouTube Shorts" },
         { "file": "auto-captions-instagram-reels.html", "title": "Auto captions for Instagram Reels" },
@@ -115,7 +131,7 @@
       "categories": ["video"],
       "keywords": ["teleprompter", "script", "prompter", "reading", "speed", "mirror", "video", "tiktok"],
       "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4M7 8h10M7 12h6\"/>",
-      "related": ["subtitle-converter", "safe-zone-checker", "slowed-reverb"]
+      "related": ["subtitle-converter", "srt-word-splitter", "safe-zone-checker"]
     }
   ]
 }
