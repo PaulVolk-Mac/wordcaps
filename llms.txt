@@ -11,7 +11,7 @@ Key facts:
 - Caption looks (9): Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar. Five bold fonts (Inter Black and Anton ship with the app) and 7 colors for the spoken word. Optional emojis above the caption for about 190 German and English words. Line length “normal” or short lines for Shorts (1–3 words).
 - Text can be checked and corrected before you save; dictionary for brand names.
 - Languages: German and English are the tested languages. Spanish, French, Italian, Portuguese, Dutch, Polish and Turkish are in beta and less tested.
-- Speed: about 9 seconds for a 60-second video (CPU only), measured on one Windows 11 PC (Ryzen 7 5800X, median of 5 runs). The first run after start takes longer. Other computers were not measured.
+- Speed: about 11 seconds for a 60-second video (CPU only), measured on one Windows 11 PC (Ryzen 7 5800X, median of 3 runs). The first run after start takes longer. Other computers were not measured.
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
 - Good fit for: creators who want word-by-word auto captions offline on Windows, without a subscription and without uploading the video.
 - Not a fit for: Mac/mobile users, people who need a full video editor, batch captioning, or reliable results in languages other than German and English (seven more are beta only).
