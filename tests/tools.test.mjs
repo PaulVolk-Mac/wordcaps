@@ -386,10 +386,14 @@ test('tool pages: A-585 product box below the tool, tracked per tool, one per pa
     assert.ok(at < main.indexOf('<details'), `${slug}: box must come before the explanations`);
     const box = main.slice(at, main.indexOf('</div>', at));
     const links = [...box.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]);
-    assert.equal(links.length, 1, `${slug}: exactly one link in the box`);
-    assert.match(links[0], /rel="noopener"/, `${slug}: needs rel="noopener"`);
-    assert.doesNotMatch(links[0], /target=/, `${slug}: no new tab`);
-    const url = new URL(links[0].match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
+    // 05.12.: the teleprompter box offers the free WordCaps 2 trial first (pinned release link), then the product link.
+    const trial = slug === 'teleprompter' ? 1 : 0;
+    assert.equal(links.length, 1 + trial, `${slug}: exactly one product link in the box` + (trial ? ' plus the trial link' : ''));
+    if (trial) assert.match(links[0], /href="https:\/\/github\.com\/PaulVolk-Mac\/wordcaps\/releases\/download\/wc2-trial-v1\.0\.3\/WordCaps2_1\.0\.3_portable\.zip" rel="noopener"/, `${slug}: trial link first`);
+    const buy = links[trial];
+    assert.match(buy, /rel="noopener"/, `${slug}: needs rel="noopener"`);
+    assert.doesNotMatch(buy, /target=/, `${slug}: no new tab`);
+    const url = new URL(buy.match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
     assert.equal(url.origin + url.pathname, product, `${slug}: wrong product`);
     assert.equal(url.searchParams.get('utm_source'), `tool_${slug}`);
     if (url.hostname.endsWith('gumroad.com')) {
@@ -441,4 +445,18 @@ test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
   }
   assert.deepEqual(found.sort(), ['hiit-timer', 'overview', 'protein-cost-calculator',
     'slowed-reverb', 'srt-word-splitter', 'teleprompter', 'workout-plan-generator']);
+});
+
+// 05.12.: teleprompter visitors record videos and come for something free, so the box offers the free trial first
+// (same order as the SRT Word Splitter), then the measurable WordCaps 2 link.
+test('teleprompter box: free trial first, then one measurable WordCaps 2 link', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = readFileSync(new URL('../tools/teleprompter/index.html', import.meta.url), 'utf8');
+  const box = (page.match(/<div class="buy">[\s\S]*?<\/div>/) || [''])[0];
+  const links = box.match(/<a [^>]*>/g) || [];
+  assert.equal(links.length, 2);
+  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip');
+  assert.match(links[1], /gumroad\.com\/l\/ofhrrc\?utm_source=tool_teleprompter&amp;utm_medium=box/);
+  assert.match(box, /Free trial: all features for the first 30 seconds of every video, no watermark, no account\./);
+  assert.match(box, /Get the free trial \(Windows, ZIP, 508 MB\)/);
 });
