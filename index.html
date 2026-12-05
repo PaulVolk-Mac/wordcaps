@@ -189,9 +189,9 @@ u.searchParams.set('referrer','https://'+r+'.'+(alt||'wordcaps-seite.bruecke.inv
 (function(){
 var ab=Date.UTC(2026,11,9,8,0),bis=Date.UTC(2026,11,16,0,0),jetzt=Date.now();
 if(jetzt<ab||jetzt>=bis)return;
-var r=new URLSearchParams(location.search).get('r')||'',host='';
+var q=new URLSearchParams(location.search),r=q.get('r')||'',ref=(q.get('ref')||'').toLowerCase(),host='';
 try{host=new URL(document.referrer).hostname}catch(e){}
-if(r!=='ph'&&r.indexOf('ph-')!==0&&!/(^|\.)producthunt\.com$/.test(host))return;
+if(r!=='ph'&&r.indexOf('ph-')!==0&&ref!=='producthunt'&&!/(^|\.)producthunt\.com$/.test(host))return;
 var a=document.querySelectorAll('a[href^="https://volkster45.gumroad.com/l/ofhrrc?"]');
 for(var i=0;i<a.length;i++){var u=new URL(a[i].href);u.pathname='/l/ofhrrc/PH20';u.searchParams.set('utm_source','producthunt');a[i].href=u.toString();}
 var h=document.getElementById('phhint');if(h)h.hidden=false;
