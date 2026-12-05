@@ -44,7 +44,8 @@ test('every WordCaps 2 buy page states German + English, 9 looks, one video at a
     const rel = relative(root, p);
     const hasBox = html.includes('class="wc2box"') && html.includes('German + English, 9 looks, one video at a time');
     const hasPhrase = html.includes('German + English, 9 looks, one video at a time')
-      || html.includes('Deutsch und Englisch, 9 Looks, ein Video nach dem anderen');
+      || html.includes('Deutsch und Englisch, 9 Looks, ein Video nach dem anderen')
+      || html.includes('alemán e inglés probados, español en beta, 9 looks, un video tras otro');
     // 1.2.0 has nine looks: a list that jumps from Marker straight to Bar is the old five-look list.
     assert.doesNotMatch(html, /Pop-in, Marker(,| or| and| und| oder) (Bar|Balken)/, rel + ' still lists only five looks');
     const isIndex = rel === 'index.html';
