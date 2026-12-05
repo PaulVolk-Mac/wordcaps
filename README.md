@@ -2,10 +2,12 @@
 
 **WordCaps 2** is a Windows app that adds word-by-word auto captions to your videos (TikTok, YouTube Shorts, Instagram Reels). It runs **offline on your PC**, with **no subscription, no account and no upload of your video**.
 
+In short: an offline auto caption generator for Windows that burns word-by-word captions into your video. It is a **one-time purchase** ($16.49), with a free trial on the first 30 seconds of any video.
+
 - Website & FAQ: https://wordcaps.onkeljaulana.com/
 - Buy (Gumroad, $16.49 once; tax, if applicable, is added at checkout): https://volkster45.gumroad.com/l/ofhrrc
 
-## What it does (version 1.0.1)
+## What it does (version 1.0.3)
 - Speech recognition runs on your PC (Whisper small). Your video stays on the PC.
 - German and English (other languages are not promised).
 - Check and fix the lines before you save; dictionary for brand names.
@@ -14,6 +16,17 @@
 - Windows 10/11, 64-bit. No graphics card needed.
 - Without a license key: all features, no watermark, no account, the first 30 seconds of any video. [Download the free trial](https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip) (ZIP, about 508 MB).
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
+
+## Quick facts
+| | |
+|---|---|
+| Platform | Windows 10/11, 64-bit |
+| Price | $16.49, one-time purchase, no subscription (tax, if applicable, is added at checkout) |
+| Free trial | All features, no watermark, the first 30 seconds of any video |
+| Works offline | Yes. Speech recognition runs on your PC; the license key needs the internet once to activate |
+| Languages | English and German |
+| Output | MP4 with burned-in word-by-word captions, SRT, VTT |
+| Caption looks | Clean, Word by word, Pop-in, Marker, Bar |
 
 ## Earlier version
 WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It remains available on [itch.io](https://jaulana.itch.io/wordcaps).
