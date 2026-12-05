@@ -15,7 +15,7 @@ In short: an offline auto caption generator for Windows that burns word-by-word 
 - Export SRT and VTT, optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar.
 - Five bold fonts (Inter Black and Anton ship with the app), 7 colors for the spoken word, optional emojis above the caption.
 - Windows 10/11, 64-bit. No graphics card needed.
-- Without a license key: all features, no watermark, no account, the first 30 seconds of any video. [Download the free trial](https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip) (ZIP, about 508 MB).
+- Without a license key: all features, no watermark, no account, the first 30 seconds of any video. [Download the free trial](https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip) (ZIP, about 515 MB).
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
 
 ## Quick facts

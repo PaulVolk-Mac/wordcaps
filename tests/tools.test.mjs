@@ -349,7 +349,7 @@ test('tools overview: one link each to the two paid products, inside <main> (A-3
 // A-506 (28.11., Paul R-2974): the slowed maker links WordCaps 2 directly; the plan generator has a share image.
 // 05.12.: the two caption tools no longer sell the Caption Style Pack (7 days, ~150 visits, 0 box clicks;
 // visitors come for something free). Their box offers the free WordCaps 2 trial, pinned to its release tag.
-const TRIAL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip';
+const TRIAL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip';
 const BUY_A506 = {
   'subtitle-converter': TRIAL_ZIP,
   'safe-zone-checker': TRIAL_ZIP,
@@ -389,7 +389,7 @@ test('tool pages: A-585 product box below the tool, tracked per tool, one per pa
     // 05.12.: the teleprompter box offers the free WordCaps 2 trial first (pinned release link), then the product link.
     const trial = slug === 'teleprompter' ? 1 : 0;
     assert.equal(links.length, 1 + trial, `${slug}: exactly one product link in the box` + (trial ? ' plus the trial link' : ''));
-    if (trial) assert.match(links[0], /href="https:\/\/github\.com\/PaulVolk-Mac\/wordcaps\/releases\/download\/wc2-trial-v1\.0\.3\/WordCaps2_1\.0\.3_portable\.zip" rel="noopener"/, `${slug}: trial link first`);
+    if (trial) assert.match(links[0], /href="https:\/\/github\.com\/PaulVolk-Mac\/wordcaps\/releases\/download\/wc2-trial-v1\.2\.0\/WordCaps2_1\.2\.0_portable\.zip" rel="noopener"/, `${slug}: trial link first`);
     const buy = links[trial];
     assert.match(buy, /rel="noopener"/, `${slug}: needs rel="noopener"`);
     assert.doesNotMatch(buy, /target=/, `${slug}: no new tab`);
@@ -455,8 +455,8 @@ test('teleprompter box: free trial first, then one measurable WordCaps 2 link', 
   const box = (page.match(/<div class="buy">[\s\S]*?<\/div>/) || [''])[0];
   const links = box.match(/<a [^>]*>/g) || [];
   assert.equal(links.length, 2);
-  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip');
+  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip');
   assert.match(links[1], /gumroad\.com\/l\/ofhrrc\?utm_source=tool_teleprompter&amp;utm_medium=box/);
   assert.match(box, /Free trial: all features for the first 30 seconds of every video, no watermark, no account\./);
-  assert.match(box, /Get the free trial \(Windows, ZIP, 508 MB\)/);
+  assert.match(box, /Get the free trial \(Windows, ZIP, 515 MB\)/);
 });
