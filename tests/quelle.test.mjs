@@ -81,3 +81,21 @@ test('Deutsche Seite gibt den Ort genauso weiter', () => {
 test('Skript steht vor dem PH20-Skript (sonst passt der Link-Filter nach dem Umbau auf /PH20 nicht mehr)', () => {
   assert.ok(SEITEN.en.indexOf('<script id="quelle">') < SEITEN.en.indexOf('<script id="phpromo">'));
 });
+
+// Alle Kauf-Links auf Gumroad tragen referrer= (sonst zaehlt Gumroad den Kauf als "direct"), Stand 05.12.
+test('Jeder Gumroad-Produktlink auf allen Seiten hat einen referrer im Bruecken-Schema', async () => {
+  const { readdirSync, statSync } = await import('node:fs');
+  const wurzel = new URL('../', import.meta.url);
+  const dateien = [];
+  const lauf = (u) => { for (const n of readdirSync(u)) { if (n.startsWith('.') || n === 'node_modules' || n === 'tests') continue;
+    const k = new URL(n + (statSync(new URL(n, u)).isDirectory() ? '/' : ''), u); if (k.href.endsWith('/')) lauf(k); else if (n.endsWith('.html')) dateien.push(k); } };
+  lauf(wurzel);
+  const fehlt = [];
+  for (const d of dateien) {
+    const html = readFileSync(d, 'utf8');
+    for (const m of html.matchAll(/href="(https:\/\/volkster45\.gumroad\.com\/l\/[a-z0-9]+[^"]*)"/g)) {
+      if (!/referrer=https%3A%2F%2F[a-z0-9-]+(\.[a-z0-9-]+)*\.bruecke\.invalid/.test(m[1])) fehlt.push(d.pathname.split('/').slice(-2).join('/') + ' ' + m[1]);
+    }
+  }
+  assert.deepEqual(fehlt, []);
+});
