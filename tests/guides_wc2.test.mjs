@@ -44,10 +44,11 @@ test('every WordCaps 2 buy page states German + English, 5 looks, one video at a
     const rel = relative(root, p);
     const hasBox = html.includes('class="wc2box"') && html.includes('German + English, 5 looks, one video at a time');
     const hasPhrase = html.includes('German + English, 5 looks, one video at a time')
-      || html.includes('Deutsch und Englisch, 5 Looks, ein Video nach dem anderen');
+      || html.includes('Deutsch und Englisch, 5 Looks, ein Video nach dem anderen')
+      || html.includes('Deutsch und Englisch, 9 Looks, ein Video nach dem anderen'); // start pages: 1.2.0
     const isIndex = rel === 'index.html';
     if (isIndex) {
-      assert.ok(html.includes('one video at a time') && html.includes('five looks') || html.includes('Five looks'), rel);
+      assert.ok(html.includes('one video at a time') && html.includes('nine looks'), rel);
       continue;
     }
     assert.ok(hasBox || hasPhrase, rel + ' is missing the WordCaps 2 honesty line');
