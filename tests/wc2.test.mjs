@@ -24,7 +24,16 @@ test('page names WordCaps 2, price, languages and Windows', () => {
 
 test('page does not claim Studio-only features for WordCaps 2', () => {
   const body = html.replace(footnote, '');
-  assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically|Spanish, French, Italian/i);
+  assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically/i);
+});
+
+test('further languages are only named as beta (WordCaps 2 1.1.0), never as a plain promise', () => {
+  const body = html.replace(footnote, '');
+  const hits = [...body.matchAll(/Spanish, French, Italian/g)];
+  for (const h of hits) {
+    const before = body.slice(Math.max(0, h.index - 40), h.index);
+    assert.match(before, /in beta(?: and less tested)?: $/i, body.slice(Math.max(0, h.index - 60), h.index + 30));
+  }
 });
 
 test('earlier-version footnote keeps Studio on itch.io, its Gumroad link is WordCaps 2', () => {
