@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Untertitel in Video einbrennen – kostenlos (HandBrake)</title>
+<meta name="description" content="Untertitel fest in ein Video einbrennen, kostenlos und ohne Wasserzeichen: Schritt für Schritt mit HandBrake, FFmpeg und VLC, auch ohne fertige SRT.">
+<link rel="canonical" href="https://wordcaps.onkeljaulana.com/de/untertitel-in-video-einbrennen.html">
+<link rel="alternate" hreflang="en" href="https://wordcaps.onkeljaulana.com/burn-subtitles-into-video-free.html">
+<link rel="alternate" hreflang="de" href="https://wordcaps.onkeljaulana.com/de/untertitel-in-video-einbrennen.html">
+<meta property="og:title" content="Untertitel in ein Video einbrennen: 3 kostenlose Wege">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://wordcaps.onkeljaulana.com/screenshot_2_portrait.jpg">
+<meta name="twitter:image" content="https://wordcaps.onkeljaulana.com/screenshot_2_portrait.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie brenne ich Untertitel in ein Video ein?", "acceptedAnswer": {"@type": "Answer", "text": "In HandBrake die SRT importieren und „Einbrennen“ anhaken, oder per FFmpeg mit dem Filter subtitles. Das Video wird neu kodiert, der Text wird Teil des Bildes."}}, {"@type": "Question", "name": "Geht das kostenlos und ohne Wasserzeichen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, HandBrake, FFmpeg und VLC sind kostenlos, laufen offline und setzen kein Wasserzeichen."}}, {"@type": "Question", "name": "Kann ich eingebrannte Untertitel wieder entfernen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, sie sind Teil des Bildes. Behalte das Original und die Untertitel-Datei."}}]}
+</script>
+</head><body>
+<header class="top"><a class="logo" href="../">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
+<nav><a href="./">Startseite</a><a href="#faq">FAQ</a><a href="../" hreflang="en" lang="en">English</a></nav></header>
+<main><article>
+<h1>Untertitel in ein Video einbrennen: 3 kostenlose Wege</h1>
+<p>„Einbrennen“ heißt: Die Untertitel werden Teil des Bildes. Das brauchst du für TikTok, Reels, Shorts oder WhatsApp, weil dort getrennte Untertitelspuren oft ignoriert werden. HandBrake, FFmpeg und VLC machen das kostenlos und offline. Alle drei brauchen aber eine fertige <b>.srt</b>- oder <b>.ass</b>-Datei.</p>
+<h2>1. HandBrake – am einfachsten</h2>
+<ol><li>HandBrake (kostenlos, handbrake.fr) öffnen und das Video hineinziehen.</li><li>Reiter <b>Untertitel</b> → <b>Spuren → Untertitel importieren</b>, SRT oder ASS wählen.</li><li><b>Einbrennen</b> (Burn In) in der Zeile anhaken. Nur eine Spur kann eingebrannt werden.</li><li>Voreinstellung wählen, etwa „Fast 1080p30“, Dateiname setzen, <b>Kodierung starten</b>.</li></ol>
+<p>Eine SRT erscheint in HandBrakes schlichter weißer Schrift. Für eigene Schrift, Farbe und Kontur nimmst du eine <b>.ass</b>-Datei. Die Menünamen können je nach Version und Sprache etwas abweichen.</p>
+<h2>2. FFmpeg – ein Befehl</h2>
+<pre><code>ffmpeg -i video.mp4 -vf subtitles=untertitel.srt -c:a copy video_mit_untertitel.mp4</code></pre>
+<p>Tipp für Windows: Lege die Untertitel-Datei in denselben Ordner und nimm einen einfachen Dateinamen, denn Pfade mit <code>C:\</code> brauchen im Filter zusätzliche Maskierung.</p>
+<h2>3. VLC – wenn es schon installiert ist</h2>
+<p>„Medien → Konvertieren / Speichern“, Untertiteldatei verwenden, im Profil unter „Untertitel“ die Überlagerung der Untertitel aktivieren. Das klappt für einfache Fälle, ist aber langsamer und fehleranfälliger als HandBrake.</p>
+<h2>Noch keine Untertitel-Datei?</h2>
+<p>Dann erzeugst du zuerst eine, zum Beispiel kostenlos mit Subtitle Edit oder Whisper (<a href="srt-datei-aus-video-erstellen.html">SRT-Datei aus Video erstellen</a>), und brennst sie danach ein. In einem Schritt geht es mit <b>WordCaps 2</b> (Windows, 16,49 $ einmalig): Es erkennt die Sprache auf deinem PC und schreibt Untertitel Wort für Wort in ein MP4, in fünf Looks, zusätzlich SRT und VTT. Kein Konto, kein Upload, kein Wasserzeichen; nur Deutsch und Englisch, ein Video nach dem anderen. Wenn du schon eine SRT hast, sind HandBrake oder FFmpeg das richtige, kostenlose Werkzeug.</p>
+<p>Die ausführliche englische Fassung mit Vergleichstabelle: <a href="../burn-subtitles-into-video-free.html" hreflang="en">Burn subtitles into a video for free</a>.</p>
+<div class="wc2box">
+<p><b>WordCaps 2:</b> Deutsch und Englisch, 5 Looks, ein Video nach dem anderen. 16,49 $ einmalig (Steuer kommt gegebenenfalls an der Kasse dazu). Export als SRT und VTT, auf Wunsch als MP4. Kein Upload, kein Abo. Testversion: die ersten 30 Sekunden jedes Videos, ohne Wasserzeichen.</p>
+<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fguide-untertitel-in-video-einbrennen.bruecke.invalid">WordCaps 2 holen – einmalig 16,49 $</a><a class="cta secondary" id="trial" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip">Gratis testen – Windows-ZIP, 508 MB</a></p>
+</div>
+<h2 id="faq">FAQ</h2>
+<details open><summary>Wie brenne ich Untertitel in ein Video ein?</summary><p>In HandBrake die SRT importieren und „Einbrennen“ anhaken, oder per FFmpeg mit dem Filter subtitles. Das Video wird neu kodiert, der Text wird Teil des Bildes.</p></details>
+<details><summary>Geht das kostenlos und ohne Wasserzeichen?</summary><p>Ja, HandBrake, FFmpeg und VLC sind kostenlos, laufen offline und setzen kein Wasserzeichen.</p></details>
+<details><summary>Kann ich eingebrannte Untertitel wieder entfernen?</summary><p>Nein, sie sind Teil des Bildes. Behalte das Original und die Untertitel-Datei.</p></details>
+<p class="note">Subtitle Edit, Whisper, HandBrake, FFmpeg, VLC und Captionshaper werden nur genannt, um ihre Nutzung zu erklären; diese Seite steht in keiner Verbindung zu ihnen. Angaben zu fremden Programmen nach deren eigenen Seiten, Dezember 2026; prüfe die aktuelle Version.</p>
+</article></main>
+<footer>WordCaps 2 · <a href="./">Startseite</a> · <a href="untertitel-automatisch-erstellen-kostenlos.html">Untertitel automatisch erstellen – kostenlos und ohne Upload</a> · <a href="srt-datei-aus-video-erstellen.html">SRT-Datei aus einem Video erstellen: so geht es kostenlos</a> · <a href="../index.html" hreflang="en">English</a> · Datenschutz: Besuche werden mit <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> gezählt (keine Cookies, kein Fingerprinting). · <a href="../impressum.html">Impressum</a></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
+</body></html>
