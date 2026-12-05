@@ -50,6 +50,7 @@
 <h1>Word-by-word auto captions.<br><em>Offline on Windows.</em> No subscription.</h1>
 <p class="lead">WordCaps 2 is a Windows app that adds word-by-word auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.</p>
 <div class="cta-row"><a class="cta" id="get" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid">Get WordCaps 2 – $16.49 once</a><a class="cta secondary" id="trial" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip">Try free (first 30 sec of any video)</a></div>
+<p class="phhint" id="phhint" hidden>Product Hunt launch: 20&nbsp;% off with code PH20 until Dec 16 – already applied when you click “Get WordCaps 2”.</p>
 <p class="mobilehint">On your phone? The free trial is a Windows download (about 500 MB). <a class="cta secondary" id="mailself" href="mailto:?subject=WordCaps%202%20%E2%80%93%20free%20trial%20for%20my%20PC&amp;body=Free%20Windows%20trial%20%28first%2030%20seconds%20of%20any%20video%2C%20no%20watermark%29%3A%20https%3A%2F%2Fwordcaps.onkeljaulana.com%2F%3Fr%3Dmail-self">Email me the link for my PC</a></p>
 <p class="buyfacts">Free 30-sec trial · Windows 10/11 · no watermark</p>
 <div class="badges"><b>Windows 10/11 (64-bit)</b> · Offline · No upload · No subscription · SRT + VTT + optional MP4 · German and English</div>
@@ -167,5 +168,17 @@ Demo clip (real voice, German), captioned offline with WordCaps 2.
 </ul>
 </main>
 <footer>WordCaps 2 is an independent product by Paul Volk. The seller is Gumroad, Inc., acting as merchant of record. Includes FFmpeg under the LGPL (source: <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>; you may replace the bundled ffmpeg.exe with your own compatible build) and the open Whisper “small” model (MIT). Speech recognition runs locally; this page does not advertise any cloud speech API. CapCut, Submagic, Premiere Pro and DaVinci Resolve are trademarks of their owners and are named only for comparison and compatibility. · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve word-by-word subtitles</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word-by-word captions</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles into video free</a> · <a href="karaoke-style-captions.html">Karaoke style captions</a> · <a href="offline-subtitle-generator.html">Offline subtitle generators</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="tools/?ref=landing-footer">Free browser tools</a> · <a href="https://volkster45.gumroad.com/">All products on Gumroad</a> · <a href="https://excelbrief.de/">Excelbrief (mail merge from Excel, German)</a> · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<script id="phpromo">
+(function(){
+var ab=Date.UTC(2026,11,9,8,0),bis=Date.UTC(2026,11,16,0,0),jetzt=Date.now();
+if(jetzt<ab||jetzt>=bis)return;
+var r=new URLSearchParams(location.search).get('r')||'',host='';
+try{host=new URL(document.referrer).hostname}catch(e){}
+if(r!=='ph'&&r.indexOf('ph-')!==0&&!/(^|\.)producthunt\.com$/.test(host))return;
+var a=document.querySelectorAll('a[href^="https://volkster45.gumroad.com/l/ofhrrc?"]');
+for(var i=0;i<a.length;i++){var u=new URL(a[i].href);u.pathname='/l/ofhrrc/PH20';u.searchParams.set('utm_source','producthunt');a[i].href=u.toString();}
+var h=document.getElementById('phhint');if(h)h.hidden=false;
+})();
+</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body></html>

@@ -1,0 +1,71 @@
+// Product-Hunt-Start 09.12.2026: Besucher mit ?r=ph (Link im PH-Eintrag) oder von producthunt.com bekommen
+// den Launch-Code PH20 schon in den Kauf-Link eingetragen (Gumroad /l/ofhrrc/PH20) und einen Hinweis.
+// Nur im Gültigkeitsfenster des Codes (Freigabe A-758: 09.–16.12.2026), sonst bleibt alles wie es ist.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const KAUF = 'https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&utm_medium=seite&utm_campaign=bruecke&referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid';
+
+function skript() {
+  const m = html.match(/<script id="phpromo">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'Skript phpromo fehlt');
+  return m[1];
+}
+
+function lauf({ jetzt, search = '', referrer = '' }) {
+  const links = [{ href: KAUF }, { href: KAUF + '&utm_content=studionote' }];
+  const hinweis = { hidden: true };
+  const FakeDate = { now: () => jetzt, UTC: Date.UTC };
+  const document = {
+    referrer,
+    querySelectorAll: (sel) => (sel === 'a[href^="https://volkster45.gumroad.com/l/ofhrrc?"]' ? links : []),
+    getElementById: (id) => (id === 'phhint' ? hinweis : null),
+  };
+  vm.runInNewContext(skript(), { Date: FakeDate, URL, URLSearchParams, location: { search }, document });
+  return { links: links.map((l) => l.href), hinweis };
+}
+
+const START = Date.UTC(2026, 11, 9, 9, 0);
+
+test('PH-Besucher (?r=ph) am Starttag: Code im Kauf-Link, Hinweis sichtbar, Quelle producthunt', () => {
+  const { links, hinweis } = lauf({ jetzt: START, search: '?r=ph' });
+  for (const l of links) {
+    const u = new URL(l);
+    assert.equal(u.pathname, '/l/ofhrrc/PH20');
+    assert.equal(u.searchParams.get('utm_source'), 'producthunt');
+  }
+  assert.equal(new URL(links[1]).searchParams.get('utm_content'), 'studionote', 'übrige Marker bleiben');
+  assert.equal(hinweis.hidden, false);
+});
+
+test('Herkunft producthunt.com ohne Marker zählt auch', () => {
+  const { links, hinweis } = lauf({ jetzt: START, referrer: 'https://www.producthunt.com/posts/wordcaps-2' });
+  assert.equal(new URL(links[0]).pathname, '/l/ofhrrc/PH20');
+  assert.equal(hinweis.hidden, false);
+});
+
+test('vor dem Start und nach dem Ende: nichts ändern (Code wäre bei Gumroad inaktiv)', () => {
+  for (const jetzt of [Date.UTC(2026, 11, 9, 7, 59), Date.UTC(2026, 11, 16, 0, 0), Date.UTC(2026, 11, 20)]) {
+    const { links, hinweis } = lauf({ jetzt, search: '?r=ph' });
+    assert.equal(links[0], KAUF);
+    assert.equal(hinweis.hidden, true);
+  }
+});
+
+test('normale Besucher und fremde Herkunft: nichts ändern', () => {
+  for (const fall of [{ search: '' }, { search: '?r=mail-self' }, { referrer: 'https://www.google.com/' }, { referrer: 'https://producthunt.com.evil.example/' }]) {
+    const { links, hinweis } = lauf({ jetzt: START, ...fall });
+    assert.equal(links[0], KAUF, JSON.stringify(fall));
+    assert.equal(hinweis.hidden, true);
+  }
+});
+
+test('Hinweis steht versteckt direkt unter dem ersten Kauf-Knopf', () => {
+  const i = html.indexOf('<p class="phhint" id="phhint" hidden>');
+  assert.ok(i > html.indexOf('id="get"'), 'Hinweis fehlt oder steht vor dem Kauf-Knopf');
+  assert.ok(i < html.indexOf('<p class="mobilehint">'), 'Hinweis gehört vor den Handy-Hinweis');
+  assert.match(html.slice(i, i + 300), /PH20/);
+});
