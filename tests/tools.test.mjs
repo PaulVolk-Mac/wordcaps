@@ -353,6 +353,7 @@ const TRIAL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc
 const BUY_A506 = {
   'subtitle-converter': TRIAL_ZIP,
   'safe-zone-checker': TRIAL_ZIP,
+  'srt-word-splitter': TRIAL_ZIP, // 05.12.: trial first, the tracked WordCaps 2 link stays next to it
   'slowed-reverb': tracked('ofhrrc', 'slowed-reverb'),
 };
 test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {

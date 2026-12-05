@@ -129,17 +129,22 @@ test('page: says plainly that the timing inside a line is estimated', () => {
   assert.doesNotMatch(main.replace(/<div class="buy">[\s\S]*?<\/div>/, ''), /frame[- ]accurate|perfect timing/i);
 });
 
-test('page: one product box below the tool with one measurable WordCaps 2 link', () => {
+test('page: one product box below the tool: free trial first, then one measurable WordCaps 2 link', () => {
   assert.equal(main.split('<div class="buy">').length - 1, 1);
   const at = main.indexOf('<div class="buy">');
   assert.ok(at > main.lastIndexOf('</section>'), 'box comes after the tool');
   assert.ok(at < main.indexOf('<details>'), 'box comes before the questions');
   const box = main.slice(at, main.indexOf('</div>', at));
   const links = [...box.matchAll(/<a ([^>]*)>/g)].map((x) => x[1]);
-  assert.equal(links.length, 1);
-  assert.match(links[0], /rel="noopener"/);
-  assert.doesNotMatch(links[0], /target=/);
-  const url = new URL(links[0].match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
+  assert.equal(links.length, 2);
+  for (const l of links) {
+    assert.match(l, /rel="noopener"/);
+    assert.doesNotMatch(l, /target=/);
+  }
+  // 05.12.: tool visitors come for something free (see A-506 in tools.test.mjs), so the trial comes first.
+  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.0.3/WordCaps2_1.0.3_portable.zip');
+  assert.match(box, /Free trial: all features for the first 30 seconds/);
+  const url = new URL(links[1].match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
   assert.equal(url.origin + url.pathname, 'https://volkster45.gumroad.com/l/ofhrrc');
   assert.equal(url.searchParams.get('utm_source'), 'tool_srt-word-splitter');
   assert.equal(url.searchParams.get('utm_medium'), 'box');
