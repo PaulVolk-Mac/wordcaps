@@ -47,6 +47,20 @@ test('Herkunft producthunt.com ohne Marker zählt auch', () => {
   assert.equal(hinweis.hidden, false);
 });
 
+test('Product Hunt hängt ?ref=producthunt an: zählt auch ohne ?r=ph und ohne Herkunfts-Kopfzeile', () => {
+  for (const search of ['?ref=producthunt', '?ref=ProductHunt', '?r=ph&ref=producthunt']) {
+    const { links, hinweis } = lauf({ jetzt: START, search });
+    assert.equal(new URL(links[0]).pathname, '/l/ofhrrc/PH20', search);
+    assert.equal(hinweis.hidden, false, search);
+  }
+});
+
+test('anderer ?ref-Wert bekommt den Code nicht', () => {
+  const { links, hinweis } = lauf({ jetzt: START, search: '?ref=itch-wc2' });
+  assert.equal(links[0], KAUF);
+  assert.equal(hinweis.hidden, true);
+});
+
 test('vor dem Start und nach dem Ende: nichts ändern (Code wäre bei Gumroad inaktiv)', () => {
   for (const jetzt of [Date.UTC(2026, 11, 9, 7, 59), Date.UTC(2026, 11, 16, 0, 0), Date.UTC(2026, 11, 20)]) {
     const { links, hinweis } = lauf({ jetzt, search: '?r=ph' });
