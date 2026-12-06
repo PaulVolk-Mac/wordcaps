@@ -34,7 +34,7 @@
 <h1>Subtítulos palabra por palabra.<br><em>Sin conexión, en Windows.</em> Sin suscripción.</h1>
 <p class="lead">WordCaps 2 es un programa para subtitular videos automáticamente en tu PC: pone subtítulos palabra por palabra a tus TikToks, Shorts y Reels sin subir el video, sin cuenta y sin cuota mensual. El reconocimiento en español está en beta y la interfaz de la app está en inglés o alemán.</p>
 <div class="cta-row"><a class="cta" id="get" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid&amp;utm_content=es">Comprar WordCaps 2 – pago único de 16,49 USD</a><a class="cta secondary" id="trial" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip">Probar gratis (primeros 30 s de cada video)</a></div>
-<p class="mobilehint">¿Estás en el móvil? La versión de prueba es una descarga para Windows (unos 500 MB). <a class="cta secondary" id="mailself" href="mailto:?subject=WordCaps%202%20%E2%80%93%20versi%C3%B3n%20de%20prueba%20para%20mi%20PC&amp;body=Versi%C3%B3n%20de%20prueba%20gratis%20para%20Windows%20%28primeros%2030%20segundos%20de%20cada%20video%2C%20sin%20marca%20de%20agua%29%3A%20https%3A%2F%2Fwordcaps.onkeljaulana.com%2Fes%2F%3Fr%3Dmail-self">Enviarme el enlace por correo (para el PC)</a></p>
+<p class="mobilehint">¿Estás en el móvil? WordCaps 2 funciona en Windows. Compra aquí y Gumroad te envía por correo el enlace de descarga para tu PC, o envíate la versión de prueba (unos 500 MB). <a class="cta secondary" id="mailself" href="mailto:?subject=WordCaps%202%20%E2%80%93%20versi%C3%B3n%20de%20prueba%20para%20mi%20PC&amp;body=Versi%C3%B3n%20de%20prueba%20gratis%20para%20Windows%20%28primeros%2030%20segundos%20de%20cada%20video%2C%20sin%20marca%20de%20agua%29%3A%20https%3A%2F%2Fwordcaps.onkeljaulana.com%2Fes%2F%3Fr%3Dmail-self" data-share="WordCaps 2 – versión de prueba gratis para Windows (primeros 30 segundos de cada video, sin marca de agua)">Enviar el enlace a mi PC</a> <a class="phonewant" href="../phone/?l=es">¿Lo prefieres en el móvil? Dímelo</a></p>
 <p class="buyfacts">30 segundos gratis · Windows 10/11 · sin marca de agua</p>
 <div class="badges"><b>Windows 10/11 (64 bits)</b> · Sin conexión · Sin subir el video · Sin suscripción · SRT + VTT + MP4 opcional · Español en beta</div>
 </div>
@@ -119,6 +119,16 @@ Clip de demostración (voz real, en alemán), subtitulado sin conexión con Word
 <p><a href="../tools/" hreflang="en">Herramientas gratis en el navegador (en inglés)</a></p>
 </main>
 <footer>WordCaps 2 es un producto independiente de Paul Volk. El vendedor es Gumroad, Inc. como Merchant of Record. Incluye FFmpeg bajo la LGPL (fuente: <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>; puedes sustituir el ffmpeg.exe incluido por una compilación propia compatible) y el modelo abierto Whisper «small» (MIT). El reconocimiento de voz corre en tu PC; esta página no anuncia ninguna API de voz en la nube. CapCut, Premiere Pro y DaVinci Resolve son marcas de sus titulares y se nombran solo por compatibilidad y comparación. · <a href="https://volkster45.gumroad.com/">Todos los productos en Gumroad</a> · <a href="../impressum.html">Aviso legal (Impressum)</a></footer>
+<script id="sharepc">
+(function(){
+var a=document.getElementById('mailself');
+if(!a||!navigator.share)return;
+a.addEventListener('click',function(e){
+e.preventDefault();
+navigator.share({title:document.title,text:a.getAttribute('data-share')||'',url:location.origin+location.pathname+'?r=share-self'}).catch(function(f){if(f&&f.name!=='AbortError')location.href=a.href;});
+});
+})();
+</script>
 <script id="quelle">
 (function(){
 var p=new URLSearchParams(location.search),r=(p.get('r')||p.get('ref')||'').toLowerCase(),host='';
