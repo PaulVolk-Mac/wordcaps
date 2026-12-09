@@ -17,7 +17,7 @@
       "categories": ["video"],
       "keywords": ["srt", "vtt", "ass", "txt", "subtitles", "captions", "timing", "sync", "shift"],
       "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 15h4M13 15h4M7 11h10\"/>",
-      "related": ["srt-word-splitter", "safe-zone-checker", "teleprompter"],
+      "related": ["srt-word-splitter", "safe-zone-checker", "caption-designer"],
       "guides": [
         { "file": "shift-subtitle-timing.html", "title": "How to shift subtitle timing (SRT offset)" },
         { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
@@ -33,11 +33,27 @@
       "categories": ["video"],
       "keywords": ["srt", "word by word", "one word", "single word", "split", "splitter", "captions", "subtitles", "karaoke", "capcut", "davinci", "premiere", "shorts", "tiktok", "reels"],
       "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 12h2M11 12h2M15 12h2\"/>",
-      "related": ["subtitle-converter", "safe-zone-checker", "teleprompter"],
+      "related": ["subtitle-converter", "caption-designer", "safe-zone-checker"],
       "guides": [
         { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
         { "file": "davinci-resolve-word-by-word-subtitles.html", "title": "Word-by-word subtitles in DaVinci Resolve" },
         { "file": "premiere-pro-word-by-word-captions.html", "title": "Word-by-word captions in Premiere Pro" }
+      ]
+    },
+    {
+      "slug": "caption-designer",
+      "status": "live",
+      "name": "Caption Look Designer",
+      "desc": "Design your own caption look: GitHub font, a black bar or box, colors and size, then burn it onto a video in your browser. No upload.",
+      "tagline": "Design a caption look and burn it on a video.",
+      "categories": ["video"],
+      "keywords": ["caption", "look", "font", "github", "black bar", "burn", "tiktok", "shorts", "reels", "style"],
+      "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M6 15h12M8 11h3\"/>",
+      "related": ["subtitle-converter", "srt-word-splitter", "teleprompter"],
+      "guides": [
+        { "file": "burn-subtitles-into-video-free.html", "title": "Burn subtitles into a video for free" },
+        { "file": "karaoke-style-captions.html", "title": "Karaoke style captions" },
+        { "file": "how-to-make-word-by-word-captions.html", "title": "How to make word-by-word captions" }
       ]
     },
     {

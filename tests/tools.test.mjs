@@ -375,6 +375,7 @@ test('tool pages: A-506 shop link inside <main>, once, opens normally', () => {
 const BUY_A585 = {
   'protein-cost-calculator': 'https://volkster45.gumroad.com/l/ogtgbq',
   'teleprompter': 'https://volkster45.gumroad.com/l/ofhrrc',
+  'caption-designer': 'https://volkster45.gumroad.com/l/ofhrrc',
 };
 test('tool pages: A-585 product box below the tool, tracked per tool, one per page', () => {
   for (const [slug, product] of Object.entries(BUY_A585)) {
@@ -387,7 +388,7 @@ test('tool pages: A-585 product box below the tool, tracked per tool, one per pa
     const box = main.slice(at, main.indexOf('</div>', at));
     const links = [...box.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]);
     // 05.12.: the teleprompter box offers the free WordCaps 2 trial first (pinned release link), then the product link.
-    const trial = slug === 'teleprompter' ? 1 : 0;
+    const trial = slug === 'teleprompter' || slug === 'caption-designer' ? 1 : 0;
     assert.equal(links.length, 1 + trial, `${slug}: exactly one product link in the box` + (trial ? ' plus the trial link' : ''));
     if (trial) assert.match(links[0], /href="https:\/\/github\.com\/PaulVolk-Mac\/wordcaps\/releases\/download\/wc2-trial-v1\.2\.0\/WordCaps2_1\.2\.0_portable\.zip" rel="noopener"/, `${slug}: trial link first`);
     const buy = links[trial];
@@ -402,7 +403,7 @@ test('tool pages: A-585 product box below the tool, tracked per tool, one per pa
       assert.equal(url.searchParams.get('referrer'), `https://tool-${slug}-box.bruecke.invalid`);
     }
     assert.match(html, /\.buy\{/, `${slug}: .buy style missing`);
-    if (slug === 'teleprompter') {
+    if (slug === 'teleprompter' || slug === 'caption-designer') {
       assert.match(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: WordCaps 2 buy link missing`);
     } else {
       assert.doesNotMatch(html, /gumroad\.com\/l\/ofhrrc/, `${slug}: unexpected WordCaps 2 link`);
@@ -443,7 +444,7 @@ test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
       found.push(slug);
     }
   }
-  assert.deepEqual(found.sort(), ['hiit-timer', 'overview', 'protein-cost-calculator',
+  assert.deepEqual(found.sort(), ['caption-designer', 'hiit-timer', 'overview', 'protein-cost-calculator',
     'slowed-reverb', 'srt-word-splitter', 'teleprompter', 'workout-plan-generator']);
 });
 
