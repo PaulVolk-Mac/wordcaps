@@ -155,3 +155,12 @@ for (const [name, want] of Object.entries(LEAD_TERMS)) {
     ], []);
   });
 }
+
+test('index.html hero shows word by word subtitles and the buy button', () => {
+  const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const h1 = pick(html, /<h1>([\s\S]*?)<\/h1>/i).toLowerCase();
+  const lead = pick(html, /<p class="lead">([\s\S]*?)<\/p>/i).toLowerCase();
+  assert.ok(`${h1}\n${lead}`.includes('word by word subtitles'), 'hero');
+  assert.match(html, /href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc/);
+  assert.match(html, /Get WordCaps 2 – \$16\.49 once/);
+});
