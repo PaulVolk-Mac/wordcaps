@@ -74,6 +74,12 @@ p.pricecompare{margin:1.2em 0 0;color:var(--text);font-size:1em;line-height:1.65
 
 .mobilehint{display:none}
 @media(max-width:800px){.cta-row #trial{display:none}.hero p.mobilehint{display:block;font-size:.92em;color:var(--muted);margin:4px 0 0;max-width:36em}.mobilehint a.cta{display:inline-block;margin-top:8px}}
+/* Phone: the hero buy button starts below a short screen, so keep that one row on screen. */
+@media(max-width:800px){
+  body{padding-bottom:132px}
+  .cta-buy{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(15,17,23,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0008}
+  .cta-buy #get{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:center;white-space:normal}
+}
 .mobilehint a.phonewant{display:block;margin-top:10px}
 .phonepick{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .phhint{margin:8px 0 0;font-weight:600}
