@@ -176,4 +176,5 @@ test('tiktok guide shows the buy button before the long note', () => {
   assert.ok(early.includes('What TikTok says') && early.indexOf('Get WordCaps 2') < early.indexOf('What TikTok says'));
   const lead = early.slice(0, early.indexOf('Get WordCaps 2'));
   assert.equal(lead.includes('free ones first'), false);
+  assert.match(lead, /WordCaps 2 can burn word-by-word captions into the video on your PC/);
 });
