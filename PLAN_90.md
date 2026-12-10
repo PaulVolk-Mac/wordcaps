@@ -16,7 +16,7 @@ Die alte Wochenzahl „10 Besucher“ ist gestrichen: sie war die Gesamtzahl, ke
 
 Rechnung aus dem 10.12.2026: plus 30 Tage ist der 09.01.2027, plus 90 Tage ist der 10.03.2027. Woche 1 beginnt am 11.12.2026 und dauert 7 Tage. Woche 12 ist der 26.02.–04.03.2027 und endet vor Tag 90. `MESSUNG.md` führt eine Zeile pro Montag. Die Zeile vom 11.01.2027 zählt die 7 Tage 04.01.–10.01.2027; darin liegt Tag 30. Die Zeile vom 15.03.2027 zählt die 7 Tage 08.03.–14.03.2027; darin liegt Tag 90. Das Ziel 40 Besucher pro Woche hängt an dieser zweiten Zeile, nicht an den sieben Tagen der Woche 12.
 
-**c) Abbruchregel.** In der Montagszeile vom 11.01.2027 liegt der Besucherwert der Woche 04.01.–10.01.2027 nicht über 10, oder in derselben Zeile stehen 0 Klicks auf die Gumroad-Seite `ofhrrc`: dann wechselt die Spur an diesem Montag. Diese 0 Klicks sind die Abbruchschwelle auf Gumroad (**Ziel**), nicht die 0 Klicks der Search Console im Zahlenregister. Der Ausgang der Gumroad-Klicks ist „Quelle fehlt“ (`MESSUNG.md`). Der 11.01.2027 liegt in Woche 5 (08.01.–14.01.2027). Foren- und Reddit-Antworten stoppen an diesem Montag. Woche 5 postet dann keine Antwort; ihre eine URL ist `https://wordcaps.onkeljaulana.com/go/forum.html`. Der Store bleibt die eine URL von Woche 6. Das deutsche Video bleibt die eine URL von Woche 9. Die beiden rücken nicht in dieselbe Woche. Form – der Dienst „ein Video untertiteln“ (Abschnitt MVP) wird das Hauptangebot, mit Preis und Frist als Entscheidung von Paul bis 16.01.2027. Ein Kanal ohne Messzahl wird nicht fortgeführt.
+**c) Abbruchregel.** In der Montagszeile vom 11.01.2027 liegt der Besucherwert der Woche 04.01.–10.01.2027 nicht über 10, oder in derselben Zeile stehen 0 Klicks auf die Gumroad-Seite `ofhrrc`: dann wechselt die Spur an diesem Montag. Diese 0 Klicks sind die Abbruchschwelle auf Gumroad (**Ziel**), nicht die 0 Klicks der Search Console im Zahlenregister. Der Ausgang der Gumroad-Klicks ist „Quelle fehlt“ (`MESSUNG.md`). Der 11.01.2027 liegt in Woche 5 (08.01.–14.01.2027). Foren- und Reddit-Antworten stoppen an diesem Montag. Woche 5 postet dann keine Antwort; ihre eine URL ist `https://wordcaps.onkeljaulana.com/go/forum.html`. Der Store bleibt die eine URL von Woche 6. Das deutsche Video bleibt die eine URL von Woche 9. Die beiden rücken nicht in dieselbe Woche. Wochen danach, deren geplantes Ergebnis eine neue Foren- oder Community-Antwort wäre, posten keine Antwort. Ihre eine URL ist `https://wordcaps.onkeljaulana.com/go/forum.html`. Form – der Dienst „ein Video untertiteln“ (Abschnitt MVP) wird das Hauptangebot. Preis und Frist bleiben leer, bis Paul sie nennt. Diese Datei setzt kein Datum dafür. Ein Kanal ohne Messzahl wird nicht fortgeführt.
 
 **d) Messstelle als erster Auftrag.** Die 10 Besucher stammen aus „982 Läufen“ ohne bekannte Messstelle (Quelle fehlt). [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/164 (Squash `e141d4c`): das cookielose Beacon steht auf `en/index.html`, `de/index.html` und `es/index.html`; `index.html` hatte es schon. `MESSUNG.md` hat die Zeile vom 10.12.2026: Besucher Woche Quelle fehlt, Klicks `ofhrrc` Quelle fehlt, Käufe 0. Weitere Zeilen je Montag. Die Parameter `utm_source`, `utm_medium`, `referrer` (`?r=ph`) liest das Gumroad-Dashboard; die Klickzahl dort bleibt „Quelle fehlt“, bis ein Export von Paul da ist.
 
@@ -34,7 +34,7 @@ Rechnung aus dem 10.12.2026: plus 30 Tage ist der 09.01.2027, plus 90 Tage ist d
 | 8 Foren-Seite | nein | `go/forum.html` ist auf main (#152). Ergebnis: die URL antwortet; Prüfung durch den Bot. |
 | 9 YouTube DE | nein | wie Woche 3, Einbettung auf `de/index.html`. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/de/`. |
 | 10 Release-Notiz | nein | Seite durch den Bot, sobald die ZIP die Funktion enthält; sonst Antwort nach Woche 2. |
-| 11 Dienst oder Community | ja | Preis und Frist sind Pauls Entscheidung bis 16.01.2027. Ohne Antwort: Ersatz ist die Community-Antwort nach Woche 7 (Text fertig). |
+| 11 Dienst oder Community | ja | Preis und Frist bleiben im MVP leer. Ohne Betrag und ohne Frist gibt es keine Angebots-URL. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/go/forum.html`. Ein Community-Text für Woche 7 liegt nicht im Baum. |
 | 12 Nachfassen und Zählen | nein | Zählung steht in `MESSUNG.md` (Bot, Gumroad-Dashboard-Zahl nur mit Pauls Export, sonst „Quelle fehlt“). |
 
 Ersatz-Ergebnis heißt: eine öffentliche URL unter `https://wordcaps.onkeljaulana.com/`. Ein Pfad im Repo ist nicht dieses Ergebnis. Ein Beitrag auf fremdem Kanal zählt nur, wenn die URL daneben steht. Das deutsche Video ist nur die URL von Woche 9, nicht die von Woche 6.
@@ -194,7 +194,7 @@ Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**).
 
 Live-Ergebnis: eine öffentliche Antwort-URL in `r/TikTokAutomations` oder `r/SocialMediaMarketing`. Die Fäden stehen im Abschnitt Funktionen: https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/ und https://www.reddit.com/r/SocialMediaMarketing/comments/1tctz6v/how_do_you_edit_tiktok_videos_more_professionally/. Die Antwort beantwortet eine konkrete Untertitel-Frage. Dieselbe Antwort geht nicht am selben Tag in beide Communities.
 
-Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Beitrags-URL (**Ziel**).
+Hat die Abbruchregel am 11.01.2027 gegriffen, gibt es keine Community-Antwort. Die eine URL ist dann `https://wordcaps.onkeljaulana.com/go/forum.html`. Ein eigener Text dafür liegt nicht im Baum. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
 
 ### Woche 8 — Die Foren-Seite ist live
 
@@ -218,7 +218,7 @@ Live-Ergebnis: eine öffentliche URL der Release-Notiz auf `wordcaps.onkeljaulan
 
 Die Notiz sagt: eine vorhandene SRT kann wortweise eingebrannt werden, und eine Cue mit mehreren Wörtern ohne Wortzeiten ist eine Schätzung innerhalb der Cue, keine gehörte Wortgrenze. Die Versionsziffer ist die der ZIP, keine hier erfundene Nummer. Die zwei anderen Funktionen aus dem nächsten Abschnitt stehen in dieser Notiz nicht, solange sie nicht in derselben ZIP sind.
 
-Gibt es diese ZIP in der Woche nicht, ist das Live-Ergebnis eine weitere Forenantwort nach der Regel von Woche 2. Die Funktion bleibt dann Vorschlag.
+Gibt es diese ZIP in der Woche nicht und die Abbruchregel hat nicht gegriffen, ist das eine Ergebnis eine weitere Forenantwort nach der Regel von Woche 2. Hat die Abbruchregel gegriffen, ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html`. Die Funktion bleibt dann Vorschlag.
 
 Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
 
@@ -226,7 +226,7 @@ Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel*
 
 Live-Ergebnis: eine öffentliche Angebots-URL, nur nachdem Paul die Preisfrage im MVP-Abschnitt beantwortet hat. Ohne seinen Betrag und ohne seine Frist geht der Entwurf nicht online.
 
-Ersatz, wenn Preis oder Frist leer sind: eine Community-Antwort nach der Regel von Woche 7. Der Entwurf aus AUFTRAG 3 bleibt unverlinkt.
+Ersatz, wenn Preis oder Frist leer sind: `https://wordcaps.onkeljaulana.com/go/forum.html`. Ein Community-Text für Woche 7 liegt nicht im Baum. Der Entwurf aus AUFTRAG 3 bleibt unverlinkt.
 
 Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**). Käufe des Dienstes sind ein eigenes Ziel (1 Auftrag), nicht der App-Kauf.
 
