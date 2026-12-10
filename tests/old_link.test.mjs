@@ -27,9 +27,9 @@ test('no text still points readers to a previous Gumroad page', () => {
   assert.deepEqual(files.filter(([, t]) => /previous Gumroad page/i.test(t)).map(([r]) => r), []);
 });
 
-test('all 18 Studio notes keep Studio on itch.io and sell only WordCaps 2 on Gumroad', () => {
+test('all 19 Studio notes keep Studio on itch.io and sell only WordCaps 2 on Gumroad', () => {
   const english = notes.filter(([rel]) => !/^de[\\/]/.test(rel));
-  assert.equal(english.length, 18);
+  assert.equal(english.length, 19);
   for (const [rel, note] of english) {
     assert.ok(note.includes('href="https://jaulana.itch.io/wordcaps"'), rel + ' itch link');
     const gum = [...note.matchAll(/<a [^>]*href="(https:\/\/volkster45\.gumroad\.com[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];

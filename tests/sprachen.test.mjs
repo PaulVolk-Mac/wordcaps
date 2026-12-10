@@ -14,11 +14,13 @@ const alternates = html => Object.fromEntries(
   [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
 
 test('both start pages name the same hreflang set and link each other', () => {
-  const want = { en: BASE, de: BASE + 'de/', es: BASE + 'es/', 'x-default': BASE };
+  const want = { en: BASE + 'en/', de: BASE + 'de/', es: BASE + 'es/', 'x-default': BASE + 'en/' };
   assert.deepEqual(alternates(en), want);
   assert.deepEqual(alternates(de), want);
   assert.ok(en.includes('<a href="de/" hreflang="de"'));
-  assert.ok(de.includes('<a href="../" hreflang="en"'));
+  assert.ok(en.includes('<a href="es/" hreflang="es"'));
+  assert.ok(!en.includes('>English</a>'), 'root English page must not offer a second English nav target');
+  assert.ok(de.includes('<a href="../en/" hreflang="en"'));
   assert.ok(de.includes('<html lang="de">'));
 });
 
