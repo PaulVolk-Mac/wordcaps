@@ -64,6 +64,7 @@ Keine davon ist ein Wochenziel. Keine wird durch diesen Plan gemergt.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/139 — Entwurf. Nur `sitemap.xml`-Daten. Kein Kanal.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/142 — auf main gemergt (`cd2eefd`). In `tiktok-auto-captions-on-pc.html` steht der Kauf-Button vor „What TikTok says“. `AUFTRAG.md` nennt unter „Zwei Wege“ eine Alternative, die dieser Auftrag nicht baut: ein Studio schickt ein Reel und bekommt ein fertig untertiteltes MP4 zurück, Frist und Preis gibt es noch nicht. Daraus kommt der MVP weiter unten, ohne einen Betrag. Dieser Plan ändert die TikTok-Seite nicht noch einmal.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/150 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150 (Squash `ccacdc3`). `phhint` und `phpromo` liegen auf main auch in `en/index.html`.
+- https://github.com/PaulVolk-Mac/wordcaps/pull/152 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152 (Squash `6b35f818`). `go/forum.html` liegt auf main.
 
 ## Randnotiz: paulvolk-mac.github.io
 
@@ -149,7 +150,7 @@ Wer: Paul. Messzahl: 1 Beitrags-URL (**Ziel**).
 
 Live-Ergebnis: `https://wordcaps.onkeljaulana.com/go/forum.html` antwortet öffentlich.
 
-Das ist AUFTRAG 1, von Paul gemergt. Ab dann klebt Paul diese URL in spätere Antworten statt eines langen Textes. Die Seite steht nicht in `sitemap.xml`.
+Das ist AUFTRAG 1. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152 (Squash `6b35f818`). `go/forum.html` liegt auf main und steht nicht in `sitemap.xml`. Ab dann klebt Paul diese URL in spätere Antworten statt eines langen Textes.
 
 Wer: Paul mergt. Messzahl: 1 URL (**Ziel**).
 
@@ -280,6 +281,8 @@ Was: ein Eintrag mit dem Text aus AUFTRAG 2, Website-Link auf `https://wordcaps.
 - Die offenen PRs bleiben unangetastet.
 
 ## AUFTRAG 1
+
+[x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152
 
 Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten.
 
