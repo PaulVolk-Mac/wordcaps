@@ -28,20 +28,156 @@
  "featureList":["Word-by-word auto captions for German and English","Runs offline on Windows 10 and Windows 11 (64-bit)","No upload of your video","No subscription; one-time purchase","Free trial: the first 30 seconds of any video, no license key, no watermark, no account","Export SRT and VTT, optional MP4 with burned-in captions","Nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar","Look Designer: load your own .ttf/.otf, colors, outline, black bar or box, save named looks","5 bold fonts and 7 colors for the spoken word","Optional emojis above the captions","Check and correct lines before saving","License check at most every 14 days; being offline never locks the app"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"What is WordCaps 2?","acceptedAnswer":{"@type":"Answer","text":"WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and never adds a watermark."}},
- {"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Speech recognition runs locally on your PC (Whisper small). Your video is never uploaded. You do not need an account. Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app."}},
- {"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"Without a license key: all features, no watermark, no account, the first 30 seconds of any video."}},
- {"@type":"Question","name":"Which languages?","acceptedAnswer":{"@type":"Answer","text":"Speech recognition for German and English. In beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish. They work, but are less tested."}},
- {"@type":"Question","name":"What can I export?","acceptedAnswer":{"@type":"Answer","text":"SRT and VTT, and optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box and Bar. You can also build your own look (font file, colors, outline, black bar or box), save it by name, and burn that look into the MP4."}},
- {"@type":"Question","name":"How fast is it?","acceptedAnswer":{"@type":"Answer","text":"Measured on one Windows 11 PC (Ryzen 7 5800X): about 11 seconds for a 60-second video (CPU only; median of 3 runs). The first run after start takes longer because the model is loaded. Other computers were not measured."}},
- {"@type":"Question","name":"Does it run on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Not yet. WordCaps 2 runs on Windows 10 and Windows 11 (64-bit). No graphics card is needed."}},
- {"@type":"Question","name":"Windows shows \"Windows protected your PC\" (SmartScreen). Is that a virus?","acceptedAnswer":{"@type":"Answer","text":"No. WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen does not know it yet. This is a note about an unknown publisher, not a virus finding. To start anyway: click More info, then Run anyway. If Smart App Control is switched on (some Windows 11 PCs), Windows may block unsigned apps entirely, without Run anyway. Do not turn it off. If the app does not start on your PC, the money-back promise applies."}},
- {"@type":"Question","name":"Can I get my money back?","acceptedAnswer":{"@type":"Answer","text":"If WordCaps 2 does not start on your Windows PC or does not help you, message me via the Gumroad product page or your purchase receipt (shop: https://volkster45.gumroad.com) within 14 days of purchase and you will get your money back."}},
- {"@type":"Question","name":"Are the captions perfect?","acceptedAnswer":{"@type":"Answer","text":"Speech recognition is not flawless. You can check and correct the lines, and use a dictionary for brand names, before you save."}},
- {"@type":"Question","name":"How big is the download?","acceptedAnswer":{"@type":"Answer","text":"The free trial is a portable ZIP of about 515 MB (539,633,070 bytes for WordCaps 2 1.2.0). About 1 GB of disk space is needed. The speech model is included, so it works offline from the first start after you unzip it."}},
- {"@type":"Question","name":"MP4 export failed. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Burned-in MP4 needs an H.264 encoder. A few Windows systems lack one. Export SRT and VTT instead; those always work. See the first-start page for unzip, SmartScreen and export fixes."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does the license work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app. Without a license key you still get all features for the first 30 seconds of any video, with no watermark and no account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I get updates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WordCaps 2 is a one-time purchase with no subscription. The product texts on this site describe version 1.2.0 (portable ZIP). This page does not list a paid update plan or a release schedule."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Windows version do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WordCaps 2 runs on Windows 10 and Windows 11 (64-bit). There is no Mac version yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a GPU?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. No graphics card is needed. Speech recognition runs on the CPU (Whisper small)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get a refund?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If WordCaps 2 does not start on your Windows PC or does not help you, message me via the Gumroad product page or your purchase receipt (shop: https://volkster45.gumroad.com) within 14 days of purchase and you will get your money back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which speech languages are supported?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Speech recognition for German and English. In beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish. They work, but are less tested."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is WordCaps 2?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and never adds a watermark."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Speech recognition runs locally on your PC (Whisper small). Your video is never uploaded. You do not need an account. Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a free trial?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Without a license key: all features, no watermark, no account, the first 30 seconds of any video."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Speech recognition for German and English. In beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish. They work, but are less tested."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What can I export?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SRT and VTT, and optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box and Bar. You can also build your own look (font file, colors, outline, black bar or box), save it by name, and burn that look into the MP4."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How fast is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Measured on one Windows 11 PC (Ryzen 7 5800X): about 11 seconds for a 60-second video (CPU only; median of 3 runs). The first run after start takes longer because the model is loaded. Other computers were not measured."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it run on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. WordCaps 2 runs on Windows 10 and Windows 11 (64-bit). No graphics card is needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Windows shows \"Windows protected your PC\" (SmartScreen). Is that a virus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen does not know it yet. This is a note about an unknown publisher, not a virus finding. To start anyway: click More info, then Run anyway. If Smart App Control is switched on (some Windows 11 PCs), Windows may block unsigned apps entirely, without Run anyway. Do not turn it off. If the app does not start on your PC, the money-back promise applies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get my money back?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If WordCaps 2 does not start on your Windows PC or does not help you, message me via the Gumroad product page or your purchase receipt (shop: https://volkster45.gumroad.com) within 14 days of purchase and you will get your money back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the captions perfect?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Speech recognition is not flawless. You can check and correct the lines, and use a dictionary for brand names, before you save."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big is the download?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The free trial is a portable ZIP of about 515 MB (539,633,070 bytes for WordCaps 2 1.2.0). About 1 GB of disk space is needed. The speech model is included, so it works offline from the first start after you unzip it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "MP4 export failed. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Burned-in MP4 needs an H.264 encoder. A few Windows systems lack one. Export SRT and VTT instead; those always work. See the first-start page for unzip, SmartScreen and export fixes."
+   }
+  }
+ ]
+}
 </script>
 </head><body>
 <header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
@@ -120,6 +256,25 @@ Demo clip (real voice, German), captioned offline with WordCaps 2.
 </tbody></table>
 <p><small>These are facts for WordCaps 2 from the product texts. A short note on when a full editor such as CapCut may still fit: <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a>.</small></p>
 <p class="pricecompare">Comparable Windows offline caption tools cost $29–$39 once (vendor websites, checked 3 Dec 2026). WordCaps 2 is $16.49 once – one video at a time, 9 looks, with a free 30-second trial, so you can check it before you pay.</p>
+
+<h2 id="vs">WordCaps vs. CapCut/Premiere</h2>
+<p>Honest comparison if you mainly need captions. CapCut and Premiere Pro are full editors; WordCaps 2 is a caption tool only – no effects, music or templates.</p>
+<table>
+<thead><tr><th scope="col">Topic</th><th scope="col">WordCaps 2</th><th scope="col">CapCut</th><th scope="col">Premiere Pro</th></tr></thead><tbody>
+<tr><th scope="row">Offline</th><td class="yes">Yes – speech recognition runs on your PC; your video is never uploaded</td><td>Auto captions use CapCut’s servers, so the video is uploaded</td><td class="yes">Yes for local editing and captions in Premiere</td></tr>
+<tr><th scope="row">Pay once</th><td class="yes">$16.49 once, no subscription</td><td>Auto captions are part of the paid Pro plan for many users since 2025; plans change – check capcut.com</td><td>Included in the Premiere Pro subscription</td></tr>
+<tr><th scope="row">Word-for-word</th><td class="yes">Yes – nine looks; the spoken word can be highlighted in a burned-in MP4</td><td>Yes, via CapCut auto captions (Pro for many users)</td><td>Single Word since Premiere 26.3; no native highlight of the spoken word inside a line</td></tr>
+<tr><th scope="row">Windows</th><td>Windows 10/11 (64-bit) only</td><td>Windows, Mac, phones and the web</td><td>Windows and Mac</td></tr>
+</tbody></table>
+<p><small>WordCaps 2 facts from the product texts on this site. CapCut online recognition and Pro for auto captions: <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a> and <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a>. Premiere Single Word (26.3, June 2026): <a href="premiere-pro-word-by-word-captions.html">Premiere word-by-word guide</a>. CapCut and Premiere Pro are trademarks of their owners.</small></p>
+
+<h2 id="buy-faq">Before you buy</h2>
+<details open><summary>How does the license work?</summary><p>Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app. Without a license key you still get all features for the first 30 seconds of any video, with no watermark and no account.</p></details>
+<details><summary>Do I get updates?</summary><p>WordCaps 2 is a one-time purchase with no subscription. The product texts on this site describe version 1.2.0 (portable ZIP). This page does not list a paid update plan or a release schedule.</p></details>
+<details><summary>Which Windows version do I need?</summary><p>WordCaps 2 runs on Windows 10 and Windows 11 (64-bit). There is no Mac version yet.</p></details>
+<details><summary>Do I need a GPU?</summary><p>No. No graphics card is needed. Speech recognition runs on the CPU (Whisper small).</p></details>
+<details><summary>Can I get a refund?</summary><p>If WordCaps 2 does not start on your Windows PC or does not help you, message me via the Gumroad product page or your purchase receipt (shop: <a href="https://volkster45.gumroad.com">https://volkster45.gumroad.com</a>) within 14 days of purchase and you will get your money back.</p></details>
+<details><summary>Which speech languages are supported?</summary><p>Speech recognition for German and English. In beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish. They work, but are less tested.</p></details>
 
 <h2 id="faq">FAQ</h2>
 <details open><summary>What is WordCaps 2?</summary><p>WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and never adds a watermark.</p></details>
