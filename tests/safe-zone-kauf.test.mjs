@@ -11,9 +11,13 @@ const html = readFileSync(`${root}/tools/safe-zone-checker/index.html`, 'utf8');
 test('safe zone checker sells WordCaps 2 in the box and drops the placement claim', () => {
   const buy = html.match(/<a [^>]*href="(https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc[^"]*)"[^>]*>([\s\S]*?)<\/a>/);
   assert.ok(buy, 'buy link missing');
-  assert.ok(buy[1].includes('volkster45.gumroad.com/l/ofhrrc'), buy[1]);
-  assert.ok(buy[1].includes('utm_campaign=bruecke'), buy[1]);
-  assert.ok(buy[2].includes('$16.49'), buy[2]);
+  assert.equal(
+    buy[1].replaceAll('&amp;', '&'),
+    'https://volkster45.gumroad.com/l/ofhrrc?utm_source=tool_safe-zone-checker&utm_medium=box&utm_campaign=bruecke&referrer=https%3A%2F%2Ftool-safe-zone-checker-box.bruecke.invalid',
+  );
+  assert.equal(buy[2], 'Get WordCaps 2 – $16.49 once');
+  assert.equal(buy[2].includes('Studio'), false);
   assert.ok(html.includes('German + English, 9 looks, one video at a time'));
   assert.equal(html.includes('places them above the TikTok and Shorts interface'), false);
+  assert.equal(html.includes('See WordCaps Studio'), false);
 });
