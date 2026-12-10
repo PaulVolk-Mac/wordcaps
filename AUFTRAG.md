@@ -1,58 +1,48 @@
-# AUFTRAG: Foren-Seite mit Kauf-Button
+Kundenproblem: „I brought in local captions as a .srt file and put them on my timeline. I wanted to use a text template, but none of them work.“ https://www.reddit.com/r/CapCut/comments/1bceucx/text_templates_dont_function_right_with_imported/
+Geldzahl: Klick zum Shop https://volkster45.gumroad.com/l/ofhrrc bis 09.01.2027
 
-Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten. Quelle: `PLAN_90.md`, Abschnitt AUFTRAG 1 (Woche 8). Stand main `ccacdc3`.
+# AUFTRAG: Kaufpreis auf dem SRT Word Splitter
 
-## Ziel
+Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten. Stand main `6e12481`.
 
-Eine englische Seite `go/forum.html`, die Paul in Forenantworten verlinkt. Sie wiederholt nur Sätze, die schon auf der Startseite und auf `first-start.html` stehen, plus Kauf und Probe.
+PLAN_90: #164 erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/164
 
 ## Warum das Käufe bringt
 
-Eine Forenantwort mit langem Text wird nicht gelesen. Eine kurze URL mit dem Preis 16,49 US-Dollar und dem Kauf-Button führt auf Gumroad `https://volkster45.gumroad.com/l/ofhrrc`. Das ist der Weg von PLAN_90 Woche 8, nachdem Woche 1 den Product-Hunt-Code auf `/en/` gelegt hat.
+Wer eine fertige SRT hat und einzelne Wörter braucht, landet auf dem schon verlinkten Werkzeug https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/ (Link von `index.html` und von `tools/index.html`). Das Werkzeug teilt die Dauer einer Zeile auf die Wörter auf und sagt, dass das eine Schätzung ist. Der Kauf-Link zu `ofhrrc` steht schon im Kasten, der sichtbare Text ist `See WordCaps 2` und nennt keinen Preis. Der Preis 16,49 US-Dollar steht auf den anderen Kauf-Knöpfen. Ohne den Preis im Knopf fehlt der eine Schritt zum Shop auf der Seite, die das SRT-Problem im Browser löst.
+
+Die Windows-App liegt in diesem Repo nicht. „Vorhandene SRT wortweise einbrennen“ ist deshalb nicht dieser Auftrag. Der Text darf nicht behaupten, WordCaps brenne eine importierte SRT wortweise ein. `go/pau-25-forenantwort.md` auf main sagt dasselbe und bleibt unangetastet.
+
+## Ziel
+
+Der zweite Knopf im bestehenden Kaufkasten heißt `Get WordCaps 2 – $16.49 once`. Die Adresse des Links bleibt. Die Probe bleibt der erste Knopf.
 
 ## Quelle / Dateien
 
-- `index.html`: H1 „Word by word subtitles.“ und der Lead „WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.“
-- `first-start.html` Zeile 40: „WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding.“
-- `README.md`: Trial-ZIP `WordCaps2_1.2.0_portable.zip`, Probe der ersten 30 Sekunden, kein Wasserzeichen.
-- Kopf wie `first-start.html`: `../style.css`, Logo-Zeile, der Home-Link zeigt auf `../`. Keine Navigation auf „vs CapCut“ oder FAQ. Kein FAQ-JSON von `first-start.html` (dort steht eine gemessene Laufzeit, die auf diese Seite nicht gehört).
-- Neu: `go/forum.html`
-- Neu: `tests/go-forum.test.mjs`
-- `sitemap.xml` nur lesen, nicht ändern.
+- `tools/srt-word-splitter/index.html`, der eine `div.buy` nach dem Werkzeug. Der Kauf-Link trägt schon `utm_source=tool_srt-word-splitter`, `utm_medium=box`, `utm_campaign=bruecke`.
+- `tests/srt_word_splitter.test.mjs`, der Test `page: one product box below the tool`.
+- `tests/guides_wc2.test.mjs` nur als Regel: ein Knopf, der WordCaps nennt und ein Währungszeichen zeigt, muss `$16.49` enthalten. Diese Datei nicht ändern, der bestehende Test muss grün bleiben.
+- `PLAN_90.md` nicht anfassen. PR #162 ändert diese Datei.
 
 ## Vorgehen
 
-1. `go/forum.html` anlegen. Canonical `https://wordcaps.onkeljaulana.com/go/forum.html`. Sichtbarer Hauptinhalt exakt:
-
-```html
-<h1>Word by word subtitles.</h1>
-<p>WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.</p>
-<p>Free trial: the first 30 seconds of any video, no watermark.</p>
-<p>WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding. <a href="../first-start.html">First start: unzip and SmartScreen</a></p>
-<p><a href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip">Try free (first 30 sec of any video)</a></p>
-<p><a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=forum&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
-```
-
-2. Die Seite nicht in `sitemap.xml` eintragen und von keiner bestehenden Navigation aus verlinken.
-
-3. `tests/go-forum.test.mjs` mit genau einem Test. Der Test liest `go/forum.html` und `sitemap.xml` und prüft: die H1 enthält `Word by word subtitles.`, der Kauf-Link enthält `volkster45.gumroad.com/l/ofhrrc`, der sichtbare Button-Text enthält `$16.49`, die Trial-URL enthält `WordCaps2_1.2.0_portable.zip`, und `sitemap.xml` enthält die Zeichenkette `go/forum.html` nicht.
-
+1. In `tools/srt-word-splitter/index.html` nur den sichtbaren Text des `ofhrrc`-Links von `See WordCaps 2` auf `Get WordCaps 2 – $16.49 once` setzen. Die `href` bleibt zeichengleich. Der Probe-Link bleibt der erste der beiden Links. Den Satz, dass die Wortzeit eine Schätzung ist, stehen lassen.
+2. In `tests/srt_word_splitter.test.mjs` in demselben Test prüfen, dass der sichtbare Text des zweiten Links genau `Get WordCaps 2 – $16.49 once` ist.
+3. Keinen Satz ergänzen, der sagt, die App brenne eine importierte SRT wortweise ein.
 4. `node --test` ausführen.
 
-## Grenzen
+## Grenze
 
-Nur `go/forum.html` und `tests/go-forum.test.mjs`. Kein PH20, kein zweiter Preis, keine Bewertung, keine Zahl, die nicht schon in den genannten Dateien steht, kein Eintrag in `sitemap.xml`, kein Merge, kein Deploy, kein Push auf `main`. `PLAN_90.md` nicht anfassen.
+Nur `tools/srt-word-splitter/index.html` und `tests/srt_word_splitter.test.mjs`. Kein zweiter Preis, kein Beacon, kein Token, keine neue Seite, kein Eintrag in `sitemap.xml`, kein Ändern von `go/pau-25-forenantwort.md`, kein Merge, kein Deploy, kein Push auf `main`.
 
 ## Erfolgskriterium
 
-Ein neuer Test, und er ist grün. `node --test` zeigt keinen fehlgeschlagenen Test. Die Seite nennt den Preis einmal als `$16.49` und verlinkt Gumroad und die Trial-ZIP.
+`node --test` zeigt keinen fehlgeschlagenen Test. Im Kaufkasten des Splitters steht genau ein Knopf `Get WordCaps 2 – $16.49 once` auf `ofhrrc` mit `utm_campaign=bruecke`. Die Seite sagt weiterhin, dass die Wortzeit geschätzt ist.
 
 ## Testbefehl
 
 `node --test`
 
-Kein `npm run build`. Kein `package.json`.
+## Alternative, nicht Teil dieses Auftrags
 
-## Alternative
-
-Ein Dienst, bei dem jemand ein Video schickt und ein MP4 mit eingebrannten Untertiteln plus SRT zurückbekommt. Das ist ein neues Angebot neben der App, Preis und Frist sind leer (PLAN_90, AUFTRAG 3, `go/dienst-entwurf.html`). Diesen Dienst legt dieser Auftrag nicht an.
+Ein Dienst, bei dem jemand ein Video schickt und ein MP4 mit eingebrannten Untertiteln plus die SRT zurückbekommt (`PLAN_90.md`, AUFTRAG 3, `go/dienst-entwurf.html`). Preis und Frist sind leer, die Seite bleibt unverlinkt. Das ist ein anderes Angebot als die App.
