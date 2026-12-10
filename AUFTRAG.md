@@ -1,80 +1,73 @@
-# AUFTRAG: Suchphrase im sichtbaren Hero der englischen Startseite
+# AUFTRAG: Kauf-Button direkt unter der Überschrift des TikTok-Ratgebers
 
 Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten.
 
 ## Ziel
 
-Ein Fremder, der nach „word by word subtitles“ kommt, liest diese Wörter in den ersten fünf Sekunden auf der englischen Startseite und sieht daneben den bestehenden Kauf-Button. Title und Description sagen das nach #140 schon. Die sichtbare Überschrift sagt es noch nicht.
+Wer `tiktok-auto-captions-on-pc.html` öffnet, sieht unter der Überschrift den bestehenden Kauf-Button „Get WordCaps 2 – $16.49 once“, bevor der lange Text über TikTok Studio beginnt. Die englische Startseite bleibt, wie sie nach dem Squash von #141 ist: H1 „Word by word subtitles.“ und derselbe Gumroad-Pfad.
 
 ## Warum das Käufe bringt
 
-Die Suche und der Seitentitel versprechen „Word by Word Subtitles“. Die erste Überschrift sagt „Word-by-word auto captions.“ Wer die Wörter aus seiner Suche nicht sofort wiederfindet, bleibt nicht bis zum Kauf. Der Button und der Preis 16,49 US-Dollar sind schon da. Dieser Auftrag rückt nur die Suchphrase in die Überschrift und den Lead.
+Die Startseite sagt in den ersten Zeilen, was WordCaps 2 macht, und hat den Kauf-Button. Dieser Ratgeber ist die Seite für die Suche „TikTok auto captions on PC“. Der Kauf-Button steht dort erst nach drei Abschnitten und einer Tabelle. Ein Fremder, der in fünf Sekunden entscheiden will, sieht zuerst nur den kostenlosen Weg.
 
 ## Quelle / Dateien
 
-Stand: `main` nach dem Squash von #140, Commit `a1d2e1ad08711b7939358a937e6eaff5bc44bb6f`.
+Stand: `main` nach dem Squash von #141, Commit `e3fe9087e30ea7bdafc6e79b64e4591661f4c802`.
 
-- `index.html` Zeile 52, die `<h1>` im Hero:
-  `Word-by-word auto captions.<br><em>Offline on Windows.</em> No subscription.`
-- `index.html` Zeile 53, `<p class="lead">`:
-  `WordCaps 2 is a Windows app that adds word-by-word auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.`
-- `tests/seo.test.mjs` ab Zeile 139. `LEAD_TERMS['index.html'].text` ist leer. Das Feld `text` prüft FAQ-`<summary>` und JSON-LD-Fragnamen, nicht den Hero. Die Phrase gehört nicht in dieses Array.
+- `tiktok-auto-captions-on-pc.html` Zeile 20–21. Die H1 und der erste Absatz stehen vor dem Absatz, der mit `What TikTok says` beginnt. Der Kauf-Button steht erst in `.wc2box`, ungefähr Zeile 37, mit diesem Ziel:
 
-Title (Zeile 4) und Description (Zeile 5) bleiben:
+`https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fguide-tiktok-auto-captions-on-pc.bruecke.invalid`
 
-- Title: `WordCaps 2 – Word by Word Subtitles, Offline on Windows` (55 Zeichen, Grenze 15–70)
-- Description beginnt mit `Word by word subtitles:` und bleibt zwischen 70 und 170 Zeichen
+Sichtbarer Text: `Get WordCaps 2 – $16.49 once`
 
-Kauf-Button, nicht anfassen:
-
-`https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid`
-
-Sichtbarer Text des Buttons: `Get WordCaps 2 – $16.49 once`
+- `tests/seo.test.mjs`: `pick`, `ROOT` und `node:test` sind schon da. Den neuen Test ans Ende der Datei setzen.
+- `index.html` H1 und Lead nicht anfassen. Title bleibt `WordCaps 2 – Word by Word Subtitles, Offline on Windows`.
 
 ## Vorgehen
 
-1. In `index.html` die H1 auf diesen Text setzen, die zweite Zeile behalten:
+1. In `tiktok-auto-captions-on-pc.html` den ersten Absatz von dem folgenden `<p><b>What TikTok says` trennen, falls beide in einer Zeile stehen. Direkt nach dem ersten `</p>` diesen Block einsetzen, vor `What TikTok says`:
 
 ```html
-<h1>Word by word subtitles.<br><em>Offline on Windows.</em> No subscription.</h1>
+<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fguide-tiktok-auto-captions-on-pc.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p>
 ```
 
-2. Den Lead auf diesen Text setzen:
+2. Den späteren Button in `.wc2box` und den Trial-Link dort lassen. Keine zweite, neue URL erfinden.
 
-```html
-<p class="lead">WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.</p>
-```
-
-3. In `tests/seo.test.mjs` direkt nach der `LEAD_TERMS`-Schleife diesen Test ergänzen. `pick` und `ROOT` gibt es in derselben Datei schon.
+3. Ans Ende von `tests/seo.test.mjs`:
 
 ```javascript
-test('index.html hero shows word by word subtitles and the buy button', () => {
-  const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const h1 = pick(html, /<h1>([\s\S]*?)<\/h1>/i).toLowerCase();
-  const lead = pick(html, /<p class="lead">([\s\S]*?)<\/p>/i).toLowerCase();
-  assert.ok(`${h1}\n${lead}`.includes('word by word subtitles'), 'hero');
-  assert.match(html, /href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc/);
-  assert.match(html, /Get WordCaps 2 – \$16\.49 once/);
+test('tiktok guide shows the buy button before the long note', () => {
+  const html = readFileSync(path.join(ROOT, 'tiktok-auto-captions-on-pc.html'), 'utf8');
+  const h1 = html.indexOf('</h1>');
+  const early = html.slice(h1, h1 + 900);
+  assert.match(early, /Get WordCaps 2 – \$16\.49 once/);
+  assert.match(early, /href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc/);
+  assert.ok(early.includes('What TikTok says') && early.indexOf('Get WordCaps 2') < early.indexOf('What TikTok says'));
 });
 ```
 
 4. `node --test` ausführen. Erwartung: alle Tests bestanden, keiner fehlgeschlagen.
 
+## Zwei Wege
+
+1. Empfohlen und dieser Auftrag: denselben Kauf-Button unter die H1 setzen. Preis, Pfad und der spätere Button bleiben.
+2. Nicht bauen: eine eigene Unterseite nur für „TikTok auto captions on PC“. Die Suche landet schon auf diesem Ratgeber. Eine zweite URL würde denselben Kauf verdoppeln, ohne die erste Ansicht zu ändern.
+3. Alternative, nicht bauen: ein Dienst, bei dem ein Studio ein Reel schickt und ein fertig untertiteltes MP4 zurückbekommt. Das wäre ein neues Produkt für Studios, mit Frist und Preis, den es noch nicht gibt.
+
 ## Grenzen
 
-- Nur `index.html` (H1 und Lead) und der eine neue Test in `tests/seo.test.mjs`.
-- Title, Description, Open Graph, `de/`, `es/`, Preis, Gumroad-Pfad und Trial-Link bleiben.
+- Nur `tiktok-auto-captions-on-pc.html` (ein Button direkt nach dem ersten Absatz) und der eine Test in `tests/seo.test.mjs`.
+- Preis 16,49 US-Dollar, Gumroad-Pfad `https://volkster45.gumroad.com/l/ofhrrc` und der Trial-ZIP bleiben.
+- `index.html`, `de/`, `es/` und die anderen Ratgeber nicht anfassen.
 - Keine erfundenen Bewertungen, Kundenzahlen oder Zitate.
-- Kein Merge, kein Deploy, keine Secrets.
-- Die alte Überschrift „Word-by-word auto captions“ darf im restlichen Seitentext stehen. Sie muss aus H1 und Lead weg, damit die Suchphrase dort die erste Aussage ist.
+- Kein Merge, kein Deploy, keine Secrets, nicht auf `main` pushen.
 
 ## Erfolgskriterium
 
-- Die H1 enthält `Word by word subtitles.` und weiter `Offline on Windows.`
-- Der Lead enthält `word by word subtitles`.
-- Der Kauf-Button zeigt weiter auf `https://volkster45.gumroad.com/l/ofhrrc` und nennt `$16.49`.
+- Zwischen `</h1>` und `What TikTok says` steht der Link auf `https://volkster45.gumroad.com/l/ofhrrc` mit dem Text `Get WordCaps 2 – $16.49 once`.
+- Der Button in `.wc2box` ist noch da.
+- Die H1 von `index.html` enthält weiter `Word by word subtitles.`
 - `node --test` ist grün.
-- Title bleibt 55 Zeichen und enthält `Word by Word Subtitles`.
 
 ## Testbefehl
 
