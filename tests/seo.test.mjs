@@ -136,10 +136,10 @@ test('no internal link points to a page that does not exist', () => {
   assert.deepEqual(problems, []);
 });
 
-// Search phrases with evidence from search suggestions (W-9, checked 2026-11-30).
-// Only phrases that match what the page really offers.
+// Search phrases with evidence from search suggestions (W-9, checked 2026-11-30),
+// plus "word by word subtitles" on the English start page. Only phrases the page really offers.
 const LEAD_TERMS = {
-  'index.html': { title: ['word-by-word auto captions'], desc: ['auto captions', 'burned into', 'tiktok', 'youtube shorts'], text: [] },
+  'index.html': { title: ['word by word subtitles'], desc: ['word by word subtitles', 'auto captions', 'burned into', 'tiktok', 'youtube shorts'], text: [] },
   'burn-subtitles-into-video-free.html': { title: ['burn subtitles into video'], desc: ['burn captions into a video', 'burned-in'], text: ['how do i burn in captions?'] },
 };
 for (const [name, want] of Object.entries(LEAD_TERMS)) {
