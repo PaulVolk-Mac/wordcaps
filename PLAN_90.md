@@ -14,13 +14,13 @@ WordCaps 2 bekommt den ersten echten Kauf. Die App ist der einmalige Kauf auf de
 
 | Zahl | Markierung | Was sie ist | Quelle |
 | --- | --- | --- | --- |
-| 982 Läufe | belegt | Der Auftrag nennt 982 Läufe, daraus 10 Besucher und 0 Käufe. Zeitraum und Messstelle der Läufe nennt er nicht. | Auftragstext PLAN_90 |
-| 10 Besucher | belegt | Gesamt aus demselben Satz, nicht als Wochenwert ausgewiesen. | Auftragstext PLAN_90 |
-| 0 Käufe | belegt | Kein Kauf von WordCaps 2. | Auftragstext PLAN_90 |
-| 28 Tage | belegt | Fenster der Search-Console-Zahl. | Auftragstext PLAN_90 |
-| 0 Klicks | belegt | Search Console in diesen 28 Tagen. | Auftragstext PLAN_90 |
-| 20 Einblendungen | belegt | Search Console in diesen 28 Tagen. | Auftragstext PLAN_90 |
-| 4 Downloads | belegt | itch, Stand 09.12. Die README nennt dort die ältere App WordCaps Studio, nicht den Kauf von WordCaps 2. | Auftragstext PLAN_90, `README.md` |
+| 982 Läufe | belegt | Der Auftrag zu dieser Datei nennt 982 Läufe, daraus 10 Besucher und 0 Käufe. Zeitraum und Messstelle der Läufe nennt er nicht. Steht nicht in `README.md` und nicht in `AUFTRAG.md`. | Auftrag zu PLAN_90, außerhalb des Repos |
+| 10 Besucher | belegt | Gesamt aus demselben Satz, nicht als Wochenwert ausgewiesen. Steht nicht in `README.md` und nicht in `AUFTRAG.md`. | Auftrag zu PLAN_90, außerhalb des Repos |
+| 0 Käufe | belegt | Kein Kauf von WordCaps 2. Steht nicht in `README.md` und nicht in `AUFTRAG.md`. | Auftrag zu PLAN_90, außerhalb des Repos |
+| 28 Tage | belegt | Fenster der Search-Console-Zahl. Steht nicht in `README.md` und nicht in `AUFTRAG.md`. | Auftrag zu PLAN_90, außerhalb des Repos |
+| 0 Klicks | belegt | Search Console in diesen 28 Tagen. Steht nicht in `README.md` und nicht in `AUFTRAG.md`. | Auftrag zu PLAN_90, außerhalb des Repos |
+| 20 Einblendungen | belegt | Search Console in diesen 28 Tagen. Steht nicht in `README.md` und nicht in `AUFTRAG.md`. | Auftrag zu PLAN_90, außerhalb des Repos |
+| 4 Downloads | belegt | itch, Stand 09.12., aus demselben Auftrag. Die Zahl steht nicht in `README.md`. Die README sagt nur, dass WordCaps Studio die ältere App auf itch.io bleibt. | Auftrag zu PLAN_90; App-Zuordnung `README.md` |
 | 16,49 US-Dollar | belegt | Einmalpreis von WordCaps 2. | `README.md`, `index.html` |
 | 30 Sekunden | belegt | Länge der freien Probe je Video. | `README.md`, `index.html` |
 | 1.2.0 | belegt | Version, die README und die Trial-ZIP nennen. | `README.md` |
@@ -37,7 +37,7 @@ WordCaps 2 bekommt den ersten echten Kauf. Die App ist der einmalige Kauf auf de
 | 1 neuer Test | Ziel | Erfolg von AUFTRAG 1. | dieser Plan |
 | 1 Vorkommen von `$16.49` | Ziel | Erfolg von AUFTRAG 2. | dieser Plan |
 
-Andere Besucher-, Klick-, Download-, Umsatz- oder Bewertungswerte stehen hier nicht, weil sie nicht belegt sind.
+Andere Besucher-, Klick-, Download-, Umsatz- oder Bewertungswerte stehen hier nicht, weil sie nicht belegt sind. `AUFTRAG.md` im Repo ist der Auftrag zur Suchphrase im Hero. Er enthält die Basiszahlen dieser Tabelle nicht.
 
 ## Was die Basis für den Weg bedeutet
 
@@ -45,12 +45,9 @@ Andere Besucher-, Klick-, Download-, Umsatz- oder Bewertungswerte stehen hier ni
 
 Die Startseite sagt das Angebot schon: wortweise Untertitel, offline auf Windows, kein Abo, Kauf-Button „Get WordCaps 2 – $16.49 once“, Probe der ersten 30 Sekunden (`index.html`, `README.md`). `first-start.html` erklärt Entpacken und den SmartScreen-Hinweis und sagt zum Umfang: ein Video zur Zeit.
 
-## Schon bekannt, in diesem Plan kein neues Feature
+## Zwei Ideen, die dieser Plan nicht als neu plant
 
-- Schutz vor Whisper-Halluzinationen.
-- Satz-SRT mit Lesetempo.
-
-Beides wird nicht als Idee, nicht als Wochenziel und nicht als Auftrag geführt.
+Der Auftrag zu dieser Datei nimmt zwei Ideen aus dem Neu-Bereich: Whisper-Halluzinationsschutz und Satz-SRT mit Lesetempo. `README.md` und `index.html` beschreiben sie nicht. Dieser Plan behauptet nicht, dass Version 1.2.0 sie enthält. Er setzt sie nicht als Wochenziel und nicht als Auftrag.
 
 Die öffentliche Feature-Liste in `index.html` nennt bereits: Erkennung auf dem PC, Deutsch und Englisch geprüft, weitere Sprachen nur als Beta, Wörterbuch, SRT- und VTT-Export, optionales MP4 mit den dort aufgezählten Looks, eigene Schrift, Korrektur vor dem Speichern, Probe ohne Wasserzeichen. Das wiederholt dieser Plan nicht als neu.
 
@@ -127,7 +124,7 @@ Wer: Paul. Messzahl: 1 Eintrags-URL (**Ziel**).
 
 Live-Ergebnis: eine öffentliche Antwort-URL, anderer Faden als Woche 2.
 
-Problembeleg: https://www.reddit.com/r/premiere/comments/1kassjr/stylized_captions_per_speaker/ — die Frage ist, wie automatische Untertitel je nach Sprecher anders aussehen. Die Antwort beschreibt den heutigen Stand (ein Look für das Video, Korrektur vor dem Speichern) und verspricht die Zwei-Farben-Funktion nicht als fertig, solange Woche 10 sie nicht als Release gezeigt hat.
+Problembeleg: https://www.reddit.com/r/premiere/comments/1kassjr/stylized_captions_per_speaker/ — die Frage ist, wie automatische Untertitel je nach Sprecher anders aussehen. Die Antwort beschreibt den heutigen Stand (ein Look für das Video, Korrektur vor dem Speichern). Sie verspricht die Zwei-Farben-Funktion nicht als fertig. Woche 10 zeigt nur die SRT-Funktion. Die Zwei-Farben-Funktion bleibt Vorschlag, bis eine Release-Notiz sie nennt und die ZIP sie enthält.
 
 Wer: Paul. Messzahl: 1 Antwort-URL (**Ziel**).
 
@@ -143,7 +140,7 @@ Wer: Paul. Messzahl: 1 URL (**Ziel**).
 
 ### Woche 7 — Eine Creator-Community
 
-Live-Ergebnis: eine öffentliche Antwort-URL in einer Community, deren Existenz hier belegt ist, und die nicht der Faden aus Woche 2 oder Woche 5 ist. Belegte Orte: `r/VideoEditing`, `r/editors`, `r/TikTokAutomations`, `r/SocialMediaMarketing` (URLs im Abschnitt Funktionen). Paul antwortet auf eine konkrete Untertitel-Frage. Dieselbe Antwort geht nicht am selben Tag in mehrere Communities.
+Live-Ergebnis: eine öffentliche Antwort-URL in `r/TikTokAutomations` oder `r/SocialMediaMarketing`. Die Fäden stehen im Abschnitt Funktionen: https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/ und https://www.reddit.com/r/SocialMediaMarketing/comments/1tctz6v/how_do_you_edit_tiktok_videos_more_professionally/. Paul antwortet auf eine konkrete Untertitel-Frage. Dieselbe Antwort geht nicht am selben Tag in beide Communities.
 
 Wer: Paul. Messzahl: 1 Beitrags-URL (**Ziel**).
 
