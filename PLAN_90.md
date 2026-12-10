@@ -63,7 +63,7 @@ Keine davon ist ein Wochenziel. Keine wird durch diesen Plan gemergt.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/58 — Entwurf. Noise-Machine mit Fokus-Timer. Kein Kaufpfad.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/139 — Entwurf. Nur `sitemap.xml`-Daten. Kein Kanal.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/142 — auf main gemergt (`cd2eefd`). In `tiktok-auto-captions-on-pc.html` steht der Kauf-Button vor „What TikTok says“. `AUFTRAG.md` nennt unter „Zwei Wege“ eine Alternative, die dieser Auftrag nicht baut: ein Studio schickt ein Reel und bekommt ein fertig untertiteltes MP4 zurück, Frist und Preis gibt es noch nicht. Daraus kommt der MVP weiter unten, ohne einen Betrag. Dieser Plan ändert die TikTok-Seite nicht noch einmal.
-- https://github.com/PaulVolk-Mac/wordcaps/pull/150 — offen, nicht gemergt, gelesen am 10.12.2026. Auftrag, `phhint` und `phpromo` von der Root-`index.html` nach `en/index.html` zu kopieren. Auf main liegen beide weiter nur in der Root. Dieser Plan mergt #150 nicht. Woche 1 prüft vor dem Link, ob er auf main liegt.
+- https://github.com/PaulVolk-Mac/wordcaps/pull/150 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150 (Squash `ccacdc3`). `phhint` und `phpromo` liegen auf main auch in `en/index.html`.
 
 ## Randnotiz: paulvolk-mac.github.io
 
@@ -89,7 +89,7 @@ Live-Ergebnis: eine öffentliche Product-Hunt-URL von WordCaps 2.
 
 Der Code PH20 ist im Repo vorbereitet, nicht als belegter Live-Eintrag. `index.html` blendet den Hinweis nur für Besucher von Product Hunt ein und nennt „until Dec 16“ (**belegt**, Wortlaut der Seite). `tests/ph_promo.test.mjs` lässt den Code am 09.12.2026 um 09:00 UTC gelten und am 16.12.2026 um 00:00 UTC nicht mehr (**belegt**). Die Zeichenkette `producthunt.com/posts/wordcaps-2` im Test ist ein Prüfwert, kein Beleg, dass der Eintrag existiert.
 
-Paul stellt den Eintrag ein oder schreibt die URL auf, wenn er schon öffentlich ist. Solange der Code gilt und https://github.com/PaulVolk-Mac/wordcaps/pull/150 nicht auf main liegt, zeigt der Link im Eintrag auf `https://wordcaps.onkeljaulana.com/?r=ph`. Hinweis `phhint` und Skript `phpromo` stehen auf main nur in der Root-Datei `index.html` (`tests/ph_promo.test.mjs` liest genau diese Datei). `en/index.html` hat das Skript `quelle` und kein `phpromo`: `https://wordcaps.onkeljaulana.com/en/?r=ph` setzt den Kauf-Pfad nicht auf `/l/ofhrrc/PH20` und blendet den Hinweis nicht ein. Ist #150 gemergt und `en/index.html` enthält `phpromo`, zeigt der Link im Code-Fenster auf `https://wordcaps.onkeljaulana.com/en/?r=ph`. Die Root-Seite nennt im Canonical `https://wordcaps.onkeljaulana.com/en/` (**belegt**, `index.html`) und leitet nicht dorthin um. Nach dem im Test geprüften Ende zeigt der Link auf `https://wordcaps.onkeljaulana.com/en/?r=ph`: dort trägt `quelle` den Ort `ph` in den Gumroad-Parameter `referrer`, und der Pfad bleibt ohne PH20.
+Paul stellt den Eintrag ein oder schreibt die URL auf, wenn er schon öffentlich ist. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150. #150 liegt auf main (`ccacdc3`), `en/index.html` enthält `phpromo`. Im Code-Fenster zeigt der Link auf `https://wordcaps.onkeljaulana.com/en/?r=ph`. Die Root-Seite nennt im Canonical `https://wordcaps.onkeljaulana.com/en/` (**belegt**, `index.html`) und leitet nicht dorthin um. Nach dem im Test geprüften Ende zeigt der Link auf `https://wordcaps.onkeljaulana.com/en/?r=ph`: dort trägt `quelle` den Ort `ph` in den Gumroad-Parameter `referrer`, und der Pfad bleibt ohne PH20.
 
 Wer: Paul. Messzahl: 1 öffentliche URL (**Ziel**).
 
@@ -253,7 +253,7 @@ Was: eine Antwort auf eine konkrete Frage, mit der Trial-ZIP, `first-start.html`
 
 ### Product Hunt
 
-Was: ein Eintrag. Im Code-Fenster, solange #150 nicht auf main liegt, der Link `https://wordcaps.onkeljaulana.com/?r=ph` (Root-`index.html`, dort liegen `phhint` und `phpromo`). Liegt #150 auf main und `en/index.html` enthält `phpromo`, ist der Link `https://wordcaps.onkeljaulana.com/en/?r=ph`. Nach dem Test-Ende derselbe `/en/`-Link ohne PH20, weil `en/index.html` auf dem heutigen main nur `quelle` hat. Wer: Paul. Zahl: 1 Eintrags-URL (**Ziel**). Ein vorhandener Eintrag ist in den gelesenen Quellen nicht belegt.
+Was: ein Eintrag. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150. Im Code-Fenster ist der Link `https://wordcaps.onkeljaulana.com/en/?r=ph`, weil `en/index.html` auf main `phpromo` enthält. Nach dem Test-Ende derselbe `/en/`-Link ohne PH20: `quelle` trägt den Ort `ph` in den Gumroad-Parameter `referrer`. Wer: Paul. Zahl: 1 Eintrags-URL (**Ziel**). Ein vorhandener Eintrag ist in den gelesenen Quellen nicht belegt.
 
 ### Microsoft Store
 
