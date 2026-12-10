@@ -16,7 +16,7 @@ Die alte Wochenzahl „10 Besucher“ ist gestrichen: sie war die Gesamtzahl, ke
 
 Rechnung aus dem 10.12.2026: plus 30 Tage ist der 09.01.2027, plus 90 Tage ist der 10.03.2027. Woche 1 beginnt am 11.12.2026 und dauert 7 Tage. Woche 12 ist der 26.02.–04.03.2027 und endet vor Tag 90. `MESSUNG.md` führt eine Zeile pro Montag. Die Zeile vom 11.01.2027 zählt die 7 Tage 04.01.–10.01.2027; darin liegt Tag 30. Die Zeile vom 15.03.2027 zählt die 7 Tage 08.03.–14.03.2027; darin liegt Tag 90. Das Ziel 40 Besucher pro Woche hängt an dieser zweiten Zeile, nicht an den sieben Tagen der Woche 12.
 
-**c) Abbruchregel.** In der Montagszeile vom 11.01.2027 liegt der Besucherwert der Woche 04.01.–10.01.2027 nicht über 10, oder in derselben Zeile stehen 0 Klicks auf die Gumroad-Seite `ofhrrc`: dann wechselt die Spur an diesem Montag. Diese 0 Klicks sind die Abbruchschwelle auf Gumroad (**Ziel**), nicht die 0 Klicks der Search Console im Zahlenregister. Der Ausgang der Gumroad-Klicks ist „Quelle fehlt“ (`MESSUNG.md`). Kanal – Foren und Reddit-Antworten stoppen, stattdessen Microsoft Store (Woche 6) und deutsches YouTube-Tutorial (Woche 9) vorziehen; Form – der Dienst „ein Video untertiteln“ (Abschnitt MVP) wird das Hauptangebot, mit Preis und Frist als Entscheidung von Paul bis 16.01.2027. Ein Kanal ohne Messzahl wird nicht fortgeführt.
+**c) Abbruchregel.** In der Montagszeile vom 11.01.2027 liegt der Besucherwert der Woche 04.01.–10.01.2027 nicht über 10, oder in derselben Zeile stehen 0 Klicks auf die Gumroad-Seite `ofhrrc`: dann wechselt die Spur an diesem Montag. Diese 0 Klicks sind die Abbruchschwelle auf Gumroad (**Ziel**), nicht die 0 Klicks der Search Console im Zahlenregister. Der Ausgang der Gumroad-Klicks ist „Quelle fehlt“ (`MESSUNG.md`). Der 11.01.2027 liegt in Woche 5 (08.01.–14.01.2027). Foren- und Reddit-Antworten stoppen an diesem Montag. Woche 5 postet dann keine Antwort; ihre eine URL ist `https://wordcaps.onkeljaulana.com/go/forum.html`. Der Store bleibt die eine URL von Woche 6. Das deutsche Video bleibt die eine URL von Woche 9. Die beiden rücken nicht in dieselbe Woche. Form – der Dienst „ein Video untertiteln“ (Abschnitt MVP) wird das Hauptangebot, mit Preis und Frist als Entscheidung von Paul bis 16.01.2027. Ein Kanal ohne Messzahl wird nicht fortgeführt.
 
 **d) Messstelle als erster Auftrag.** Die 10 Besucher stammen aus „982 Läufen“ ohne bekannte Messstelle (Quelle fehlt). [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/164 (Squash `e141d4c`): das cookielose Beacon steht auf `en/index.html`, `de/index.html` und `es/index.html`; `index.html` hatte es schon. `MESSUNG.md` hat die Zeile vom 10.12.2026: Besucher Woche Quelle fehlt, Klicks `ofhrrc` Quelle fehlt, Käufe 0. Weitere Zeilen je Montag. Die Parameter `utm_source`, `utm_medium`, `referrer` (`?r=ph`) liest das Gumroad-Dashboard; die Klickzahl dort bleibt „Quelle fehlt“, bis ein Export von Paul da ist.
 
@@ -24,20 +24,20 @@ Rechnung aus dem 10.12.2026: plus 30 Tage ist der 09.01.2027, plus 90 Tage ist d
 
 | Woche | Paul? | Weg ohne Paul (Fallback) |
 | --- | --- | --- |
-| 1 Product Hunt | ja | Code PH20 gilt am 11.12.2026 noch und endet 16.12.2026 00:00 UTC (**belegt**, `tests/ph_promo.test.mjs`). Ohne öffentliche URL zu diesem Ende: Ersatz ist `go/pau-25-forenantwort.md`, Product Hunt rutscht auf die nächste freie Woche. |
-| 2 Forenantwort SRT | ja | Text liegt in `go/pau-25-forenantwort.md` (#161, Squash `6e12481`). Die Datei sagt: Paul postet, eine Antwort-URL ist nicht belegt. Ersatz-Ergebnis ohne diese URL: `go/forum.html`. |
+| 1 Product Hunt | ja | Code PH20 gilt am 11.12.2026 noch und endet 16.12.2026 00:00 UTC (**belegt**, `tests/ph_promo.test.mjs`). Ohne öffentliche Product-Hunt-URL zu diesem Ende: Ersatz-Ergebnis ist `https://wordcaps.onkeljaulana.com/en/?r=ph`. Product Hunt rutscht auf die nächste freie Woche. |
+| 2 Forenantwort SRT | ja | Text liegt in `go/pau-25-forenantwort.md` (#161, Squash `6e12481`). Die Datei sagt: Paul postet, eine Antwort-URL ist nicht belegt. Ersatz-Ergebnis ohne diese URL: `https://wordcaps.onkeljaulana.com/go/forum.html`. |
 | 3 YouTube EN | nein | Skript, Bild und Ton rendert der PC-Bot. Die Seite im Baum ist `en/index.html`. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/en/`. |
-| 4 Verzeichnis | nein | Text ist `go/verzeichnis.txt` (#157, Squash `616fecc`). Einreichung per Formular mit `kontakt@excelbrief.de` (`impressum.html`) bei Verzeichnissen ohne Konto (welche: Quelle fehlt). Ersatz-Ergebnis: `go/verzeichnis.txt`. |
-| 5 Forenantwort 2 Sprecher | nein | wie Woche 2, kein eigener Text im Baum. Ersatz-Ergebnis: `go/forum.html`. |
-| 6 Microsoft Store | ja | Einreichung braucht Paul als Konto-Inhaber. Ohne öffentliche Store-URL ist das eine Ergebnis Woche 9 vorgezogen (`de/index.html`). Eine Einreichungsbestätigung zählt nicht. |
-| 7 Creator-Community | nein | kein eigener Text im Baum. Ersatz-Ergebnis: `go/forum.html`. |
+| 4 Verzeichnis | nein | Text ist `go/verzeichnis.txt` (#157, Squash `616fecc`). Einreichung per Formular mit `kontakt@excelbrief.de` (`impressum.html`) bei Verzeichnissen ohne Konto (welche: Quelle fehlt). Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/go/verzeichnis.txt`. |
+| 5 Forenantwort 2 Sprecher | nein | wie Woche 2, kein eigener Text im Baum. Fällt der Abbruch auf den 11.01.2027, ist diese Woche vorbei, bevor eine Antwort steht: die eine URL ist dann `https://wordcaps.onkeljaulana.com/go/forum.html`. |
+| 6 Microsoft Store | ja | Einreichung braucht Paul als Konto-Inhaber. Ohne öffentliche Store-URL ist die eine URL `https://wordcaps.onkeljaulana.com/first-start.html`. Das deutsche Video bleibt Woche 9. Eine Einreichungsbestätigung zählt nicht. |
+| 7 Creator-Community | nein | kein eigener Text im Baum. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/go/forum.html`. |
 | 8 Foren-Seite | nein | `go/forum.html` ist auf main (#152). Ergebnis: die URL antwortet; Prüfung durch den Bot. |
 | 9 YouTube DE | nein | wie Woche 3, Einbettung auf `de/index.html`. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/de/`. |
 | 10 Release-Notiz | nein | Seite durch den Bot, sobald die ZIP die Funktion enthält; sonst Antwort nach Woche 2. |
 | 11 Dienst oder Community | ja | Preis und Frist sind Pauls Entscheidung bis 16.01.2027. Ohne Antwort: Ersatz ist die Community-Antwort nach Woche 7 (Text fertig). |
 | 12 Nachfassen und Zählen | nein | Zählung steht in `MESSUNG.md` (Bot, Gumroad-Dashboard-Zahl nur mit Pauls Export, sonst „Quelle fehlt“). |
 
-Ersatz-Ergebnis heißt: eine öffentliche URL der eigenen Domain statt eines Beitrags auf fremdem Kanal. Ein Beitrag auf fremdem Kanal zählt nur, wenn die URL daneben steht.
+Ersatz-Ergebnis heißt: eine öffentliche URL unter `https://wordcaps.onkeljaulana.com/`. Ein Pfad im Repo ist nicht dieses Ergebnis. Ein Beitrag auf fremdem Kanal zählt nur, wenn die URL daneben steht. Das deutsche Video ist nur die URL von Woche 9, nicht die von Woche 6.
 
 Stand dieser Datei: 10.12.2026. Sprache: Deutsch. Dies ist ein Plan, keine Umsetzung.
 
@@ -144,7 +144,7 @@ Paul stellt den Eintrag ein oder schreibt die URL auf, wenn er schon öffentlich
 
 Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 öffentliche URL (**Ziel**).
 
-Am 11.12.2026 ist das Code-Fenster offen (**belegt**, Ende 16.12.2026 00:00 UTC, `tests/ph_promo.test.mjs`). Gibt es zu diesem Ende keine öffentliche Product-Hunt-URL, ist das Live-Ergebnis dieser Woche `go/pau-25-forenantwort.md`, und Product Hunt rutscht auf die nächste freie Woche.
+Am 11.12.2026 ist das Code-Fenster offen (**belegt**, Ende 16.12.2026 00:00 UTC, `tests/ph_promo.test.mjs`). Gibt es zu diesem Ende keine öffentliche Product-Hunt-URL, ist das eine Ergebnis dieser Woche `https://wordcaps.onkeljaulana.com/en/?r=ph`, und Product Hunt rutscht auf die nächste freie Woche. `go/pau-25-forenantwort.md` ist der Text für Woche 2, nicht diese URL.
 
 ### Woche 2 — Eine Forenantwort zum SRT-Problem
 
@@ -154,7 +154,7 @@ Die Antwort geht in einen aktuellen Faden, in dem jemand wortweise Untertitel au
 
 Die Antwort nennt nur belegte Tatsachen: offline auf Windows, 16,49 US-Dollar einmal, Probe der ersten 30 Sekunden, kein Wasserzeichen. Link auf die Trial-ZIP aus der README und auf `first-start.html` wegen SmartScreen. Kein Werbefaden, keine Bewertung, kein Rabattcode nach dem Test-Ende.
 
-Der Antworttext liegt in `go/pau-25-forenantwort.md` (#161). Die Datei sagt, Paul postet ihn selbst und eine Antwort-URL ist nicht belegt. Wer: Paul (Fallback im Pflichtrahmen e: `go/forum.html`). Messzahl: 1 Antwort-URL (**Ziel**).
+Der Antworttext liegt in `go/pau-25-forenantwort.md` (#161). Die Datei sagt, Paul postet ihn selbst und eine Antwort-URL ist nicht belegt. Ohne diese URL ist das Ersatz-Ergebnis `https://wordcaps.onkeljaulana.com/go/forum.html`. Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**).
 
 ### Woche 3 — Ein YouTube-Video
 
@@ -178,7 +178,7 @@ Live-Ergebnis: eine öffentliche Antwort-URL, anderer Faden als Woche 2.
 
 Problembeleg: https://www.reddit.com/r/premiere/comments/1kassjr/stylized_captions_per_speaker/ — die Frage ist, wie automatische Untertitel je nach Sprecher anders aussehen. Die Antwort beschreibt den heutigen Stand (ein Look für das Video, Korrektur vor dem Speichern). Sie verspricht die Zwei-Farben-Funktion nicht als fertig. Woche 10 zeigt nur die SRT-Funktion. Die Zwei-Farben-Funktion bleibt Vorschlag, bis eine Release-Notiz sie nennt und die ZIP sie enthält.
 
-Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Antwort-URL (**Ziel**).
+Der 11.01.2027 liegt in dieser Woche (08.01.–14.01.2027). Greift an dem Montag die Abbruchregel, gibt es keine Forenantwort. Die eine URL ist dann `https://wordcaps.onkeljaulana.com/go/forum.html`. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
 
 ### Woche 6 — Microsoft Store
 
@@ -186,7 +186,7 @@ Live-Ergebnis: die öffentliche Store-URL der App.
 
 Paul reicht die vorhandene Windows-App ein. Der SmartScreen-Satz bleibt der aus `first-start.html`; der Store-Text erfindet keinen Prüfstatus. Gebühren und Prüfdauer stehen hier nicht, weil sie nicht belegt sind.
 
-Ist die Produktseite am Ende der Woche noch nicht öffentlich, ist das eine Live-Ergebnis dieser Woche das deutsche Video aus Woche 9, vorgezogen, mit der Seite `de/index.html`. Eine Einreichungsbestätigung zählt nicht. Es gibt kein zweites Thema in dieser Woche.
+Ist die Produktseite am Ende der Woche noch nicht öffentlich, ist die eine URL `https://wordcaps.onkeljaulana.com/first-start.html`. Das deutsche Video bleibt die eine URL von Woche 9 und rückt nicht in diese Woche. Eine Einreichungsbestätigung zählt nicht. Es gibt kein zweites Thema in dieser Woche.
 
 Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**).
 
@@ -208,7 +208,7 @@ Wer: Verteiler mergt bei Prüfer-Note ≥ 9, Paul nicht nötig. Messzahl: 1 URL 
 
 Live-Ergebnis: eine öffentliche Video-URL.
 
-Dieselbe Demo wie Woche 3, gesprochen auf Deutsch, Beschreibung verlinkt `https://wordcaps.onkeljaulana.com/de/` und die Gumroad-Seite. Die deutsche Startseite ist in `sitemap.xml` schon geführt. Keine neue Ratgeber-URL.
+Dieselbe Demo wie Woche 3, gesprochen auf Deutsch, Beschreibung verlinkt `https://wordcaps.onkeljaulana.com/de/` und die Gumroad-Seite. Die deutsche Startseite ist in `sitemap.xml` schon geführt. Keine neue Ratgeber-URL. Fehlt die Video-URL, ist das Ersatz-Ergebnis `https://wordcaps.onkeljaulana.com/de/`. Diese URL ist nicht das Ergebnis von Woche 6.
 
 Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Video-URL (**Ziel**).
 
