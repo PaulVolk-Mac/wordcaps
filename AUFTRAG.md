@@ -1,30 +1,51 @@
-# AUFTRAG: Product-Hunt-Code PH20 auf der kanonischen Seite /en/
+# AUFTRAG: Foren-Seite mit Kauf-Button
 
-Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten.
+Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten. Quelle: `PLAN_90.md`, Abschnitt AUFTRAG 1 (Woche 8). Stand main `ccacdc3`.
 
 ## Ziel
 
-Wer im Fenster 09.12.2026 08:00 UTC bis 16.12.2026 00:00 UTC die kanonische Seite `en/index.html` mit `?r=ph`, `?ref=producthunt` oder Herkunft `producthunt.com` öffnet, bekommt denselben Kauf-Link wie auf der Wurzel: Pfad `/l/ofhrrc/PH20`, `utm_source=producthunt`, und den bestehenden Hinweis unter dem ersten Knopf. Außerhalb des Fensters oder ohne diesen Marker bleibt der Link der normale Gumroad-Pfad und der Hinweis versteckt.
+Eine englische Seite `go/forum.html`, die Paul in Forenantworten verlinkt. Sie wiederholt nur Sätze, die schon auf der Startseite und auf `first-start.html` stehen, plus Kauf und Probe.
 
 ## Warum das Käufe bringt
 
-Die Wurzel `index.html` kanonisiert auf `https://wordcaps.onkeljaulana.com/en/`. Der Code PH20 und der Hinweis stehen nur in der Wurzel. Wer die kanonische Adresse öffnet, zahlt den vollen Preis, obwohl der Code bei Gumroad noch gilt. Der Hinweistext bleibt der vorhandene Satz, kein neuer Rabatt-Text.
+Eine Forenantwort mit langem Text wird nicht gelesen. Eine kurze URL mit dem Preis 16,49 US-Dollar und dem Kauf-Button führt auf Gumroad `https://volkster45.gumroad.com/l/ofhrrc`. Das ist der Weg von PLAN_90 Woche 8, nachdem Woche 1 den Product-Hunt-Code auf `/en/` gelegt hat.
 
 ## Quelle / Dateien
 
-Stand: `main` nach dem Squash von #142, Commit `cd2eefde64978dd57206b28774b9ce43824a6f44`.
+- `index.html`: H1 „Word by word subtitles.“ und der Lead „WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.“
+- `first-start.html` Zeile 40: „WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding.“
+- `README.md`: Trial-ZIP `WordCaps2_1.2.0_portable.zip`, Probe der ersten 30 Sekunden, kein Wasserzeichen.
+- Kopf wie `first-start.html`: `../style.css`, Logo-Zeile, der Home-Link zeigt auf `../`. Keine Navigation auf „vs CapCut“ oder FAQ. Kein FAQ-JSON von `first-start.html` (dort steht eine gemessene Laufzeit, die auf diese Seite nicht gehört).
+- Neu: `go/forum.html`
+- Neu: `tests/go-forum.test.mjs`
+- `sitemap.xml` nur lesen, nicht ändern.
 
-- `index.html`: Absatz `phhint` direkt unter `#get` und Skript `id="phpromo"` am Ende. Beides unverändert kopieren. Fenster im Skript: `Date.UTC(2026,11,9,8,0)` bis `Date.UTC(2026,11,16,0,0)`. Hinweiswortlaut: „Product Hunt launch: 20 % off with code PH20 until Dec 16 – already applied when you click “Get WordCaps 2”.”
-- `en/index.html`: derselbe Absatz direkt unter dem ersten `#get` und vor `.mobilehint`. Dasselbe Skript direkt nach dem vorhandenen Referrer-Skript. Die Kauf-Links dort tragen zusätzlich `utm_content=en`. Der normale Pfad bleibt `https://volkster45.gumroad.com/l/ofhrrc`.
-- `tests/ph_promo.test.mjs`: liest bisher nur `index.html`. Dieselben Fälle auch gegen `en/index.html` laufen lassen. Außerhalb des Fensters ist der Vergleichswert der echte Link aus `en/index.html`, inklusive `utm_content=en`.
+## Vorgehen
+
+1. `go/forum.html` anlegen. Canonical `https://wordcaps.onkeljaulana.com/go/forum.html`. Sichtbarer Hauptinhalt exakt:
+
+```html
+<h1>Word by word subtitles.</h1>
+<p>WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.</p>
+<p>Free trial: the first 30 seconds of any video, no watermark.</p>
+<p>WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding. <a href="../first-start.html">First start: unzip and SmartScreen</a></p>
+<p><a href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip">Try free (first 30 sec of any video)</a></p>
+<p><a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=forum&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
+```
+
+2. Die Seite nicht in `sitemap.xml` eintragen und von keiner bestehenden Navigation aus verlinken.
+
+3. `tests/go-forum.test.mjs` mit genau einem Test. Der Test liest `go/forum.html` und `sitemap.xml` und prüft: die H1 enthält `Word by word subtitles.`, der Kauf-Link enthält `volkster45.gumroad.com/l/ofhrrc`, der sichtbare Button-Text enthält `$16.49`, die Trial-URL enthält `WordCaps2_1.2.0_portable.zip`, und `sitemap.xml` enthält die Zeichenkette `go/forum.html` nicht.
+
+4. `node --test` ausführen.
 
 ## Grenzen
 
-Nur `en/index.html` und `tests/ph_promo.test.mjs`. `index.html`, `de/`, `es/`, `tiktok-auto-captions-on-pc.html` und `PLAN_90.md` nicht anfassen. `PLAN_90.md` gehört zu PR #149. Das Datumsfenster nicht verschieben. Keinen neuen Preis, keinen neuen Rabatt-Satz, keine Bewertung, keine Zahl, keine Kundenstimme. Kein Deploy, kein Merge, kein Push auf `main`.
+Nur `go/forum.html` und `tests/go-forum.test.mjs`. Kein PH20, kein zweiter Preis, keine Bewertung, keine Zahl, die nicht schon in den genannten Dateien steht, kein Eintrag in `sitemap.xml`, kein Merge, kein Deploy, kein Push auf `main`. `PLAN_90.md` nicht anfassen.
 
 ## Erfolgskriterium
 
-Im Fenster setzt `?r=ph` auf `en/index.html` den Pfad `/l/ofhrrc/PH20`, `utm_source=producthunt`, und zeigt den Hinweis. `utm_content=en` bleibt. Ohne Marker und nach dem 16.12.2026 00:00 UTC bleibt der normale Gumroad-Pfad, der Hinweis bleibt `hidden`. `node --test` ist grün, 0 fehlgeschlagen.
+Ein neuer Test, und er ist grün. `node --test` zeigt keinen fehlgeschlagenen Test. Die Seite nennt den Preis einmal als `$16.49` und verlinkt Gumroad und die Trial-ZIP.
 
 ## Testbefehl
 
@@ -32,6 +53,6 @@ Im Fenster setzt `?r=ph` auf `en/index.html` den Pfad `/l/ofhrrc/PH20`, `utm_sou
 
 Kein `npm run build`. Kein `package.json`.
 
-## Alternative, nicht dieser Auftrag
+## Alternative
 
-Ein Dienst, bei dem ein Studio ein Reel schickt und ein fertig untertiteltes MP4 zurückbekommt. Das wäre ein neues Produkt mit Frist und Preis, den es noch nicht gibt. Nicht bauen.
+Ein Dienst, bei dem jemand ein Video schickt und ein MP4 mit eingebrannten Untertiteln plus SRT zurückbekommt. Das ist ein neues Angebot neben der App, Preis und Frist sind leer (PLAN_90, AUFTRAG 3, `go/dienst-entwurf.html`). Diesen Dienst legt dieser Auftrag nicht an.
