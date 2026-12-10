@@ -19,6 +19,7 @@ Key facts:
 
 ## Pages
 - [Home and FAQ](https://wordcaps.onkeljaulana.com/): features, comparison, FAQ for WordCaps 2
+- [First start after download](https://wordcaps.onkeljaulana.com/first-start.html): unzip with wordcaps_kern, SmartScreen, slow first run, video not found, H.264/MP4 export vs SRT/VTT
 - [WordCaps 2 vs CapCut](https://wordcaps.onkeljaulana.com/wordcaps-vs-capcut.html): honest comparison, when CapCut is better
 - [CapCut auto captions without Pro](https://wordcaps.onkeljaulana.com/capcut-auto-captions-without-pro.html): three ways to get word-by-word captions, including free ones
 - [Free & offline Submagic alternatives](https://wordcaps.onkeljaulana.com/submagic-alternative.html): Whisper+FFmpeg, Subtitle Edit, CapCut and WordCaps Studio compared; when Submagic is better
