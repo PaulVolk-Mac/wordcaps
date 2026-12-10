@@ -65,6 +65,7 @@ Keine davon ist ein Wochenziel. Keine wird durch diesen Plan gemergt.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/142 — auf main gemergt (`cd2eefd`). In `tiktok-auto-captions-on-pc.html` steht der Kauf-Button vor „What TikTok says“. `AUFTRAG.md` nennt unter „Zwei Wege“ eine Alternative, die dieser Auftrag nicht baut: ein Studio schickt ein Reel und bekommt ein fertig untertiteltes MP4 zurück, Frist und Preis gibt es noch nicht. Daraus kommt der MVP weiter unten, ohne einen Betrag. Dieser Plan ändert die TikTok-Seite nicht noch einmal.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/150 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150 (Squash `ccacdc3`). `phhint` und `phpromo` liegen auf main auch in `en/index.html`.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/152 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152 (Squash `6b35f818`). `go/forum.html` liegt auf main.
+- https://github.com/PaulVolk-Mac/wordcaps/pull/157 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/157 (Squash `616fecc`). `go/verzeichnis.txt` liegt auf main. Die Datei steht nicht in `sitemap.xml`.
 
 ## Randnotiz: paulvolk-mac.github.io
 
@@ -270,7 +271,7 @@ Was: dieselbe Antwortregel wie in Foren, ein Ort pro Woche, nur auf eine vorlieg
 
 ### Verzeichnisse
 
-Was: ein Eintrag mit dem Text aus AUFTRAG 2, Website-Link auf `https://wordcaps.onkeljaulana.com/en/`. Wer: Paul. Zahl: 1 Eintrags-URL (**Ziel**).
+Was: ein Eintrag mit dem Text aus AUFTRAG 2, Website-Link auf `https://wordcaps.onkeljaulana.com/en/`. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/157 (Squash `616fecc`). `go/verzeichnis.txt` liegt auf main. Den Eintrag selbst stellt Paul ein. Wer: Paul. Zahl: 1 Eintrags-URL (**Ziel**).
 
 ## Grenzen
 
@@ -326,6 +327,8 @@ Nur `go/forum.html` und `tests/go-forum.test.mjs`. Kein PH20, kein zweiter Preis
 **Ziel:** 1 neuer Test, und er ist grün. `node --test` zeigt keinen fehlgeschlagenen Test.
 
 ## AUFTRAG 2
+
+[x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/157
 
 Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten.
 
