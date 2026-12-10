@@ -25,6 +25,17 @@ test('en, de and es carry the same Cloudflare beacon as index.html', () => {
   }
 });
 
+test('footer notice copies the existing sentence in the page language', () => {
+  const deNotice = 'Datenschutz: Besuche werden mit <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> gezählt (keine Cookies, kein Fingerprinting).';
+  const enNotice = 'Visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting).';
+  assert.ok(read('de/wort-fuer-wort-untertitel-offline-windows.html').includes(deNotice));
+  assert.ok(read('impressum.html').includes(enNotice));
+  assert.ok(read('de/index.html').includes(deNotice));
+  assert.equal(read('de/index.html').includes(enNotice), false);
+  assert.ok(read('en/index.html').includes(enNotice));
+  assert.ok(read('es/index.html').includes(`<span lang="en">${enNotice}</span>`));
+});
+
 test('MESSUNG.md says Quelle fehlt and Käufe 0 and does not contain the token', () => {
   const messung = read('MESSUNG.md');
   const token = tokenOf(read('index.html'), 'index.html');
