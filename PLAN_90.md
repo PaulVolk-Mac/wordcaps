@@ -37,7 +37,7 @@ WordCaps 2 bekommt den ersten echten Kauf. Die App ist der einmalige Kauf auf de
 | 1 neuer Test | Ziel | Erfolg von AUFTRAG 1. | dieser Plan |
 | 1 Vorkommen von `$16.49` | Ziel | Erfolg von AUFTRAG 2. | dieser Plan |
 
-Andere Besucher-, Klick-, Download-, Umsatz- oder Bewertungswerte stehen hier nicht, weil sie nicht belegt sind. `AUFTRAG.md` im Repo ist der Auftrag zur Suchphrase im Hero. Er enthält die Basiszahlen dieser Tabelle nicht.
+Andere Besucher-, Klick-, Download-, Umsatz- oder Bewertungswerte stehen hier nicht, weil sie nicht belegt sind. `AUFTRAG.md` auf main nach #142 ist der Auftrag zum Kauf-Button der TikTok-Seite. Diese Basiszahlen stehen dort nicht, und sie stehen nicht in `README.md`.
 
 ## Was die Basis für den Weg bedeutet
 
@@ -62,7 +62,7 @@ Keine davon ist ein Wochenziel. Keine wird durch diesen Plan gemergt.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/57 — Entwurf. HIIT-Timer als installierbare Seite. Kein Kaufpfad.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/58 — Entwurf. Noise-Machine mit Fokus-Timer. Kein Kaufpfad.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/139 — Entwurf. Nur `sitemap.xml`-Daten. Kein Kanal.
-- https://github.com/PaulVolk-Mac/wordcaps/pull/142 — offen. Auftrag, den Kauf-Button der TikTok-Anleitung direkt unter die Überschrift zu setzen. Die Search-Console-Zahl oben ist der Grund, diesen Plan nicht auf eine weitere Suchseiten-Änderung zu stellen. Der PR-Text nennt außerdem einen Dienst, bei dem ein Studio ein Reel schickt und ein fertiges MP4 zurückbekommt, und sagt, dass es Frist und Preis dafür noch nicht gibt. Daraus kommt der MVP weiter unten, ohne einen Betrag.
+- https://github.com/PaulVolk-Mac/wordcaps/pull/142 — auf main gemergt (`cd2eefd`). In `tiktok-auto-captions-on-pc.html` steht der Kauf-Button vor „What TikTok says“. `AUFTRAG.md` nennt unter „Zwei Wege“ eine Alternative, die dieser Auftrag nicht baut: ein Studio schickt ein Reel und bekommt ein fertig untertiteltes MP4 zurück, Frist und Preis gibt es noch nicht. Daraus kommt der MVP weiter unten, ohne einen Betrag. Dieser Plan ändert die TikTok-Seite nicht noch einmal.
 
 ## Randnotiz: paulvolk-mac.github.io
 
@@ -188,7 +188,7 @@ Wer: Paul. Das Live-Ergebnis bleibt die eine Nachfass-URL (**Ziel**).
 
 ## Drei Funktionen, die ein echtes Problem treffen
 
-Jede Funktion fehlt in der Feature-Liste von `index.html`. Keine davon ist der Halluzinationsschutz oder die Satz-SRT mit Lesetempo. Keine Trefferquote, kein Preis und kein Lieferdatum außer der Woche, die nur die erste Funktion als Notiz vorsieht.
+Jede Funktion fehlt in der Feature-Liste von `index.html`. Der Auftrag nimmt Whisper-Halluzinationsschutz und Satz-SRT mit Lesetempo aus dem Neu-Bereich. `README.md` und `index.html` beschreiben sie nicht, und dieser Plan führt sie nicht als vorhandene Funktion. Keine Trefferquote, kein Preis und kein Lieferdatum außer der Woche, die nur die erste Funktion als Notiz vorsieht.
 
 ### 1. Vorhandene SRT wortweise einbrennen
 
@@ -228,7 +228,7 @@ Zusatz, nur als Notiz, nicht als vierte Wochen-Funktion: https://www.submagic.co
 
 ## MVP: ein Video untertiteln, als Dienst
 
-Quelle der Idee: https://github.com/PaulVolk-Mac/wordcaps/pull/142 — ein Studio schickt ein Reel und bekommt ein fertig untertiteltes MP4 zurück. Dieselbe Beschreibung sagt, Frist und Preis gibt es noch nicht.
+Quelle der Idee: `AUFTRAG.md`, Abschnitt „Zwei Wege“, die Alternative, die dieser Auftrag nicht baut. Dieselbe Stelle sagt, Frist und Preis gibt es noch nicht. Der gemergte PR dazu ist https://github.com/PaulVolk-Mac/wordcaps/pull/142.
 
 Vorschlag, den Paul erst live stellt, wenn er die zwei Leerstellen gefüllt hat:
 
@@ -370,7 +370,7 @@ Ein unverlinkter Entwurf des Zusatzdienstes, mit leerer Preiszeile und leerer Fr
 
 ### Quelle / Dateien
 
-- https://github.com/PaulVolk-Mac/wordcaps/pull/142 (die Dienst-Idee, Preis und Frist gibt es nicht).
+- `AUFTRAG.md`, Abschnitt „Zwei Wege“ (die Alternative, Preis und Frist gibt es nicht). Der gemergte PR ist https://github.com/PaulVolk-Mac/wordcaps/pull/142.
 - `README.md` (die App lädt das Video nicht hoch; Deutsch und Englisch sind geprüft).
 - `first-start.html` (ein Video zur Zeit).
 - Neu: `go/dienst-entwurf.html`
