@@ -14,6 +14,7 @@ In short: an offline auto caption generator for Windows that burns word-by-word 
 - Line length “normal” or short lines for Shorts (1–3 words).
 - Export SRT and VTT, optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar.
 - Five bold fonts (Inter Black and Anton ship with the app), 7 colors for the spoken word, optional emojis above the caption.
+- Look Designer: load your own .ttf/.otf, set colors/outline/black bar or box, save named looks; preview and burned-in MP4 match.
 - Windows 10/11, 64-bit. No graphics card needed.
 - Without a license key: all features, no watermark, no account, the first 30 seconds of any video. [Download the free trial](https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip) (ZIP, about 515 MB).
 - License activation needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app.
@@ -27,7 +28,7 @@ In short: an offline auto caption generator for Windows that burns word-by-word 
 | Works offline | Yes. Speech recognition runs on your PC; the license key needs the internet once to activate |
 | Languages | English and German (tested); seven more in beta |
 | Output | MP4 with burned-in word-by-word captions, SRT, VTT |
-| Caption looks | Nine: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar |
+| Caption looks | Nine presets + your own look (font file, black bar/box) |
 
 ## Earlier version
 WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It remains available on [itch.io](https://jaulana.itch.io/wordcaps).
