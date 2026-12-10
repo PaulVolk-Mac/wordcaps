@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordCaps 2 First Start: Unzip, SmartScreen, Export Fixes</title>
+<meta name="description" content="After you download WordCaps 2: unzip so wordcaps_kern stays with the EXE, clear SmartScreen, and fix MP4 export when H.264 is missing. SRT and VTT still work.">
+<link rel="canonical" href="https://wordcaps.onkeljaulana.com/first-start.html">
+<meta property="og:title" content="WordCaps 2 first start: unzip, SmartScreen, export fixes">
+<meta property="og:description" content="After you download WordCaps 2: unzip so wordcaps_kern stays with the EXE, clear SmartScreen, and fix MP4 export when H.264 is missing. SRT and VTT still work.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wordcaps.onkeljaulana.com/screenshot_app.jpg">
+<meta name="twitter:image" content="https://wordcaps.onkeljaulana.com/screenshot_app.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How do I start WordCaps 2 after download?","acceptedAnswer":{"@type":"Answer","text":"Unzip the whole folder (for example to Documents\\WordCaps2). Keep wordcaps2.exe and the wordcaps_kern folder together, then double-click wordcaps2.exe. Nothing to install."}},
+ {"@type":"Question","name":"Windows shows Windows protected your PC. Is that a virus?","acceptedAnswer":{"@type":"Answer","text":"No. WordCaps 2 is not code-signed with a purchased certificate and is new, so SmartScreen does not know it yet. Click More info, then Run anyway. If Smart App Control blocks unsigned apps with no Run anyway, do not turn it off; the money-back promise applies."}},
+ {"@type":"Question","name":"Why is the first caption run slow?","acceptedAnswer":{"@type":"Answer","text":"The first run after start loads the speech model into memory. Later runs on the same session are faster. Measured later runs were about 11 seconds for a 60-second clip on one Ryzen 7 5800X PC."}},
+ {"@type":"Question","name":"MP4 export fails. What now?","acceptedAnswer":{"@type":"Answer","text":"Burned-in MP4 needs an H.264 encoder. A few Windows systems lack one. Export SRT and VTT instead; those always work. You may replace the bundled ffmpeg.exe with your own compatible build from ffmpeg.org."}},
+ {"@type":"Question","name":"The app says the video was not found.","acceptedAnswer":{"@type":"Answer","text":"Pick the file again from a local drive. Network paths, removed USB sticks, and files still inside an unopened ZIP often fail. The app must stay next to wordcaps_kern."}}
+]}
+</script>
+</head><body>
+<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
+<nav><a href="./">Home</a><a href="wordcaps-vs-capcut.html">vs CapCut</a><a href="#faq">FAQ</a></nav></header>
+<main><article>
+<h1>WordCaps 2 first start: unzip, SmartScreen, export fixes</h1>
+<p>This page is for after the download. It covers the steps that usually stop a first caption run on Windows, and what to do when MP4 export fails.</p>
+
+<h2>1. Unzip the whole folder</h2>
+<ol>
+<li>Open the ZIP (trial or purchase) and extract <b>everything</b> to a normal folder, for example <code>Documents\WordCaps2</code>.</li>
+<li><b>wordcaps2.exe</b> and the folder <b>wordcaps_kern</b> must stay side by side. Do not move only the EXE to the Desktop.</li>
+<li>Double-click <b>wordcaps2.exe</b>. Nothing to install.</li>
+</ol>
+<p>If the kern folder is missing, speech recognition and export cannot start.</p>
+
+<h2>2. SmartScreen: “Windows protected your PC”</h2>
+<p>WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding.</p>
+<ul>
+<li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>If <b>Smart App Control</b> is on (some Windows 11 PCs), Windows may block unsigned apps with no “Run anyway”. Do not turn it off. If the app cannot start on your PC, the 14-day money-back promise on Gumroad applies.</li>
+</ul>
+
+<h2>3. First run is slower</h2>
+<p>The first caption run after you open the app loads the speech model. Later runs in the same session are faster. On one Windows 11 PC (Ryzen 7 5800X), later runs were about 11 seconds for a 60-second video (CPU only; median of 3 runs). Other computers were not measured.</p>
+
+<h2>4. “Video not found” or the file will not load</h2>
+<ul>
+<li>Choose the video again from a local disk (not from inside the ZIP window).</li>
+<li>Avoid paths that disappear (ejected USB, cloud placeholders that are not fully downloaded).</li>
+<li>Confirm <b>wordcaps_kern</b> is still next to <b>wordcaps2.exe</b>.</li>
+</ul>
+
+<h2>5. MP4 export fails (H.264)</h2>
+<p>Optional burned-in MP4 needs an H.264 encoder. A few Windows systems do not provide one, so that export can fail even when captions worked.</p>
+<ul>
+<li><b>SRT and VTT still work</b> and are enough for CapCut, Premiere, Resolve and many upload flows.</li>
+<li>You may replace the bundled <code>ffmpeg.exe</code> with your own compatible build from <a href="https://ffmpeg.org/download.html">ffmpeg.org</a> (LGPL).</li>
+<li>If MP4 is what you need and your PC cannot encode H.264, message via your Gumroad receipt within 14 days for the money-back promise.</li>
+</ul>
+
+<h2>6. Offline and the license</h2>
+<p>Speech recognition never uploads your video. Activating a license key needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days. Being offline never locks the app. Without a key you still get all features for the first 30 seconds of any video, with no watermark.</p>
+
+<div class="wc2box">
+<p><b>WordCaps 2:</b> German + English, 9 looks, one video at a time. $16.49 once (tax, if applicable, is added at checkout). Exports SRT and VTT, optionally an MP4. No upload, no subscription. Free trial: the first 30 seconds of any video, no watermark.</p>
+<p class="cta-row"><a class="cta secondary" id="trial" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip">Download the free trial (ZIP)</a><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fguide-first-start.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<details open><summary>How do I start WordCaps 2 after download?</summary><p>Unzip the whole folder (for example to Documents\WordCaps2). Keep wordcaps2.exe and the wordcaps_kern folder together, then double-click wordcaps2.exe. Nothing to install.</p></details>
+<details><summary>Windows shows “Windows protected your PC”. Is that a virus?</summary><p>No. WordCaps 2 is not code-signed with a purchased certificate and is new, so SmartScreen does not know it yet. Click More info, then Run anyway. If Smart App Control blocks unsigned apps with no Run anyway, do not turn it off; the money-back promise applies.</p></details>
+<details><summary>Why is the first caption run slow?</summary><p>The first run after start loads the speech model into memory. Later runs on the same session are faster. Measured later runs were about 11 seconds for a 60-second clip on one Ryzen 7 5800X PC.</p></details>
+<details><summary>MP4 export fails. What now?</summary><p>Burned-in MP4 needs an H.264 encoder. A few Windows systems lack one. Export SRT and VTT instead; those always work. You may replace the bundled ffmpeg.exe with your own compatible build from ffmpeg.org.</p></details>
+<details><summary>The app says the video was not found.</summary><p>Pick the file again from a local drive. Network paths, removed USB sticks, and files still inside an unopened ZIP often fail. The app must stay next to wordcaps_kern.</p></details>
+
+<p class="note">Facts match the WordCaps 2 1.2.0 product texts on the home page. CapCut and other editors are named only for export compatibility.</p>
+</article></main>
+<footer>WordCaps 2 · <a href="./">Home</a> · <a href="wordcaps-vs-capcut.html">vs CapCut</a> · <a href="whisper-subtitles-without-command-line.html">Whisper without the command line</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
+</body></html>
