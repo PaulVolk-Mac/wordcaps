@@ -135,8 +135,12 @@ test('page: one product box below the tool: free trial first, then one measurabl
   assert.ok(at > main.lastIndexOf('</section>'), 'box comes after the tool');
   assert.ok(at < main.indexOf('<details>'), 'box comes before the questions');
   const box = main.slice(at, main.indexOf('</div>', at));
-  const links = [...box.matchAll(/<a ([^>]*)>/g)].map((x) => x[1]);
+  const anchors = [...box.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)];
+  const links = anchors.map((x) => x[1]);
+  const labels = anchors.map((x) => x[2]);
   assert.equal(links.length, 2);
+  assert.equal(labels[0], 'Get the free trial (Windows, ZIP, 515 MB)');
+  assert.equal(labels[1], 'Get WordCaps 2 – $16.49 once');
   for (const l of links) {
     assert.match(l, /rel="noopener"/);
     assert.doesNotMatch(l, /target=/);
