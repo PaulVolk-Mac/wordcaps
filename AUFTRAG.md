@@ -1,58 +1,54 @@
-# AUFTRAG: Foren-Seite mit Kauf-Button
+Kundenproblem: „die automatisch gesetzten Untertitel liegen unter der TikTok-Oberfläche, rechts der Like-Knopf, unten der Beschreibungstext.“ https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/
+Geldzahl: Klick zum Shop https://volkster45.gumroad.com/l/ofhrrc bis 24.12.2026
 
-Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten. Quelle: `PLAN_90.md`, Abschnitt AUFTRAG 1 (Woche 8). Stand main `ccacdc3`.
+# AUFTRAG: Kauf-Button im Safe-Zone-Checker
 
-## Ziel
-
-Eine englische Seite `go/forum.html`, die Paul in Forenantworten verlinkt. Sie wiederholt nur Sätze, die schon auf der Startseite und auf `first-start.html` stehen, plus Kauf und Probe.
+Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten.
 
 ## Warum das Käufe bringt
 
-Eine Forenantwort mit langem Text wird nicht gelesen. Eine kurze URL mit dem Preis 16,49 US-Dollar und dem Kauf-Button führt auf Gumroad `https://volkster45.gumroad.com/l/ofhrrc`. Das ist der Weg von PLAN_90 Woche 8, nachdem Woche 1 den Product-Hunt-Code auf `/en/` gelegt hat.
+`tools/safe-zone-checker/index.html` ist schon verlinkt und beantwortet genau dieses Problem: Untertitel liegen unter der TikTok-Oberfläche. Die Seite hat eine Probe-ZIP und einen Knopf „See WordCaps Studio“, aber keinen Kauf von WordCaps 2. Wer die verdeckte Fläche sieht, soll in demselben Bildschirm den bestehenden Kauf öffnen können. Belegt vorher, aus `PLAN_90.md`: 0 Käufe, 0 Klicks in 28 Tagen Search Console, 10 Besucher gesamt. Keine neue Seite und kein neuer Zähler. Der Link trägt `utm_campaign=bruecke`, damit ein Klick zum Shop von anderen Links unterscheidbar ist.
+
+`PLAN_90.md`, Abschnitt „Einbrennen in die freie Fläche“, sagt: die App-Liste nennt keine Plattform-Position. Die Seite darf nicht behaupten, WordCaps 2 oder WordCaps Studio lege Untertitel von selbst über die TikTok-Oberfläche.
+
+## Ziel
+
+Im bestehenden Kaufkasten steht ein sichtbarer Knopf zu WordCaps 2 für 16,49 US-Dollar. Der falsche Satz, die App platziere Untertitel über der Oberfläche, ist weg.
 
 ## Quelle / Dateien
 
-- `index.html`: H1 „Word by word subtitles.“ und der Lead „WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.“
-- `first-start.html` Zeile 40: „WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding.“
-- `README.md`: Trial-ZIP `WordCaps2_1.2.0_portable.zip`, Probe der ersten 30 Sekunden, kein Wasserzeichen.
-- Kopf wie `first-start.html`: `../style.css`, Logo-Zeile, der Home-Link zeigt auf `../`. Keine Navigation auf „vs CapCut“ oder FAQ. Kein FAQ-JSON von `first-start.html` (dort steht eine gemessene Laufzeit, die auf diese Seite nicht gehört).
-- Neu: `go/forum.html`
-- Neu: `tests/go-forum.test.mjs`
-- `sitemap.xml` nur lesen, nicht ändern.
+- `PLAN_90.md`, „Einbrennen in die freie Fläche von TikTok, Reels und Shorts“, und die Forenfrage oben.
+- `tools/safe-zone-checker/index.html`, der Kasten ab „Captions that sit in the safe zone by default“ und das `div.buy` direkt darunter.
+- `tools/srt-word-splitter/index.html`, das Muster für `utm_source`, `utm_medium=box`, `utm_campaign=bruecke`.
+- `tests/guides_wc2.test.mjs`: jede Seite mit `ofhrrc` braucht den Satz `German + English, 9 looks, one video at a time`. Ein Knopf, der WordCaps nennt und einen Preis zeigt, nennt `$16.49` und kein Studio-Preis.
+- Neu: `tests/safe-zone-kauf.test.mjs`
 
 ## Vorgehen
 
-1. `go/forum.html` anlegen. Canonical `https://wordcaps.onkeljaulana.com/go/forum.html`. Sichtbarer Hauptinhalt exakt:
+1. In `tools/safe-zone-checker/index.html` den Satz streichen, WordCaps Studio oder WordCaps 2 lege Untertitel über die TikTok- oder Shorts-Oberfläche. Der Checker bleibt das kostenlose Werkzeug. Kein neuer Preis, keine Bewertung, kein PH20.
+2. Im `div.buy` den bestehenden Absatz behalten und den Satz ergänzen: `German + English, 9 looks, one video at a time.`
+3. Dort einen Link anlegen. Sichtbarer Text: `Get WordCaps 2 – $16.49 once`. Ziel exakt:
 
-```html
-<h1>Word by word subtitles.</h1>
-<p>WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.</p>
-<p>Free trial: the first 30 seconds of any video, no watermark.</p>
-<p>WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen may warn. That is an unknown-publisher note, not a virus finding. <a href="../first-start.html">First start: unzip and SmartScreen</a></p>
-<p><a href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip">Try free (first 30 sec of any video)</a></p>
-<p><a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=forum&amp;utm_campaign=bruecke">Get WordCaps 2 – $16.49 once</a></p>
+```text
+https://volkster45.gumroad.com/l/ofhrrc?utm_source=tool_safe-zone-checker&utm_medium=box&utm_campaign=bruecke&referrer=https%3A%2F%2Ftool-safe-zone-checker-box.bruecke.invalid
 ```
 
-2. Die Seite nicht in `sitemap.xml` eintragen und von keiner bestehenden Navigation aus verlinken.
+4. Den Knopf „See WordCaps Studio“ nicht als Kauf stehen lassen. Er öffnet nicht mehr `/?ref=p03` als einzigen nächsten Schritt. Wenn er bleibt, nennt er Studio nicht auf einem Link zu `ofhrrc`.
+5. `tests/safe-zone-kauf.test.mjs` liest nur diese HTML-Datei und prüft: der Kauf-Link enthält `volkster45.gumroad.com/l/ofhrrc` und `utm_campaign=bruecke`, der sichtbare Knopftext enthält `$16.49`, die Datei enthält `German + English, 9 looks, one video at a time`, und sie enthält nicht `places them above the TikTok and Shorts interface`.
+6. `node --test` ausführen.
 
-3. `tests/go-forum.test.mjs` mit genau einem Test. Der Test liest `go/forum.html` und `sitemap.xml` und prüft: die H1 enthält `Word by word subtitles.`, der Kauf-Link enthält `volkster45.gumroad.com/l/ofhrrc`, der sichtbare Button-Text enthält `$16.49`, die Trial-URL enthält `WordCaps2_1.2.0_portable.zip`, und `sitemap.xml` enthält die Zeichenkette `go/forum.html` nicht.
+## Grenze
 
-4. `node --test` ausführen.
-
-## Grenzen
-
-Nur `go/forum.html` und `tests/go-forum.test.mjs`. Kein PH20, kein zweiter Preis, keine Bewertung, keine Zahl, die nicht schon in den genannten Dateien steht, kein Eintrag in `sitemap.xml`, kein Merge, kein Deploy, kein Push auf `main`. `PLAN_90.md` nicht anfassen.
+Nur `tools/safe-zone-checker/index.html` und `tests/safe-zone-kauf.test.mjs`. Keine neue Seite, kein Eintrag in `sitemap.xml`, kein Betrag außer den schon belegten 16,49 US-Dollar, keine Gesundheitsangabe, kein Merge, kein Deploy.
 
 ## Erfolgskriterium
 
-Ein neuer Test, und er ist grün. `node --test` zeigt keinen fehlgeschlagenen Test. Die Seite nennt den Preis einmal als `$16.49` und verlinkt Gumroad und die Trial-ZIP.
+`node --test` zeigt keinen fehlgeschlagenen Test. Die bestehende Seite hat einen Knopf zu `ofhrrc` mit `$16.49` und `utm_campaign=bruecke`. Der Satz, die App platziere Untertitel über der Oberfläche, steht nicht mehr in dieser Datei.
 
 ## Testbefehl
 
 `node --test`
 
-Kein `npm run build`. Kein `package.json`.
+## Alternative, nicht Teil dieses Auftrags
 
-## Alternative
-
-Ein Dienst, bei dem jemand ein Video schickt und ein MP4 mit eingebrannten Untertiteln plus SRT zurückbekommt. Das ist ein neues Angebot neben der App, Preis und Frist sind leer (PLAN_90, AUFTRAG 3, `go/dienst-entwurf.html`). Diesen Dienst legt dieser Auftrag nicht an.
+Ein Dienst, bei dem jemand ein Video schickt und ein MP4 mit eingebrannten Untertiteln plus die SRT zurückbekommt (`PLAN_90.md`, AUFTRAG 3). Preis und Frist sind leer. Die Seite bleibt unverlinkt. Die Export-Wahl TikTok, Reels oder Shorts in der Windows-App steht in demselben Plan, der Quelltext der App liegt in diesem Repo nicht.
