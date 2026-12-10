@@ -445,7 +445,7 @@ test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
     }
   }
   assert.deepEqual(found.sort(), ['caption-designer', 'hiit-timer', 'overview', 'protein-cost-calculator',
-    'slowed-reverb', 'srt-word-splitter', 'teleprompter', 'workout-plan-generator']);
+    'safe-zone-checker', 'slowed-reverb', 'srt-word-splitter', 'teleprompter', 'workout-plan-generator']);
 });
 
 // 05.12.: teleprompter visitors record videos and come for something free, so the box offers the free trial first
