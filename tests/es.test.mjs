@@ -16,6 +16,7 @@ test('es page: language, canonical and the same hreflang set as en and de', () =
   assert.deepEqual(alt(es), alt(read('de/index.html')));
   assert.ok(read('index.html').includes('<a href="es/" hreflang="es"'));
   assert.ok(read('de/index.html').includes('<a href="../es/" hreflang="es"'));
+  assert.ok(read('es/index.html').includes('<a href="../en/" hreflang="en"'));
   assert.ok(read('sitemap.xml').includes('<loc>' + BASE + 'es/</loc>'));
 });
 
