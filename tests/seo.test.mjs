@@ -60,7 +60,9 @@ test('every sitemap URL is an indexable, self-canonical page', () => {
     if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) problems.push(`${url}: noindex`);
     const canon = pick(html, /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
       ?? pick(html, /<link[^>]+href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
-    if (canon !== url) problems.push(`${url}: canonical is ${canon ?? 'missing'}`);
+    // Root `/` keeps working as an entry URL but consolidates to `/en/` (PAU-16 hreflang).
+    const aliasOk = url === BASE && canon === BASE + 'en/';
+    if (canon !== url && !aliasOk) problems.push(`${url}: canonical is ${canon ?? 'missing'}`);
     if (!/<html[^>]+lang=["'][a-z]{2}/i.test(html)) problems.push(`${url}: <html lang> missing`);
     const h1 = (html.replace(/<!--[\s\S]*?-->/g, '').match(/<h1[\s>]/gi) || []).length;
     if (h1 !== 1) problems.push(`${url}: ${h1} <h1> elements`);

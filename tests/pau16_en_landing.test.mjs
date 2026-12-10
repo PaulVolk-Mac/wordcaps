@@ -19,6 +19,8 @@ test('/en/ is English, self-canonical, and shares the landing hreflang set', () 
   assert.deepEqual(alt(en), want);
   assert.deepEqual(alt(de), want);
   assert.deepEqual(alt(read('index.html')), want);
+  // `/` is not a second English index: it canonicalizes to `/en/`.
+  assert.ok(read('index.html').includes(`<link rel="canonical" href="${BASE}en/">`));
   assert.ok(read('sitemap.xml').includes(`<loc>${BASE}en/</loc>`));
 });
 
