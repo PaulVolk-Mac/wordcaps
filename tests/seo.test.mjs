@@ -174,4 +174,6 @@ test('tiktok guide shows the buy button before the long note', () => {
   assert.match(early, /Get WordCaps 2 – \$16\.49 once/);
   assert.match(early, /href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc/);
   assert.ok(early.includes('What TikTok says') && early.indexOf('Get WordCaps 2') < early.indexOf('What TikTok says'));
+  const lead = early.slice(0, early.indexOf('Get WordCaps 2'));
+  assert.equal(lead.includes('free ones first'), false);
 });
