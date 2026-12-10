@@ -219,7 +219,7 @@ Problem: Eingebrannte Untertitel verschwinden unter den Knöpfen und der Beschre
 Quellen, Forenfragen:
 
 - https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/ — die automatisch gesetzten Untertitel liegen unter der TikTok-Oberfläche, rechts der Like-Knopf, unten der Beschreibungstext.
-- https://www.reddit.com/r/SocialMediaMarketing/comments/1tctz6v/how_do_you_edit_tiktok_videos_more_professionally/ — Untertitel und Bild liegen unter der Oberfläche; die Antworten nennen höher gesetzte Untertitel und eine Vorschau der freien Fläche.
+- https://www.reddit.com/r/SocialMediaMarketing/comments/1tctz6v/how_do_you_edit_tiktok_videos_more_professionally/ — Untertitel und Bild liegen unter der Oberfläche. Die Frage sucht eine Vorschau der verdeckten Fläche. Die Antworten nennen höher gesetzte Untertitel, Abstand zum unteren und rechten Rand und eine gedachte freie Fläche.
 - https://www.reddit.com/r/CapCut/comments/16svfc8/safe_text_zone/ — die Frage nach einem Rand für Untertitel in der Desktop-App.
 
 Der Browser-Checker `tools/safe-zone-checker/` ist ein separates Werkzeug. Die App-Liste nennt keine Plattform-Position. Die Funktion: beim MP4-Export eine Wahl TikTok, Reels oder Shorts, die den Text in die freie Fläche legt, mit denselben Rändern, die der Checker schon zeichnet. Diese Datei wiederholt die Pixel nicht.
