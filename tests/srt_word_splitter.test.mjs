@@ -150,6 +150,9 @@ test('page: one product box below the tool: free trial first, then one measurabl
   assert.equal(url.searchParams.get('utm_medium'), 'box');
   assert.equal(url.searchParams.get('utm_campaign'), 'bruecke');
   assert.equal(url.searchParams.get('referrer'), 'https://tool-srt-word-splitter-box.bruecke.invalid');
+  const labels = [...box.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((x) => x[1].replace(/\s+/g, ' ').trim());
+  assert.equal(labels[1], 'Get WordCaps 2 – $16.49 once');
+  assert.equal(box.split('Get WordCaps 2 – $16.49 once').length - 1, 1);
 });
 
 // No visit counter on this page: the commit hook treats the public counter token in a new file as a secret.
