@@ -1,5 +1,42 @@
 # PLAN_90 — Der erste Kauf von WordCaps 2
 
+## Pflichtrahmen (10.12.)
+
+**a) Kundenproblem (Quelle).** Wer den Untertitel-Text schon korrigiert hat, will ihn nicht neu erkennen lassen. Wörtliches Zitat (r/CapCut, am 10.12.2026 abgerufen): „I brought in local captions as a .srt file and put them on my timeline. I wanted to use a text template, but none of them work. They either make the captions disappear entirely, or the animations that should highlight a specific word as it's spoken and leave the rest white just turn the whole body of text to the highlighted color. […] I don't want to use the auto generate transcript feature.“ https://www.reddit.com/r/CapCut/comments/1bceucx/text_templates_dont_function_right_with_imported/ — Zweites Problem: eingebrannte Untertitel liegen unter der TikTok-Oberfläche (Plan, sinngemäß), https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/ . Dieser Thread war am 10.12.2026 nicht abrufbar (Reddit verweigert den Abruf): Wortlaut Quelle fehlt – erster Auftrag: belegen.
+
+**b) Geldzahl: Besucher pro Woche auf wordcaps.onkeljaulana.com, Klicks auf die Gumroad-Seite, Käufe.**
+
+| | Heute (10.12.2026) | Tag 30 (09.01.2027) | Tag 90 (09.03.2027) |
+| --- | --- | --- | --- |
+| Besucher | 10 gesamt, Wochenwert: Quelle fehlt – erster Auftrag: belegen (**belegt**: 982 Läufe → 10 Besucher) | **Ziel** ≥ 25 Besucher in der Woche 03.–09.01. und ≥ 60 gesamt seit 10.12. | **Ziel** ≥ 40 Besucher pro Woche (Woche 02.–09.03.) und ≥ 300 gesamt |
+| Klicks auf Gumroad `ofhrrc` | Quelle fehlt – erster Auftrag: belegen | **Ziel** ≥ 5 | **Ziel** ≥ 40 gesamt |
+| Käufe (16,49 US-Dollar) | 0 (**belegt**) | **Ziel** 0 bis 1 | **Ziel** ≥ 1 |
+
+Die alte Wochenzahl „10 Besucher“ ist gestrichen: sie war die Gesamtzahl, kein Wochenziel. Die Zielwerte sind Ziele, keine Prognose; die Kaufquote ist unbekannt (Quelle fehlt).
+
+**c) Abbruchregel.** Liegt am 09.01.2027 der Wochenwert der Besucher nicht über 10 oder gibt es 0 Klicks auf die Gumroad-Seite, wechselt die Spur ab 11.01.2027: Kanal – Foren und Reddit-Antworten stoppen, stattdessen Microsoft Store (Woche 6) und deutsches YouTube-Tutorial (Woche 9) vorziehen; Form – der Dienst „ein Video untertiteln“ (Abschnitt MVP) wird das Hauptangebot, mit Preis und Frist als Entscheidung von Paul bis 16.01.2027. Ein Kanal ohne Messzahl wird nicht fortgeführt.
+
+**d) Messstelle als erster Auftrag.** Die 10 Besucher stammen aus „982 Läufen“ ohne bekannte Messstelle. AUFTRAG 0 (unten) kommt vor Woche 1 und vor jeder neuen Seite: cookielose Besucherzählung auf wordcaps.onkeljaulana.com (die Domain onkeljaulana.com liegt bei Cloudflare, ob dessen cookielose Web-Analyse für diese Subdomain läuft: Quelle fehlt – erster Auftrag: belegen), plus Auswertung der vorhandenen Parameter `utm_source`, `utm_medium`, `referrer` (`?r=ph`) im Gumroad-Dashboard. Ergebnis: Datei `MESSUNG.md` mit einer Zeile pro Montag.
+
+**e) Paul-Anteil und Ersatzwege.** Nur 3 von 12 Wochen hängen an Paul (Wochen 1, 6, 11). Dazu kommt ein einmaliges Dauer-Ja in Woche 1 (Marken-Konto für Reddit/YouTube/Verzeichnisse anlegen und nutzen); ohne dieses Ja laufen die Ersatzwege unten. Ob ein Marken-Konto existiert: Quelle fehlt – erster Auftrag: belegen. Konten, Passwörter und Zugangsdaten liest und zeigt kein Agent.
+
+| Woche | Paul? | Weg ohne Paul (Fallback) |
+| --- | --- | --- |
+| 1 Product Hunt | ja | Code PH20 endet 16.12.2026 00:00 UTC (**belegt**). Text liegt fertig als `go/antworten/w01-ph.txt`. Ohne Eintrag bis 14.12.: Ersatz ist Woche 2, Product Hunt rutscht auf die nächste freie Woche. |
+| 2 Forenantwort SRT | nein | Antworttext fertig (`go/antworten/w02-srt.txt`), Ziel-Seite `go/srt-wortweise.html` auf der eigenen Domain (Verteiler mergt). Ersatz-Ergebnis: diese URL. |
+| 3 YouTube EN | nein | Skript, Bildschirmaufnahme und Ton rendert der PC-Bot (machineId 50aedd61…, `F:\JarvisRender`), das Video bettet `en/demo.html` ein. Ersatz-Ergebnis: diese URL. |
+| 4 Verzeichnis | nein | Text aus AUFTRAG 2; Einreichung per Formular mit kontakt@onkeljaulana.com durch den Bot bei Verzeichnissen ohne Konto (welche: Quelle fehlt – erster Auftrag: belegen). Ersatz-Ergebnis: `go/verzeichnis.html`. |
+| 5 Forenantwort 2 Sprecher | nein | wie Woche 2, Text `go/antworten/w05-sprecher.txt`. |
+| 6 Microsoft Store | ja | Einreichung braucht Paul als Konto-Inhaber. Fallback: Einreichungs-Paket (Texte, Screenshots, SmartScreen-Satz) liegt fertig; Ersatz-Ergebnis ist Woche 9 (deutsches Video) vorgezogen. |
+| 7 Creator-Community | nein | wie Woche 2, Text `go/antworten/w07-creator.txt`. |
+| 8 Foren-Seite | nein | `go/forum.html` ist auf main (#152). Ergebnis: die URL antwortet; Prüfung durch den Bot. |
+| 9 YouTube DE | nein | wie Woche 3, Einbettung auf `de/demo.html`. |
+| 10 Release-Notiz | nein | Seite durch den Bot, sobald die ZIP die Funktion enthält; sonst Antwort nach Woche 2. |
+| 11 Dienst oder Community | ja | Preis und Frist sind Pauls Entscheidung bis 16.01.2027. Ohne Antwort: Ersatz ist die Community-Antwort nach Woche 7 (Text fertig). |
+| 12 Nachfassen und Zählen | nein | Zählung steht in `MESSUNG.md` (Bot, Gumroad-Dashboard-Zahl nur mit Pauls Export, sonst „Quelle fehlt“). |
+
+Ersatz-Ergebnis heißt: eine öffentliche URL der eigenen Domain statt eines Beitrags auf fremdem Kanal. Ein Beitrag auf fremdem Kanal zählt nur, wenn die URL daneben steht.
+
 Stand dieser Datei: 10.12.2026. Sprache: Deutsch. Dies ist ein Plan, keine Umsetzung.
 
 Jede Messzahl trägt eines der beiden Wörter **belegt** oder **Ziel**. **Belegt** heißt: die Zahl steht im Auftragstext oder in einer hier genannten Datei oder einem hier genannten Abruf, mit der genannten Quelle. **Ziel** heißt: gewollte Zahl, kein Ist und keine Prognose. Wochennummern (Woche 1 bis Woche 12) und PR-Nummern sind Verweise, keine Messwerte. Ziffern in Web-Adressen sind Adressen. Der Codename PH20 steht so in `index.html` und in `tests/ph_promo.test.mjs`; er ist nicht die Einblendungszahl 20. Steht eine registrierte Zahl später noch einmal, gilt dieselbe Markierung wie in der Tabelle.
@@ -30,7 +67,7 @@ WordCaps 2 bekommt den ersten echten Kauf. Die App ist der einmalige Kauf auf de
 | 200, 301 | belegt | HTTP-Status bei diesem Abruf, siehe Randnotiz. | Abruf an diesem Tag |
 | 10 und 11 | belegt | Windows-Versionen, die die README nennt (Windows 10/11). | `README.md` |
 | 1 Kauf | Ziel | Der erste echte Kauf auf der Gumroad-Seite. Ausgang belegt: 0 Käufe. | dieser Plan |
-| 10 × 1 Besucher pro Woche | Ziel | Besucher pro Woche in Woche 12 = 10 × 1. Die 10 sind die belegte Gesamtzahl, kein Wochen-Ist. Das × 1 setzt dieselbe Zahl als Wochenziel. | dieser Plan |
+| 40 Besucher pro Woche | Ziel | Besucher pro Woche in Woche 12 (ersetzt „10 × 1“). Die 10 bleiben die belegte Gesamtzahl. Zwischenziel Tag 30: 25 pro Woche. | Pflichtrahmen b |
 | 1 Live-URL je Woche | Ziel | Pro Woche genau ein öffentliches Ergebnis. Zwölf Wochen, also zwölf URLs, wenn jede Woche erfüllt ist. | dieser Plan |
 | 1 bezahlter Dienst-Auftrag | Ziel | Nur für den Zusatzdienst weiter unten. Eine Ausgangszahl dafür ist nicht belegt. | dieser Plan |
 | 0 Währungszeichen | Ziel | Erfolg von AUFTRAG 3: der Dienst-Entwurf nennt keinen Betrag. | dieser Plan |
@@ -65,7 +102,6 @@ Keine davon ist ein Wochenziel. Keine wird durch diesen Plan gemergt.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/142 — auf main gemergt (`cd2eefd`). In `tiktok-auto-captions-on-pc.html` steht der Kauf-Button vor „What TikTok says“. `AUFTRAG.md` nennt unter „Zwei Wege“ eine Alternative, die dieser Auftrag nicht baut: ein Studio schickt ein Reel und bekommt ein fertig untertiteltes MP4 zurück, Frist und Preis gibt es noch nicht. Daraus kommt der MVP weiter unten, ohne einen Betrag. Dieser Plan ändert die TikTok-Seite nicht noch einmal.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/150 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150 (Squash `ccacdc3`). `phhint` und `phpromo` liegen auf main auch in `en/index.html`.
 - https://github.com/PaulVolk-Mac/wordcaps/pull/152 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152 (Squash `6b35f818`). `go/forum.html` liegt auf main.
-- https://github.com/PaulVolk-Mac/wordcaps/pull/157 — [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/157 (Squash `616fecc`). `go/verzeichnis.txt` liegt auf main. Die Datei steht nicht in `sitemap.xml`.
 
 ## Randnotiz: paulvolk-mac.github.io
 
@@ -81,9 +117,9 @@ Die Wurzel ist eine Weiterleitung. Die Projektadresse ist eine zweite Auslieferu
 
 ## Wochen 1 bis 12
 
-Jede Woche hat genau ein live-fähiges Ergebnis: eine öffentliche URL (Beitrag, Eintrag, Video oder Seite). Wer etwas öffentlich macht, ist Paul. Ein Agent postet nicht. Fällt das geplante Ergebnis aus, gilt das in der Woche genannte Ersatz-Ergebnis, wieder genau eine URL.
+Jede Woche hat genau ein live-fähiges Ergebnis: eine öffentliche URL (Beitrag, Eintrag, Video oder Seite). Wer es öffentlich macht, steht im Pflichtrahmen (e): nur Woche 1, 6 und 11 hängen an Paul, alle anderen laufen über Bot, Verteiler oder fertigen Copy-Paste-Text. Fällt das geplante Ergebnis aus, gilt das in der Woche genannte Ersatz-Ergebnis, wieder genau eine URL.
 
-Start von Woche 1: der Tag, an dem Paul sie öffnet. Die Product-Hunt-Frist hängt nicht an diesem Start, sondern am Test.
+Start von Woche 1: der Tag, an dem Woche 1 beginnt (11.12.2026). Die Product-Hunt-Frist hängt nicht an diesem Start, sondern am Test.
 
 ### Woche 1 — Product Hunt, solange der Code gilt
 
@@ -93,7 +129,7 @@ Der Code PH20 ist im Repo vorbereitet, nicht als belegter Live-Eintrag. `index.h
 
 Paul stellt den Eintrag ein oder schreibt die URL auf, wenn er schon öffentlich ist. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150. #150 liegt auf main (`ccacdc3`), `en/index.html` enthält `phpromo`. Im Code-Fenster zeigt der Link auf `https://wordcaps.onkeljaulana.com/en/?r=ph`. Die Root-Seite nennt im Canonical `https://wordcaps.onkeljaulana.com/en/` (**belegt**, `index.html`) und leitet nicht dorthin um. Nach dem im Test geprüften Ende zeigt der Link auf `https://wordcaps.onkeljaulana.com/en/?r=ph`: dort trägt `quelle` den Ort `ph` in den Gumroad-Parameter `referrer`, und der Pfad bleibt ohne PH20.
 
-Wer: Paul. Messzahl: 1 öffentliche URL (**Ziel**).
+Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 öffentliche URL (**Ziel**).
 
 Ist das Code-Fenster beim Start von Woche 1 schon zu, ist das Live-Ergebnis dieser Woche stattdessen die Forenantwort aus Woche 2, und Product Hunt rutscht auf die nächste freie Woche ohne Code.
 
@@ -101,11 +137,11 @@ Ist das Code-Fenster beim Start von Woche 1 schon zu, ist das Live-Ergebnis dies
 
 Live-Ergebnis: eine öffentliche Antwort-URL.
 
-Paul antwortet in einem aktuellen Faden, in dem jemand wortweise Untertitel aus einer vorhandenen SRT will und die Vorlage das nicht hergibt. Problembeleg, nicht zwingend der Ort der Antwort: https://www.reddit.com/r/CapCut/comments/1bceucx/text_templates_dont_function_right_with_imported/ — der Beitrag beschreibt, dass eine importierte SRT die Textvorlagen nicht wortweise färbt, und dass die automatische Transkription nicht genutzt werden soll.
+Die Antwort geht in einen aktuellen Faden, in dem jemand wortweise Untertitel aus einer vorhandenen SRT will und die Vorlage das nicht hergibt. Problembeleg, nicht zwingend der Ort der Antwort: https://www.reddit.com/r/CapCut/comments/1bceucx/text_templates_dont_function_right_with_imported/ — der Beitrag beschreibt, dass eine importierte SRT die Textvorlagen nicht wortweise färbt, und dass die automatische Transkription nicht genutzt werden soll.
 
 Die Antwort nennt nur belegte Tatsachen: offline auf Windows, 16,49 US-Dollar einmal, Probe der ersten 30 Sekunden, kein Wasserzeichen. Link auf die Trial-ZIP aus der README und auf `first-start.html` wegen SmartScreen. Kein Werbefaden, keine Bewertung, kein Rabattcode nach dem Test-Ende.
 
-Wer: Paul. Messzahl: 1 Antwort-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Antwort-URL (**Ziel**).
 
 ### Woche 3 — Ein YouTube-Video
 
@@ -113,15 +149,15 @@ Live-Ergebnis: eine öffentliche Video-URL.
 
 Inhalt, alles schon auf der Seite: ZIP öffnen, `first-start.html` (Entpacken, SmartScreen: More info, dann Run anyway), Probe an einem eigenen Clip nur so weit, wie die 30 Sekunden reichen, Kauf-Link in der Beschreibung auf die Gumroad-Seite. Keine Aufrufzahl als Ist.
 
-Wer: Paul. Messzahl: 1 Video-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Video-URL (**Ziel**).
 
 ### Woche 4 — Ein Verzeichniseintrag
 
-Live-Ergebnis: eine öffentliche Eintrags-URL in einem Software-Verzeichnis, das Paul an diesem Tag auswählt.
+Live-Ergebnis: eine öffentliche Eintrags-URL in einem Software-Verzeichnis, das der Bot an diesem Tag auswählt.
 
-Text nur aus AUFTRAG 2, der vor dem Eintrag im Repo liegen soll. Vor dem Anlegen prüft Paul den Namen im gewählten Verzeichnis. Diese Datei belegt weder einen vorhandenen Eintrag noch eine Lücke.
+Text nur aus AUFTRAG 2, der vor dem Eintrag im Repo liegen soll. Vor dem Anlegen prüft der Bot den Namen im gewählten Verzeichnis. Diese Datei belegt weder einen vorhandenen Eintrag noch eine Lücke.
 
-Wer: Paul. Messzahl: 1 Eintrags-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Eintrags-URL (**Ziel**).
 
 ### Woche 5 — Eine Forenantwort zu zwei Sprechern
 
@@ -129,7 +165,7 @@ Live-Ergebnis: eine öffentliche Antwort-URL, anderer Faden als Woche 2.
 
 Problembeleg: https://www.reddit.com/r/premiere/comments/1kassjr/stylized_captions_per_speaker/ — die Frage ist, wie automatische Untertitel je nach Sprecher anders aussehen. Die Antwort beschreibt den heutigen Stand (ein Look für das Video, Korrektur vor dem Speichern). Sie verspricht die Zwei-Farben-Funktion nicht als fertig. Woche 10 zeigt nur die SRT-Funktion. Die Zwei-Farben-Funktion bleibt Vorschlag, bis eine Release-Notiz sie nennt und die ZIP sie enthält.
 
-Wer: Paul. Messzahl: 1 Antwort-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Antwort-URL (**Ziel**).
 
 ### Woche 6 — Microsoft Store
 
@@ -139,21 +175,21 @@ Paul reicht die vorhandene Windows-App ein. Der SmartScreen-Satz bleibt der aus 
 
 Ist die Produktseite am Ende der Woche noch nicht öffentlich, ist das Live-Ergebnis dieser Woche die URL der Einreichungsbestätigung, die Paul öffnen kann. Die öffentliche Produkt-URL löst sie ab, sobald sie da ist. Es gibt kein zweites Thema in dieser Woche.
 
-Wer: Paul. Messzahl: 1 URL (**Ziel**).
+Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**).
 
 ### Woche 7 — Eine Creator-Community
 
-Live-Ergebnis: eine öffentliche Antwort-URL in `r/TikTokAutomations` oder `r/SocialMediaMarketing`. Die Fäden stehen im Abschnitt Funktionen: https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/ und https://www.reddit.com/r/SocialMediaMarketing/comments/1tctz6v/how_do_you_edit_tiktok_videos_more_professionally/. Paul antwortet auf eine konkrete Untertitel-Frage. Dieselbe Antwort geht nicht am selben Tag in beide Communities.
+Live-Ergebnis: eine öffentliche Antwort-URL in `r/TikTokAutomations` oder `r/SocialMediaMarketing`. Die Fäden stehen im Abschnitt Funktionen: https://www.reddit.com/r/TikTokAutomations/comments/1sgy0w4/how_do_you_keep_automated_captions_inside_the/ und https://www.reddit.com/r/SocialMediaMarketing/comments/1tctz6v/how_do_you_edit_tiktok_videos_more_professionally/. Die Antwort beantwortet eine konkrete Untertitel-Frage. Dieselbe Antwort geht nicht am selben Tag in beide Communities.
 
-Wer: Paul. Messzahl: 1 Beitrags-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Beitrags-URL (**Ziel**).
 
 ### Woche 8 — Die Foren-Seite ist live
 
 Live-Ergebnis: `https://wordcaps.onkeljaulana.com/go/forum.html` antwortet öffentlich.
 
-Das ist AUFTRAG 1. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152 (Squash `6b35f818`). `go/forum.html` liegt auf main und steht nicht in `sitemap.xml`. Ab dann klebt Paul diese URL in spätere Antworten statt eines langen Textes.
+Das ist AUFTRAG 1. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152 (Squash `6b35f818`). `go/forum.html` liegt auf main und steht nicht in `sitemap.xml`. Ab dann klebt der Antworttext diese URL in spätere Antworten statt eines langen Textes.
 
-Wer: Paul mergt. Messzahl: 1 URL (**Ziel**).
+Wer: Verteiler mergt bei Prüfer-Note ≥ 9, Paul nicht nötig. Messzahl: 1 URL (**Ziel**).
 
 ### Woche 9 — Ein deutsches YouTube-Video
 
@@ -161,7 +197,7 @@ Live-Ergebnis: eine öffentliche Video-URL.
 
 Dieselbe Demo wie Woche 3, gesprochen auf Deutsch, Beschreibung verlinkt `https://wordcaps.onkeljaulana.com/de/` und die Gumroad-Seite. Die deutsche Startseite ist in `sitemap.xml` schon geführt. Keine neue Ratgeber-URL.
 
-Wer: Paul. Messzahl: 1 Video-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 Video-URL (**Ziel**).
 
 ### Woche 10 — Eine Release-Notiz, nur zur SRT-Funktion
 
@@ -171,7 +207,7 @@ Die Notiz sagt: eine vorhandene SRT kann wortweise eingebrannt werden, und eine 
 
 Gibt es diese ZIP in der Woche nicht, ist das Live-Ergebnis eine weitere Forenantwort nach der Regel von Woche 2. Die Funktion bleibt dann Vorschlag.
 
-Wer: Paul. Messzahl: 1 URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
 
 ### Woche 11 — Der Dienst, oder eine Community-Antwort
 
@@ -179,15 +215,15 @@ Live-Ergebnis: eine öffentliche Angebots-URL, nur nachdem Paul die Preisfrage i
 
 Ersatz, wenn Preis oder Frist leer sind: eine Community-Antwort nach der Regel von Woche 7. Der Entwurf aus AUFTRAG 3 bleibt unverlinkt.
 
-Wer: Paul. Messzahl: 1 URL (**Ziel**). Käufe des Dienstes sind ein eigenes Ziel (1 Auftrag), nicht der App-Kauf.
+Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**). Käufe des Dienstes sind ein eigenes Ziel (1 Auftrag), nicht der App-Kauf.
 
 ### Woche 12 — Nachfassen und den Kauf zählen
 
-Live-Ergebnis: eine öffentliche Nachfass-URL unter dem eigenen Beitrag aus Woche 1 bis 7, unter dem Paul die meisten Antworten sieht. Er zählt die Antworten an diesem Tag selbst. Eine gespeicherte Antwortzahl aus der Zeit davor ist nicht belegt.
+Live-Ergebnis: eine öffentliche Nachfass-URL unter dem eigenen Beitrag aus Woche 1 bis 7, unter dem die meisten Antworten stehen. Die Antworten zählt der Bot an diesem Tag und schreibt sie in `MESSUNG.md`. Eine gespeicherte Antwortzahl aus der Zeit davor ist nicht belegt.
 
-Am selben Tag prüft Paul die Gumroad-Seite des Produkts `ofhrrc`. Messzahl des Plans: Käufe (**Ziel** 1, **belegt** vorher 0). Zweite Messzahl: Besucher dieser Woche (**Ziel** 10, siehe Register). Beide Zahlen schreibt Paul neben die Woche, auch wenn sie darunter liegen. Diese Datei trägt sie nicht im Voraus ein.
+Am selben Tag liest der Bot die Gumroad-Seite des Produkts `ofhrrc` (Dashboard-Zahl nur mit Pauls Export, sonst „Quelle fehlt“). Messzahl des Plans: Käufe (**Ziel** 1, **belegt** vorher 0). Zweite Messzahl: Besucher dieser Woche (**Ziel** 40 statt der alten 10, siehe Pflichtrahmen b). Beide Zahlen stehen in `MESSUNG.md`, auch wenn sie darunter liegen. Diese Datei trägt sie nicht im Voraus ein.
 
-Wer: Paul. Das Live-Ergebnis bleibt die eine Nachfass-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Das Live-Ergebnis bleibt die eine Nachfass-URL (**Ziel**).
 
 ## Drei Funktionen, die ein echtes Problem treffen
 
@@ -236,7 +272,7 @@ Quelle der Idee: `AUFTRAG.md`, Abschnitt „Zwei Wege“, die Alternative, die d
 Vorschlag, den Paul erst live stellt, wenn er die zwei Leerstellen gefüllt hat:
 
 - Ein Video, passend zu `first-start.html` („one video at a time“). Sprache Deutsch oder Englisch, die geprüften Sprachen aus der README.
-- Paul macht es auf seinem PC mit WordCaps 2. Er schickt ein MP4 mit eingebrannten Untertiteln und die SRT zurück.
+- Der PC-Bot macht es mit WordCaps 2 (Paul nur bei Preis und Frist). Er schickt ein MP4 mit eingebrannten Untertiteln und die SRT zurück.
 - Die Datei geht an Paul. Das ist ein anderer Vorgang als die App: die App lädt das Video nicht hoch (`README.md`). Der Dienst muss diesen Satz auf der Seite tragen, sonst verspricht er „kein Upload“ für einen Weg, der eine Datei braucht. Paul schickt die Datei nicht an einen anderen Untertitel-Dienst.
 - Preis: Frage an Paul, hier leer. Kein Betrag in dieser Datei.
 - Frist: Frage an Paul, hier leer.
@@ -251,27 +287,27 @@ Keine neuen Ratgeber, keine Sitemap-Pflege, keine Search-Console-Zielzahl. Pro K
 
 ### Reddit- und Forenantworten
 
-Was: eine Antwort auf eine konkrete Frage, mit der Trial-ZIP, `first-start.html` und dem Satz zum Preis 16,49 US-Dollar einmal. Die Foren-Seite aus Woche 8 ersetzt den Langtext, sobald sie live ist. Wer: Paul. Zahl: Antwort-URLs, **Ziel** 1 pro Woche, die das vorsieht. Ein Ist dieser URLs ist nicht belegt.
+Was: eine Antwort auf eine konkrete Frage, mit der Trial-ZIP, `first-start.html` und dem Satz zum Preis 16,49 US-Dollar einmal. Die Foren-Seite aus Woche 8 ersetzt den Langtext, sobald sie live ist. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Zahl: Antwort-URLs, **Ziel** 1 pro Woche, die das vorsieht. Ein Ist dieser URLs ist nicht belegt.
 
 ### Product Hunt
 
-Was: ein Eintrag. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150. Im Code-Fenster ist der Link `https://wordcaps.onkeljaulana.com/en/?r=ph`, weil `en/index.html` auf main `phpromo` enthält. Nach dem Test-Ende derselbe `/en/`-Link ohne PH20: `quelle` trägt den Ort `ph` in den Gumroad-Parameter `referrer`. Wer: Paul. Zahl: 1 Eintrags-URL (**Ziel**). Ein vorhandener Eintrag ist in den gelesenen Quellen nicht belegt.
+Was: ein Eintrag. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/150. Im Code-Fenster ist der Link `https://wordcaps.onkeljaulana.com/en/?r=ph`, weil `en/index.html` auf main `phpromo` enthält. Nach dem Test-Ende derselbe `/en/`-Link ohne PH20: `quelle` trägt den Ort `ph` in den Gumroad-Parameter `referrer`. Wer: Paul (Woche 1, Fallback im Pflichtrahmen e). Zahl: 1 Eintrags-URL (**Ziel**). Ein vorhandener Eintrag ist in den gelesenen Quellen nicht belegt.
 
 ### Microsoft Store
 
-Was: die bestehende Windows-App einreichen, Store-Text mit dem SmartScreen-Satz aus `first-start.html`. Wer: Paul. Zahl: 1 öffentliche Produkt-URL (**Ziel**). Eine Store-URL ist nicht belegt.
+Was: die bestehende Windows-App einreichen, Store-Text mit dem SmartScreen-Satz aus `first-start.html`. Wer: Paul (Woche 6, Fallback im Pflichtrahmen e). Zahl: 1 öffentliche Produkt-URL (**Ziel**). Eine Store-URL ist nicht belegt.
 
 ### YouTube-Tutorials
 
-Was: ein englisches und ein deutsches Video, Ablauf wie Woche 3 und Woche 9, Kauf-Link in der Beschreibung. Wer: Paul. Zahl: Video-URLs, **Ziel** 1 je Video-Woche. Aufrufe sind kein Ist und kein Ziel, weil keine Zahl belegt ist.
+Was: ein englisches und ein deutsches Video, Ablauf wie Woche 3 und Woche 9, Kauf-Link in der Beschreibung. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Zahl: Video-URLs, **Ziel** 1 je Video-Woche. Aufrufe sind kein Ist und kein Ziel, weil keine Zahl belegt ist.
 
 ### Creator-Communities
 
-Was: dieselbe Antwortregel wie in Foren, ein Ort pro Woche, nur auf eine vorliegende Frage. Wer: Paul. Zahl: 1 Beitrags-URL je solcher Woche (**Ziel**).
+Was: dieselbe Antwortregel wie in Foren, ein Ort pro Woche, nur auf eine vorliegende Frage. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Zahl: 1 Beitrags-URL je solcher Woche (**Ziel**).
 
 ### Verzeichnisse
 
-Was: ein Eintrag mit dem Text aus AUFTRAG 2, Website-Link auf `https://wordcaps.onkeljaulana.com/en/`. [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/157 (Squash `616fecc`). `go/verzeichnis.txt` liegt auf main. Den Eintrag selbst stellt Paul ein. Wer: Paul. Zahl: 1 Eintrags-URL (**Ziel**).
+Was: ein Eintrag mit dem Text aus AUFTRAG 2, Website-Link auf `https://wordcaps.onkeljaulana.com/en/`. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Zahl: 1 Eintrags-URL (**Ziel**).
 
 ## Grenzen
 
@@ -281,6 +317,29 @@ Was: ein Eintrag mit dem Text aus AUFTRAG 2, Website-Link auf `https://wordcaps.
 - Kein Testimonial, kein Rabatt außer dem bereits im Repo liegenden PH20 im genannten Zeitfenster, kein Konkurrenzpreis.
 - Die offenen PRs bleiben unangetastet.
 
+## AUFTRAG 0
+
+Auftrag, keine Umsetzung in dieser Datei. Er kommt vor Woche 1.
+
+### Ziel
+
+Eine Besucherzahl pro Woche, die jemand ablesen kann, und die Gumroad-Klicks je Quelle. Der Wortlaut des TikTokAutomations-Threads steht wörtlich im Plan.
+
+### Quelle / Dateien
+
+- Herkunft der „10 Besucher“ und der „982 Läufe“: Quelle fehlt – erster Auftrag: belegen (wo wird gezählt, welcher Zeitraum).
+- Cloudflare-Konto der Domain onkeljaulana.com (Web-Analyse für `wordcaps.onkeljaulana.com`): Zugang bleibt bei Paul, kein Agent liest Zugangsdaten.
+- Neu: `MESSUNG.md` (eine Zeile pro Montag: Besucher, Gumroad-Klicks nach `utm_source`/`referrer`, Käufe).
+- Datenschutz-Seite der WordCaps-Site: Inhalt hier nicht gelesen. Ist eine cookielose Zählung dort nicht genannt, ein Satz ergänzen (Wortlaut vorher lesen lassen).
+
+### Grenze
+
+Keine Cookies, keine Profile, keine IP-Liste. Kein Merge ohne Prüfer-Note ≥ 9. Kein Posten.
+
+### Erfolg an einer Zahl
+
+**Ziel:** 1 Wochenwert Besucher in `MESSUNG.md` (auch 0), 1 Gumroad-Klickzahl je Quelle, und der wörtliche Satz aus dem TikTokAutomations-Thread im Plan.
+
 ## AUFTRAG 1
 
 [x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/152
@@ -289,7 +348,7 @@ Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien u
 
 ### Ziel
 
-Eine englische Seite, die Paul in Forenantworten verlinkt. Sie wiederholt nur Sätze, die schon auf der Startseite und auf `first-start.html` stehen, plus Kauf und Probe.
+Eine englische Seite, die Forenantworten verlinken. Sie wiederholt nur Sätze, die schon auf der Startseite und auf `first-start.html` stehen, plus Kauf und Probe.
 
 ### Quelle / Dateien
 
@@ -328,13 +387,11 @@ Nur `go/forum.html` und `tests/go-forum.test.mjs`. Kein PH20, kein zweiter Preis
 
 ## AUFTRAG 2
 
-[x] erledigt https://github.com/PaulVolk-Mac/wordcaps/pull/157
-
 Auftrag, keine Umsetzung in dieser Datei. Der Bau ändert nur die zwei Dateien unten.
 
 ### Ziel
 
-Ein fester Verzeichnistext, den Paul in Woche 4 unverändert einfügt. Er enthält nur belegte Sätze und den einen Preis.
+Ein fester Verzeichnistext, den der Bot in Woche 4 unverändert einfügt. Er enthält nur belegte Sätze und den einen Preis.
 
 ### Quelle / Dateien
 
