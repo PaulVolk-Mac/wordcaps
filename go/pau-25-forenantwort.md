@@ -1,6 +1,6 @@
 # PAU-25 Forenantwort zum SRT-Problem, Woche 2
 
-Paul postet den Text selbst. Hier wurde nichts in ein Forum oder auf Reddit geschrieben, kein Konto benutzt und keine Nachricht verschickt. Eine Antwort-URL gibt es noch nicht. Sie kommt als Kommentar auf das Ticket, nachdem Paul gepostet hat. Frist: 23.12.2026. Kein Werbefaden, keine Bewertung, kein Rabattcode.
+Paul postet den Text selbst. Hier wurde nichts in ein Forum oder auf Reddit geschrieben, kein Konto benutzt und keine Nachricht verschickt. Eine Antwort-URL gibt es noch nicht. Sie kommt als Kommentar auf das Ticket, nachdem Paul gepostet hat. Kein Werbefaden, keine Bewertung, kein Rabattcode.
 
 ## Copy-Paste
 

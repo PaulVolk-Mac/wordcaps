@@ -23,6 +23,8 @@ test('forum reply names the price, the 30-second trial and no watermark', () => 
 
 test('the note lists one to three threads and says nothing was posted', () => {
   assert.match(text, /nichts in ein Forum oder auf Reddit geschrieben/);
+  assert.equal(text.includes('23.12.2026'), false);
+  assert.equal(text.includes('2026-12-23'), false);
   const candidates = text.slice(text.indexOf('## Faden-Kandidaten'));
   const urls = [...candidates.matchAll(/https:\/\/www\.reddit\.com\/r\/[^\s)]+/g)].map((m) => m[0]);
   assert.equal(urls.length, 3);
