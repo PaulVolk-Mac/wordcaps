@@ -35,7 +35,7 @@ Rechnung aus dem 10.12.2026: plus 30 Tage ist der 09.01.2027, plus 90 Tage ist d
 | 9 YouTube DE | nein | wie Woche 3, Einbettung auf `de/index.html`. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/de/`. |
 | 10 Release-Notiz | nein | Seite durch den Bot, sobald die ZIP die Funktion enthält. Fehlt die ZIP und die Abbruchregel hat nicht gegriffen: eine Forenantwort nach Woche 2. Hat sie gegriffen: `https://wordcaps.onkeljaulana.com/go/forum.html`, keine neue Antwort. |
 | 11 Dienst oder Community | ja | Preis und Frist bleiben im MVP leer. Ohne Betrag und ohne Frist gibt es keine Angebots-URL. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/go/forum.html`. Ein Community-Text für Woche 7 liegt nicht im Baum. |
-| 12 Nachfassen und Zählen | nein | Zählung steht in `MESSUNG.md` (Bot, Gumroad-Dashboard-Zahl nur mit Pauls Export, sonst „Quelle fehlt“). |
+| 12 Nachfassen und Zählen | nein | Die eine URL ist die Nachfass-URL unter dem eigenen Beitrag aus Woche 1 bis 7, wenn die Abbruchregel nicht gegriffen hat und der Beitrag steht. Sonst ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html`. Die Zählung steht in `MESSUNG.md` und ist nicht die zweite URL. |
 
 Ersatz-Ergebnis heißt: eine öffentliche URL unter `https://wordcaps.onkeljaulana.com/`. Ein Pfad im Repo ist nicht dieses Ergebnis. Ein Beitrag auf fremdem Kanal zählt nur, wenn die URL daneben steht. Das deutsche Video ist nur die URL von Woche 9, nicht die von Woche 6.
 
@@ -232,11 +232,11 @@ Wer: Paul (Fallback im Pflichtrahmen e). Messzahl: 1 URL (**Ziel**). Käufe des 
 
 ### Woche 12 — Nachfassen und den Kauf zählen
 
-Live-Ergebnis: eine öffentliche Nachfass-URL unter dem eigenen Beitrag aus Woche 1 bis 7, unter dem die meisten Antworten stehen. Die Antworten zählt der Bot an diesem Tag und schreibt sie in `MESSUNG.md`. Eine gespeicherte Antwortzahl aus der Zeit davor ist nicht belegt.
+Live-Ergebnis: eine öffentliche Nachfass-URL unter dem eigenen Beitrag aus Woche 1 bis 7, unter dem die meisten Antworten stehen. Hat die Abbruchregel am 11.01.2027 gegriffen, oder fehlt dieser Beitrag, ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html` und es kommt keine neue Antwort. Die Antworten zählt der Bot an diesem Tag und schreibt sie in `MESSUNG.md`. Diese Zählung ist nicht eine zweite URL. Eine gespeicherte Antwortzahl aus der Zeit davor ist nicht belegt.
 
 Am selben Tag liest der Bot die Gumroad-Seite des Produkts `ofhrrc` (Dashboard-Zahl nur mit Pauls Export, sonst „Quelle fehlt“). Messzahl des Plans: Käufe (**Ziel** 1, **belegt** vorher 0). Die Woche 12 selbst ist der 26.02.–04.03.2027. Das Ziel 40 Besucher pro Woche gilt nicht für diese sieben Tage, sondern für die Woche 08.03.–14.03.2027, gelesen in der Montagszeile vom 15.03.2027 (Pflichtrahmen b). Beide Zahlen stehen in `MESSUNG.md`, auch wenn sie darunter liegen. Diese Datei trägt sie nicht im Voraus ein.
 
-Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Das Live-Ergebnis bleibt die eine Nachfass-URL (**Ziel**).
+Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Das eine Ergebnis ist die Nachfass-URL, oder ohne sie `https://wordcaps.onkeljaulana.com/go/forum.html` (**Ziel**).
 
 ## Drei Funktionen, die ein echtes Problem treffen
 
