@@ -43,10 +43,14 @@ test('/en/ and /de/ switch languages and keep the same Gumroad product', () => {
 test('/en/ title and description are English and unique vs the German page', () => {
   const title = en.match(/<title>([^<]*)<\/title>/)[1];
   const metaDesc = en.match(/<meta name="description" content="([^"]*)"/)[1];
+  const h1 = en.match(/<h1>([\s\S]*?)<\/h1>/)[1].toLowerCase();
+  const lead = en.match(/<p class="lead">([\s\S]*?)<\/p>/)[1].toLowerCase();
   assert.ok(title.length >= 15 && title.length <= 70, title.length);
   assert.ok(metaDesc.length >= 70 && metaDesc.length <= 170, metaDesc.length);
   assert.ok(/[A-Za-z]/.test(title) && !/Untertitel|offline unter/.test(title));
   assert.ok(metaDesc.includes('Offline on Windows'));
+  assert.ok(`${h1}\n${lead}`.includes('word by word subtitles'), 'hreflang en hero');
+  assert.ok(!en.includes('above the word RIGHT'));
   assert.notEqual(title, de.match(/<title>([^<]*)<\/title>/)[1]);
   assert.notEqual(metaDesc, de.match(/<meta name="description" content="([^"]*)"/)[1]);
 });
