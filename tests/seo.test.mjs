@@ -166,3 +166,12 @@ test('index.html hero shows word by word subtitles and the buy button', () => {
   assert.match(html, /href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc/);
   assert.match(html, /Get WordCaps 2 – \$16\.49 once/);
 });
+
+test('tiktok guide shows the buy button before the long note', () => {
+  const html = readFileSync(path.join(ROOT, 'tiktok-auto-captions-on-pc.html'), 'utf8');
+  const h1 = html.indexOf('</h1>');
+  const early = html.slice(h1, h1 + 900);
+  assert.match(early, /Get WordCaps 2 – \$16\.49 once/);
+  assert.match(early, /href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc/);
+  assert.ok(early.includes('What TikTok says') && early.indexOf('Get WordCaps 2') < early.indexOf('What TikTok says'));
+});
