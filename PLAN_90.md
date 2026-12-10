@@ -28,7 +28,7 @@ Rechnung aus dem 10.12.2026: plus 30 Tage ist der 09.01.2027, plus 90 Tage ist d
 | 2 Forenantwort SRT | ja | Text liegt in `go/pau-25-forenantwort.md` (#161, Squash `6e12481`). Die Datei sagt: Paul postet, eine Antwort-URL ist nicht belegt. Ersatz-Ergebnis ohne diese URL: `https://wordcaps.onkeljaulana.com/go/forum.html`. |
 | 3 YouTube EN | nein | Skript, Bild und Ton rendert der PC-Bot. Die Seite im Baum ist `en/index.html`. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/en/`. |
 | 4 Verzeichnis | nein | Text ist `go/verzeichnis.txt` (#157, Squash `616fecc`). Einreichung per Formular mit `kontakt@excelbrief.de` (`impressum.html`) bei Verzeichnissen ohne Konto (welche: Quelle fehlt). Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/go/verzeichnis.txt`. |
-| 5 Forenantwort 2 Sprecher | nein | wie Woche 2, kein eigener Text im Baum. Der 11.01.2027 liegt mitten in der Woche (08.01.–14.01.). Steht bis dahin eine Antwort-URL aus dem 08.01.–10.01., ist sie das eine Ergebnis, und danach kommt keine weitere Antwort. Steht keine, ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html`. |
+| 5 Forenantwort 2 Sprecher | nein | wie Woche 2, kein eigener Text im Baum. Woche 5 läuft 08.01.–14.01.2027. Der 11.01. liegt mitten darin. Greift die Abbruchregel nicht, bleibt die eine URL die Antwort, auch erst am 11.01.–14.01. Greift sie und steht eine Antwort-URL aus dem 08.01.–10.01., bleibt sie das eine Ergebnis, und nach dem Montag kommt keine weitere Antwort. Greift sie und steht keine, ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html`. |
 | 6 Microsoft Store | ja | Einreichung braucht Paul als Konto-Inhaber. Ohne öffentliche Store-URL ist die eine URL `https://wordcaps.onkeljaulana.com/first-start.html`. Das deutsche Video bleibt Woche 9. Eine Einreichungsbestätigung zählt nicht. |
 | 7 Creator-Community | nein | kein eigener Text im Baum. Ersatz-Ergebnis: `https://wordcaps.onkeljaulana.com/go/forum.html`. |
 | 8 Foren-Seite | nein | `go/forum.html` ist auf main (#152). Ergebnis: die URL antwortet; Prüfung durch den Bot. |
@@ -178,7 +178,7 @@ Live-Ergebnis: eine öffentliche Antwort-URL, anderer Faden als Woche 2.
 
 Problembeleg: https://www.reddit.com/r/premiere/comments/1kassjr/stylized_captions_per_speaker/ — die Frage ist, wie automatische Untertitel je nach Sprecher anders aussehen. Die Antwort beschreibt den heutigen Stand (ein Look für das Video, Korrektur vor dem Speichern). Sie verspricht die Zwei-Farben-Funktion nicht als fertig. Woche 10 zeigt nur die SRT-Funktion. Die Zwei-Farben-Funktion bleibt Vorschlag, bis eine Release-Notiz sie nennt und die ZIP sie enthält.
 
-Der 11.01.2027 liegt mitten in dieser Woche (08.01.–14.01.2027), nicht an ihrem Ende. Eine Antwort vom 08.01. bis 10.01. kann schon stehen. Greift an dem Montag die Abbruchregel und diese URL steht, bleibt sie das eine Ergebnis; nach dem Montag kommt keine weitere Antwort. Steht sie nicht, postet die Woche keine Antwort, und die eine URL ist `https://wordcaps.onkeljaulana.com/go/forum.html`. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
+Der 11.01.2027 liegt mitten in dieser Woche (08.01.–14.01.2027), nicht an ihrem Ende. Eine Antwort vom 08.01. bis 10.01. kann schon stehen. Greift die Abbruchregel an dem Montag nicht, bleibt das eine Ergebnis die Antwort-URL, auch wenn sie erst am 11.01.–14.01. entsteht. Greift sie und die URL aus dem 08.01.–10.01. steht, bleibt diese URL das eine Ergebnis; nach dem Montag kommt keine weitere Antwort. Greift sie und diese URL steht nicht, postet die Woche keine Antwort, und die eine URL ist `https://wordcaps.onkeljaulana.com/go/forum.html`. Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
 
 ### Woche 6 — Microsoft Store
 
@@ -218,7 +218,7 @@ Live-Ergebnis: eine öffentliche URL der Release-Notiz auf `wordcaps.onkeljaulan
 
 Die Notiz sagt: eine vorhandene SRT kann wortweise eingebrannt werden, und eine Cue mit mehreren Wörtern ohne Wortzeiten ist eine Schätzung innerhalb der Cue, keine gehörte Wortgrenze. Die Versionsziffer ist die der ZIP, keine hier erfundene Nummer. Die zwei anderen Funktionen aus dem nächsten Abschnitt stehen in dieser Notiz nicht, solange sie nicht in derselben ZIP sind.
 
-Gibt es diese ZIP in der Woche nicht und die Abbruchregel hat nicht gegriffen, ist das eine Ergebnis eine weitere Forenantwort nach der Regel von Woche 2. Hat die Abbruchregel gegriffen, ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html`. Die Funktion bleibt dann Vorschlag.
+Fehlt die ZIP und die Abbruchregel hat nicht gegriffen, ist das eine Ergebnis eine Forenantwort nach Woche 2. Hat die Abbruchregel gegriffen, ist die eine URL `https://wordcaps.onkeljaulana.com/go/forum.html`, keine neue Antwort. Die Funktion bleibt dann Vorschlag.
 
 Wer: Bot/Verteiler, Weg ohne Paul im Pflichtrahmen (e). Messzahl: 1 URL (**Ziel**).
 
