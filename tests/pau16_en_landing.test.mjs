@@ -48,11 +48,14 @@ test('/en/ title and description are English and unique vs the German page', () 
   assert.ok(title.length >= 15 && title.length <= 70, title.length);
   assert.ok(metaDesc.length >= 70 && metaDesc.length <= 170, metaDesc.length);
   assert.ok(/[A-Za-z]/.test(title) && !/Untertitel|offline unter/.test(title));
-  assert.ok(metaDesc.includes('Offline on Windows'));
+  assert.ok(title.toLowerCase().includes('word by word subtitles'));
+  assert.ok(metaDesc.toLowerCase().includes('word by word subtitles'));
   assert.ok(`${h1}\n${lead}`.includes('word by word subtitles'), 'hreflang en hero');
   assert.ok(!en.includes('above the word RIGHT'));
   assert.notEqual(title, de.match(/<title>([^<]*)<\/title>/)[1]);
+  assert.notEqual(title, read('index.html').match(/<title>([^<]*)<\/title>/)[1]);
   assert.notEqual(metaDesc, de.match(/<meta name="description" content="([^"]*)"/)[1]);
+  assert.notEqual(metaDesc, read('index.html').match(/<meta name="description" content="([^"]*)"/)[1]);
 });
 
 test('/en/ relative assets exist and FAQ JSON-LD matches visible answers for schema items', () => {
