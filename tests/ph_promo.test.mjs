@@ -118,6 +118,8 @@ test('en/index.html kopiert Hinweis und phpromo unverändert von der Wurzel', ()
     block(en, /<script id="phpromo">[\s\S]*?<\/script>/),
     block(wurzel, /<script id="phpromo">[\s\S]*?<\/script>/),
   );
-  assert.ok(en.indexOf('<script id="quelle">') < en.indexOf('<script id="phpromo">'));
+  const quelleStart = en.indexOf('<script id="quelle">');
+  const nachQuelle = en.slice(en.indexOf('</script>', quelleStart) + '</script>'.length).trimStart();
+  assert.ok(nachQuelle.startsWith('<script id="phpromo">'), 'phpromo steht direkt nach dem Referrer-Skript');
   assert.equal(new URL(ersterKauf(en)).searchParams.get('utm_content'), 'en');
 });
