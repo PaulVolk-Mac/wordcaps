@@ -44,7 +44,7 @@
       "slug": "caption-designer",
       "status": "live",
       "name": "Caption Look Designer",
-      "desc": "Design your own caption look: GitHub font, a black bar or box, colors and size, then burn it onto a video in your browser. No upload.",
+      "desc": "Design your own caption look: system font, a black bar or box, colors and size, then burn it onto a video in your browser. No upload.",
       "tagline": "Design a caption look and burn it on a video.",
       "categories": ["video"],
       "keywords": ["caption", "look", "font", "github", "black bar", "burn", "tiktok", "shorts", "reels", "style"],
@@ -81,7 +81,7 @@
       "categories": ["fitness"],
       "keywords": ["interval", "workout", "gym", "training", "boxing", "rounds", "stopwatch", "emom", "tabata"],
       "icon": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M10 2h4\"/>",
-      "related": ["workout-plan-generator", "noise-machine", "slowed-reverb"]
+      "related": ["workout-plan-generator", "noise-machine", "pomodoro-noise"]
     },
     {
       "slug": "workout-plan-generator",
@@ -92,7 +92,7 @@
       "categories": ["fitness"],
       "keywords": ["training", "plan", "gym", "split", "push pull legs", "upper lower", "full body", "dumbbells", "bodyweight", "routine"],
       "icon": "<path d=\"M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12\"/>",
-      "related": ["hiit-timer", "noise-machine", "slowed-reverb"]
+      "related": ["hiit-timer", "protein-cost-calculator", "noise-machine"]
     },
     {
       "slug": "noise-machine",
@@ -103,7 +103,7 @@
       "categories": ["focus", "audio"],
       "keywords": ["sleep", "study", "concentration", "relax", "rain", "fan", "ocean", "pink noise", "ambient"],
       "icon": "<path d=\"M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10\"/>",
-      "related": ["hiit-timer", "slowed-reverb", "subtitle-converter"]
+      "related": ["pomodoro-noise", "hiit-timer", "slowed-reverb"]
     },
     {
       "slug": "slowed-reverb",
@@ -125,7 +125,7 @@
       "categories": ["focus", "audio"],
       "keywords": ["pomodoro", "focus", "study", "brown noise", "rain", "timer", "work", "break"],
       "icon": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l3 2M9 2h6\"/>",
-      "related": ["noise-machine", "hiit-timer", "protein-cost-calculator"]
+      "related": ["noise-machine", "hiit-timer", "slowed-reverb"]
     },
     {
       "slug": "protein-cost-calculator",
