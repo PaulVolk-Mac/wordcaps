@@ -41,6 +41,20 @@ Key facts:
 - [Auto captions for long videos and many files, offline](https://wordcaps.onkeljaulana.com/long-video-batch-auto-captions-offline.html): free batch paths – Whisper for-loop over a folder, Subtitle Edit 5.4 Audio to text Batch switch and burn-in batch list, FFmpeg batch burn-in, fixes for repeated lines, slow runs and drift; SRT track vs burned-in
 - [Auto captions for Instagram Reels](https://wordcaps.onkeljaulana.com/auto-captions-instagram-reels.html): Instagram's free Captions sticker (few looks, not in every language), Whisper + FFmpeg, editor apps and WordCaps Studio for burned-in word-by-word captions; the same MP4 works on Facebook Reels, TikTok and Shorts
 
+## Free browser tools
+Free, no sign-up, run in the browser. Overview: https://wordcaps.onkeljaulana.com/tools/
+- [Subtitle Converter](https://wordcaps.onkeljaulana.com/tools/subtitle-converter/): Convert SRT to VTT, VTT to SRT, ASS or TXT and shift timing – a free subtitle converter online that runs in your browser, no upload.
+- [SRT Word Splitter](https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/): Split an SRT into word-by-word subtitles – 1, 2 or 3 words per caption for Shorts, Reels and TikTok. A free SRT word splitter that runs in your browser, no upload.
+- [Caption Look Designer](https://wordcaps.onkeljaulana.com/tools/caption-designer/): Design your own caption look: system font, a black bar or box, colors and size, then burn it onto a video in your browser. No upload.
+- [TikTok / Reels / Shorts Safe Zone Checker](https://wordcaps.onkeljaulana.com/tools/safe-zone-checker/): Free TikTok safe zone checker and overlay templates: drop your image or video and see what the app UI will cover. No upload.
+- [HIIT & Tabata Timer](https://wordcaps.onkeljaulana.com/tools/hiit-timer/): Free HIIT timer online with sound: Tabata, EMOM, 45/15, 30/30 and boxing rounds – beeps, voice, screen stays awake.
+- [Workout Plan Generator](https://wordcaps.onkeljaulana.com/tools/workout-plan-generator/): Free workout plan generator: pick your goal, 2–6 days a week and your equipment and get a 4-week training plan with sets, reps, rest and progression. No sign-up.
+- [Brown & White Noise Machine](https://wordcaps.onkeljaulana.com/tools/noise-machine/): Brown noise generator and white noise machine online: brown, pink, white noise, rain, fan, ocean – sleep timer, black screen, no ads.
+- [Slowed + Reverb Maker](https://wordcaps.onkeljaulana.com/tools/slowed-reverb/): Slowed and reverb generator online: slow down your own song, add reverb and bass, hear it live, download a WAV. Nightcore maker too. No upload.
+- [Pomodoro Timer with Noise](https://wordcaps.onkeljaulana.com/tools/pomodoro-noise/): Free Pomodoro timer with built-in brown noise, white noise and rain sounds: 25/5, 50/10 or 90/20, soft chime, no ads, no sign-up.
+- [Protein Cost Calculator](https://wordcaps.onkeljaulana.com/tools/protein-cost-calculator/): Compare protein sources by price per 100 g protein: bars, shakes, powder and food – free, runs in your browser, no sign-up.
+- [Online Teleprompter](https://wordcaps.onkeljaulana.com/tools/teleprompter/): Free online teleprompter and script timer: paste your script, set speed and font size, mirror mode for a phone rig. No upload, no sign-up.
+
 ## Optional
 - [Buy WordCaps 2 on Gumroad](https://volkster45.gumroad.com/l/ofhrrc)
 - [Earlier version: WordCaps Studio on itch.io](https://jaulana.itch.io/wordcaps)

@@ -6,12 +6,12 @@
 
 var FONTS = {
   github: {
-    label: 'GitHub UI',
+    label: 'System font',
     css: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif',
     ass: 'Segoe UI'
   },
   mono: {
-    label: 'GitHub Mono',
+    label: 'Monospace',
     css: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
     ass: 'Consolas'
   },
