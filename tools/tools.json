@@ -148,6 +148,28 @@
       "keywords": ["teleprompter", "script", "prompter", "reading", "speed", "mirror", "video", "tiktok"],
       "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4M7 8h10M7 12h6\"/>",
       "related": ["subtitle-converter", "srt-word-splitter", "safe-zone-checker"]
+    },
+    {
+      "slug": "seamless-ambience-loops-preview",
+      "status": "live",
+      "name": "Seamless Ambience Loops – Audio Preview",
+      "desc": "Listen before you buy: a 71-second tour and a seam test for each of the 7 game background loops – night train, ship cabin, space station, rain hut. Free, no sign-up.",
+      "tagline": "Hear the 7 game background loops and their loop points.",
+      "categories": ["audio"],
+      "keywords": ["ambience", "ambient", "background", "loops", "seamless", "game audio", "sci-fi", "rain", "night train", "preview", "listen"],
+      "icon": "<path d=\"M3 10c2-4 4-4 6 0s4 4 6 0 4-4 6 0\"/><path d=\"M3 17h18\"/>",
+      "related": ["retro-8bit-sfx-preview", "noise-machine", "slowed-reverb"]
+    },
+    {
+      "slug": "retro-8bit-sfx-preview",
+      "status": "live",
+      "name": "Retro 8-Bit SFX – Audio Preview",
+      "desc": "Listen before you buy: 45 of the 121 retro 8-bit sound effects – coins, jumps, lasers, explosions, power-ups, UI blips and jingles. Free, no sign-up.",
+      "tagline": "Hear 45 chiptune sound effects from 9 folders.",
+      "categories": ["audio"],
+      "keywords": ["8-bit", "8 bit", "chiptune", "retro", "sfx", "sound effects", "game audio", "pixel", "arcade", "preview", "listen"],
+      "icon": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"3\"/><path d=\"M7 12h3M8.5 10.5v3M15 11h.01M17 13h.01\"/>",
+      "related": ["seamless-ambience-loops-preview", "slowed-reverb", "noise-machine"]
     }
   ]
 }
