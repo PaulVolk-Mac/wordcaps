@@ -94,6 +94,19 @@ test('titles and descriptions are present, unique and a sane length', () => {
   assert.deepEqual(problems, []);
 });
 
+// 18.12.2026 (A-1043): Google cuts snippets at roughly 155-160 characters, so no sitemap page
+// may go over 160 visible characters (entities decoded, e.g. &amp; counts as one).
+const visible = (s) => [...s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')].length;
+test('meta descriptions stay at 160 visible characters or less', () => {
+  const long = [];
+  for (const [url, { html }] of pages) {
+    if (!html) continue;
+    const desc = pick(html, /<meta[^>]+name=["']description["'][^>]*content="([^"]*)"/i);
+    if (desc && visible(desc) > 160) long.push(`${url}: ${visible(desc)}`);
+  }
+  assert.deepEqual(long, []);
+});
+
 test(`every sitemap URL is reachable from the home page within ${MAX_DEPTH} clicks`, () => {
   const depth = new Map([[BASE, 0]]);
   const queue = [BASE];

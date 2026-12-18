@@ -37,7 +37,9 @@
       "guides": [
         { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
         { "file": "davinci-resolve-word-by-word-subtitles.html", "title": "Word-by-word subtitles in DaVinci Resolve" },
-        { "file": "premiere-pro-word-by-word-captions.html", "title": "Word-by-word captions in Premiere Pro" }
+        { "file": "premiere-pro-word-by-word-captions.html", "title": "Word-by-word captions in Premiere Pro" },
+        { "file": "tiktok-auto-captions-on-pc.html", "title": "TikTok auto captions on PC – free ways before upload" },
+        { "file": "first-start.html", "title": "WordCaps 2 first start: unzip, SmartScreen, export fixes" }
       ]
     },
     {
