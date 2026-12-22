@@ -12,21 +12,23 @@ const de = read('de/index.html');
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const alt = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
 
-test('/en/ is English, self-canonical, and shares the landing hreflang set', () => {
+test('/en/ is English, consolidates to / (canonical), and shares the landing hreflang set', () => {
   assert.ok(en.includes('<html lang="en">'));
-  assert.ok(en.includes(`<link rel="canonical" href="${BASE}en/">`));
-  const want = { en: BASE + 'en/', de: BASE + 'de/', es: BASE + 'es/', 'x-default': BASE + 'en/' };
+  // 16.12.: Google indexed `/` (crawl 12.12.), never `/en/`; all external links point to `/`.
+  // So `/` is the English canonical and `/en/` consolidates to it.
+  assert.ok(en.includes(`<link rel="canonical" href="${BASE}">`));
+  const want = { en: BASE, de: BASE + 'de/', es: BASE + 'es/', 'x-default': BASE };
   assert.deepEqual(alt(en), want);
   assert.deepEqual(alt(de), want);
   assert.deepEqual(alt(read('index.html')), want);
-  // `/` is not a second English index: it canonicalizes to `/en/`.
-  assert.ok(read('index.html').includes(`<link rel="canonical" href="${BASE}en/">`));
-  assert.ok(read('sitemap.xml').includes(`<loc>${BASE}en/</loc>`));
+  assert.ok(read('index.html').includes(`<link rel="canonical" href="${BASE}">`));
+  assert.ok(read('sitemap.xml').includes(`<loc>${BASE}</loc>`));
+  assert.ok(!read('sitemap.xml').includes(`<loc>${BASE}en/</loc>`), '/en/ is not canonical, keep it out of the sitemap');
 });
 
 test('/en/ and /de/ switch languages and keep the same Gumroad product', () => {
   assert.ok(en.includes('<a href="../de/" hreflang="de"'));
-  assert.ok(de.includes('<a href="../en/" hreflang="en"'));
+  assert.ok(de.includes('<a href="../" hreflang="en"'));
   const buys = [...en.matchAll(/href="(https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc[^"]*)"/g)]
     .map((m) => m[1].replaceAll('&amp;', '&'))
     .filter((u) => !u.includes('utm_content=studionote'));
