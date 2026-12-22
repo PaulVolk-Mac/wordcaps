@@ -144,6 +144,8 @@ textarea[readonly]#inp{opacity:.85}
 .cta p{margin:0;color:var(--mut);max-width:640px;font-size:14px}
 .cta a.btn{text-decoration:none;white-space:nowrap}
 .buy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.buy p{margin:0;flex:1 1 240px;font-size:14px;color:var(--mut)}.buy p b{color:var(--fg)}.buy a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}.buy a:hover{background:var(--soft,#ffffff0d)}
+.encrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:13px;color:var(--mut)}.encrow[hidden]{display:none}.encrow>span{flex:1 1 170px;min-width:0}.encrow b{color:var(--fg);font-weight:600}
+.encrow select{font:inherit;font-size:13px;color:var(--fg);background:var(--soft,#ffffff0d);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;max-width:100%;min-width:0}.encrow select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .info{display:grid;gap:10px}
 @media(max-width:560px){h1{font-size:14px}.badge span{display:none}.badge{padding:7px}.card{padding:18px}
 .tiles{grid-template-columns:repeat(6,1fr)}.tile{grid-column:span 2}.tile:nth-child(n+4){grid-column:span 3}textarea{min-height:170px}.acts .btn{flex:1 1 auto}}
@@ -258,6 +260,7 @@ small,.tag,.tile span{font-size:12px!important}
     <span><b id="fname">Drop a subtitle file here or click to choose</b><small>.srt · .vtt · .ass – or paste the text below</small></span>
     <input type="file" id="file" accept=".srt,.vtt,.ass,.ssa,.txt">
   </label>
+  <div class="encrow" id="encrow" hidden><span id="enctx" role="status"></span><select id="enc" aria-label="Encoding of the file"></select></div>
   <textarea id="inp" spellcheck="false" aria-label="Subtitles to split" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here"></textarea>
   <div id="stats">Reads SRT, WebVTT and ASS/SSA. Nothing is uploaded.</div>
 </section>
@@ -317,6 +320,7 @@ small,.tag,.tile span{font-size:12px!important}
 </nav>
 <!-- related-tools:end -->
 <footer>Free tool by the maker of <a href="../../">WordCaps 2</a>. More free tools: <a href="../subtitle-converter/">Subtitle converter</a> · <a href="../safe-zone-checker/">Safe zone checker</a> · <a href="../">all tools</a>. Not affiliated with TikTok, YouTube, CapCut, Blackmagic Design or Adobe. · <a href="../../impressum.html">Legal notice (Impressum)</a></footer>
+<script src="../subtitle-encoding.js"></script>
 <script>
 "use strict";
 function t2ms(s){s=s.trim().replace(',', '.');const p=s.split(':');let h=0,m=0,sec=0;
@@ -408,7 +412,7 @@ function splitSrt(src,fmt,o){const cues=parse(src),out=splitCues(cues,o);let wor
 if(typeof document!=='undefined'&&document.body){
 const $=id=>document.getElementById(id);
 const DROP='Drop a subtitle file here or click to choose',IDLE='Reads SRT, WebVTT and ASS/SSA. Nothing is uploaded.';
-let n=1,mode='len',fmt='srt',upper=false,nopunct=false,name='subtitles',tmr=0;
+let n=1,mode='len',fmt='srt',upper=false,nopunct=false,name='subtitles',tmr=0,raw=null;
 try{const s=JSON.parse(localStorage.getItem('wordsplit1')||'null');
   if(s){if([1,2,3].includes(s.n))n=s.n;if(s.mode==='even')mode='even';if(['srt','vtt','ass'].includes(s.fmt))fmt=s.fmt;upper=s.upper===true;nopunct=s.nopunct===true;}}catch(e){}
 function keep(){try{localStorage.setItem('wordsplit1',JSON.stringify({n,mode,fmt,upper,nopunct}))}catch(e){}}
@@ -430,13 +434,18 @@ function run(){
 }
 function later(){clearTimeout(tmr);tmr=setTimeout(run,150)}
 function readFiles(list){const f=[...(list||[])][0];if(!f)return;
-  f.text().then(text=>{name=f.name.replace(/\.[^.]+$/,'')||'subtitles';$('fname').textContent=f.name;$('inp').value=text;run()},()=>msg('Could not read the file.','bad'))}
+  f.arrayBuffer().then(b=>{raw=new Uint8Array(b);$('enc').value='';name=f.name.replace(/\.[^.]+$/,'')||'subtitles';$('fname').textContent=f.name;const r=decodeSub(raw);encRow(r,r.enc==='utf-8'&&!r.broken);$('inp').value=r.text;run()},()=>msg('Could not read the file.','bad'))}
+// Older files are not UTF-8. Say how the file was read and let people change it; clean UTF-8 files never show this row.
+SUB_CHOICES.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=v?encName(v):l;$('enc').appendChild(o)});
+function encRow(r,hide){$('encrow').hidden=!r||hide;if(!r)return;$('enc').hidden=/^utf-16/.test(r.enc);$('enctx').textContent=r.sure?'Read as ':'Probably ';
+  const b=document.createElement('b');b.textContent=encName(r.enc);$('enctx').append(b,r.sure?'':'. Wrong letters? Pick another one.')}
+$('enc').onchange=()=>{if(!raw)return;const r=decodeSub(raw,$('enc').value);encRow(r);$('inp').value=r.text;run()};
 function save(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('file').onchange=e=>readFiles(e.target.files);
 ['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'||!e.relatedTarget)$('drop').classList.remove('over')}));
 document.addEventListener('drop',e=>{if(e.dataTransfer)readFiles(e.dataTransfer.files)});
-$('inp').addEventListener('input',later);
+$('inp').addEventListener('input',()=>{raw=null;encRow();later()});
 [...$('sizes').children].forEach(b=>b.onclick=()=>{n=+b.dataset.n;keep();run()});
 [...$('modes').children].forEach(b=>b.onclick=()=>{mode=b.dataset.m;keep();run()});
 [...$('fmts').children].forEach(b=>b.onclick=()=>{fmt=b.dataset.f;keep();run()});
@@ -444,7 +453,7 @@ $('up').onclick=()=>{upper=!upper;keep();run()};$('np').onclick=()=>{nopunct=!no
 $('dl').onclick=()=>{clearTimeout(tmr);run();if(!$('out').value)return;const fn=name+'_words.'+fmt;
   save(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}),fn);msg('Saved as '+fn,'ok')};
 $('cp').onclick=()=>{if($('out').value&&navigator.clipboard)navigator.clipboard.writeText($('out').value).then(()=>msg('Copied to clipboard.','ok'),()=>msg('Copy blocked by the browser – select the text and press Ctrl+C.','bad'))};
-$('clr').onclick=()=>{$('inp').value='';$('file').value='';name='subtitles';$('fname').textContent=DROP;run();$('inp').focus()};
+$('clr').onclick=()=>{$('inp').value='';$('file').value='';raw=null;encRow();name='subtitles';$('fname').textContent=DROP;run();$('inp').focus()};
 if(location.hash==='#demo'){$('inp').value='1\n00:00:01,000 --> 00:00:03,200\nOkay, so this is the bar everyone\nis talking about.\n\n2\n00:00:03,400 --> 00:00:05,900\n20 grams of protein, 190 calories.\n\n3\n00:00:06,100 --> 00:00:08,800\nLet’s see if it actually tastes good.\n';name='bar_review';$('fname').textContent='bar_review.srt'}
 run();
 }

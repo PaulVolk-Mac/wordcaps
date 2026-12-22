@@ -44,6 +44,7 @@ Key facts:
 ## Free browser tools
 Free, no sign-up, run in the browser. Overview: https://wordcaps.onkeljaulana.com/tools/
 - [Subtitle Converter](https://wordcaps.onkeljaulana.com/tools/subtitle-converter/): Convert SRT to VTT, VTT to SRT, ASS or TXT and shift timing – a free subtitle converter online that runs in your browser, no upload.
+- [SRT to UTF-8 Converter](https://wordcaps.onkeljaulana.com/tools/srt-to-utf-8/): Convert SRT files to UTF-8 when subtitles show up as question marks or wrong letters in Plex or Jellyfin. One file or a whole folder, in your browser, no upload.
 - [SRT Word Splitter](https://wordcaps.onkeljaulana.com/tools/srt-word-splitter/): Split an SRT into word-by-word subtitles – 1, 2 or 3 words per caption for Shorts, Reels and TikTok. A free SRT word splitter that runs in your browser, no upload.
 - [Caption Look Designer](https://wordcaps.onkeljaulana.com/tools/caption-designer/): Design your own caption look: system font, a black bar or box, colors and size, then burn it onto a video in your browser. No upload.
 - [TikTok / Reels / Shorts Safe Zone Checker](https://wordcaps.onkeljaulana.com/tools/safe-zone-checker/): Free TikTok safe zone checker and overlay templates: drop your image or video and see what the app UI will cover. No upload.
