@@ -190,7 +190,7 @@ select{font:inherit;font-size:13.5px;color:var(--fg);background:var(--panel);bor
 #res .acts .btn{flex:1 1 auto}#sum{flex-basis:100%}#res .acts{position:static}}
 </style>
 <!-- faq-ld:start (generated from tools/tools.json by scripts/build-tools.mjs - do not edit by hand) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert an SRT file to UTF-8?","acceptedAnswer":{"@type":"Answer","text":"Drop the file on this page. You see which encoding it was read with and two lines of its text. If they read correctly, press Download. One file comes back as a subtitle file with the same name, several files come back as one ZIP."}},{"@type":"Question","name":"What changes in my files?","acceptedAnswer":{"@type":"Answer","text":"Only the encoding. Times, numbers, line breaks, formatting tags and file names stay the same. Files that are UTF-8 already go into the ZIP byte for byte as they were."}},{"@type":"Question","name":"Are my folders kept?","acceptedAnswer":{"@type":"Answer","text":"Yes. The ZIP has the same subfolders and names, so ten files called English.srt stay ten files called English.srt. Unpack it over a copy of your library first and check a few files."}},{"@type":"Question","name":"Which languages does it recognise?","acceptedAnswer":{"@type":"Answer","text":"Western and Central European languages, Greek, Russian and other Cyrillic languages, Turkish, the Baltic languages, Hebrew and Arabic. For Chinese, Japanese, Korean and Thai it only makes a suggestion and asks you to check. Short files with few special letters can be guessed wrong, which is why you see two lines of each."}},{"@type":"Question","name":"Should I add the BOM?","acceptedAnswer":{"@type":"Answer","text":"For Plex, leave it on. If another program shows odd characters before the first subtitle, switch it off and save again. Files that were UTF-8 already are not touched either way."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your browser reads and converts them on your own device. Once the page has loaded it works without internet."}},{"@type":"Question","name":"Can I also change the format or the timing?","acceptedAnswer":{"@type":"Answer","text":"Not here. The subtitle converter turns SRT into VTT, ASS or text and shifts the timing. It reads older encodings too."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert an SRT file to UTF-8?","acceptedAnswer":{"@type":"Answer","text":"Drop the file on this page. You see which encoding it was read with and two lines of its text. If they read correctly, press Download. One file comes back as a subtitle file with the same name, several files come back as one ZIP."}},{"@type":"Question","name":"What changes in my files?","acceptedAnswer":{"@type":"Answer","text":"Only the encoding. Times, numbers, line breaks, formatting tags and file names stay the same. Files that are UTF-8 already go into the ZIP byte for byte as they were."}},{"@type":"Question","name":"Are my folders kept?","acceptedAnswer":{"@type":"Answer","text":"Yes. The ZIP has the same subfolders and names, so ten files called English.srt stay ten files called English.srt. Unpack it over a copy of your library first and check a few files."}},{"@type":"Question","name":"Which languages does it recognise?","acceptedAnswer":{"@type":"Answer","text":"Western and Central European languages, Greek, Russian and other Cyrillic languages, Turkish, the Baltic languages, Hebrew and Arabic. For Chinese, Japanese, Korean and Thai it only makes a suggestion and asks you to check. Short files with few special letters can be guessed wrong, which is why you see two lines of each. The tables of old DOS and Mac programs, such as code page 850 or 852, are not in the list."}},{"@type":"Question","name":"Should I add the BOM?","acceptedAnswer":{"@type":"Answer","text":"For Plex, leave it on. If another program shows odd characters before the first subtitle, switch it off and save again. Files that were UTF-8 already are not touched either way."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your browser reads and converts them on your own device. Once the page has loaded it works without internet."}},{"@type":"Question","name":"Can I also change the format or the timing?","acceptedAnswer":{"@type":"Answer","text":"Not here. The subtitle converter turns SRT into VTT, ASS or text and shifts the timing. It reads older encodings too."}}]}</script>
 <!-- faq-ld:end -->
 </head>
 <body>
@@ -207,7 +207,7 @@ select{font:inherit;font-size:13.5px;color:var(--fg);background:var(--panel);bor
     <span><b id="fname">Drop files or folders here, or click to choose files</b><small>.srt · .vtt · .ass · .ssa · .sub · .txt</small></span>
     <input type="file" id="file" accept=".srt,.vtt,.ass,.ssa,.sub,.txt" multiple>
   </label>
-  <div class="pick"><button class="ghost" id="dirb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Choose a whole folder</b></button><input type="file" id="dir" webkitdirectory multiple hidden aria-label="Choose a folder"><span id="msg" role="status">Nothing is uploaded. Your original files stay as they are.</span></div>
+  <div class="pick"><button class="ghost" id="dirb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Choose a whole folder</b></button><input type="file" id="dir" webkitdirectory multiple hidden aria-label="Choose a folder"><span id="msg" role="status">Nothing is uploaded, even if your browser calls opening a folder an “upload”. Your original files stay as they are.</span></div>
   <div id="res" hidden>
     <div class="set">
       <label class="src"><span>Source encoding<small>for all files that are not UTF-8 yet</small></span><select id="all"></select></label>
@@ -238,7 +238,7 @@ select{font:inherit;font-size:13.5px;color:var(--fg);background:var(--panel);bor
 <details><summary>How do I convert an SRT file to UTF-8?</summary><p>Drop the file on this page. You see which encoding it was read with and two lines of its text. If they read correctly, press Download. One file comes back as a subtitle file with the same name, several files come back as one ZIP.</p></details>
 <details><summary>What changes in my files?</summary><p>Only the encoding. Times, numbers, line breaks, formatting tags and file names stay the same. Files that are UTF-8 already go into the ZIP byte for byte as they were.</p></details>
 <details><summary>Are my folders kept?</summary><p>Yes. The ZIP has the same subfolders and names, so ten files called English.srt stay ten files called English.srt. Unpack it over a copy of your library first and check a few files.</p></details>
-<details><summary>Which languages does it recognise?</summary><p>Western and Central European languages, Greek, Russian and other Cyrillic languages, Turkish, the Baltic languages, Hebrew and Arabic. For Chinese, Japanese, Korean and Thai it only makes a suggestion and asks you to check. Short files with few special letters can be guessed wrong, which is why you see two lines of each.</p></details>
+<details><summary>Which languages does it recognise?</summary><p>Western and Central European languages, Greek, Russian and other Cyrillic languages, Turkish, the Baltic languages, Hebrew and Arabic. For Chinese, Japanese, Korean and Thai it only makes a suggestion and asks you to check. Short files with few special letters can be guessed wrong, which is why you see two lines of each. The tables of old DOS and Mac programs, such as code page 850 or 852, are not in the list.</p></details>
 <details><summary>Should I add the BOM?</summary><p>For Plex, leave it on. If another program shows odd characters before the first subtitle, switch it off and save again. Files that were UTF-8 already are not touched either way.</p></details>
 <details><summary>Are my files uploaded?</summary><p>No. Your browser reads and converts them on your own device. Once the page has loaded it works without internet.</p></details>
 <details><summary>Can I also change the format or the timing?</summary><p>Not here. The <a href="../subtitle-converter/">subtitle converter</a> turns SRT into VTT, ASS or text and shifts the timing. It reads older encodings too.</p></details>
@@ -284,17 +284,20 @@ function zip(files,date){const te=new TextEncoder(),d=date||new Date();
 function safePath(p){return p.replace(/\\/g,'/').split('/').filter(x=>x&&x!=='.'&&x!=='..').join('/')||'subtitles.srt'}
 /** "a/English.srt" is taken -> "a/English (2).srt". Same name in another folder is no clash. */
 function freePath(p,taken){let q=p;for(let i=2;taken.has(q.toLowerCase());i++)q=p.replace(/(\.[^./]+)?$/,m=>' ('+i+')'+m);taken.add(q.toLowerCase());return q}
-/** Up to two spoken lines, those with special letters first, because they show whether the guess is right. */
-function previewLines(text){const all=[],ass=/^(Dialogue:|\[Script Info\])/m.test(text);
+/** Up to two spoken lines that show whether the guess is right: lines with rare signs first (s½ur, 100 ¤), then special letters.
+    One pass, because a file may have 100,000 lines. */
+function previewLines(text){const rare=[],special=[],plain=[],ass=/^(Dialogue:|\[Script Info\])/m.test(text);
   for(let l of text.split(/\r\n|\r|\n/)){
     if(ass){if(!/^Dialogue:/i.test(l))continue;l=l.split(',').slice(9).join(',')}
-    else if(/-->/.test(l)||/^\s*\d*\s*$/.test(l)||/^(WEBVTT|NOTE)\b/.test(l))continue;
-    l=l.replace(/<[^>]+>|\{[^}]*\}/g,'').replace(/\\[Nnh]/g,' ').trim();if(l)all.push(l)}
-  const special=all.filter(l=>/[^\x00-\x7f“”„‘’‚–—…«»♪♫\s]/.test(l));
-  return [...special,...all.filter(l=>!special.includes(l))].slice(0,2).map(l=>l.length>90?l.slice(0,89)+'…':l)}
+    else if(l.includes('-->')||/^\d*$/.test(l.trim())||/^(WEBVTT|NOTE)\b/.test(l))continue;
+    l=l.replace(/<[^>]+>|\{[^}]*\}/g,'').replace(/\\[Nnh]/g,' ').trim();if(!l)continue;
+    const to=/[¤¦¨¸¼½¾\x80-\x9f\ufffd]/.test(l)?rare:/[^\x00-\x7f“”„‘’‚–—…«»♪♫\s]/.test(l)?special:plain;
+    if(to.length<2)to.push(l);if(rare.length>1)break}
+  return [...rare,...special,...plain].slice(0,2).map(l=>l.length>90?l.slice(0,89)+'…':l)}
 /** What happens to one file. kind: ok = is UTF-8, conv = will be converted, skip = no text. */
 function readSub(path,bytes,force){
-  const r=decodeSub(bytes,force),clean=r.enc==='utf-8'&&!r.broken&&!force;
+  const r=decodeSub(bytes,force);let end=r.text.length;while(end&&r.text[end-1]==='\0')end--; // some programs fill the end with zeros
+  r.text=r.text.slice(0,end);const clean=r.enc==='utf-8'&&!r.broken&&!force;
   if(/\u0000/.test(r.text))return {path,bytes,kind:'skip',why:'not a text file',lines:[]};
   return {path,bytes,enc:r.enc,text:clean?'':r.text,broken:r.broken,force:force||'',kind:clean?'ok':'conv',
     doubt:!clean&&(!r.sure||r.broken>0),keep:!clean&&!force&&r.enc==='utf-8',lines:previewLines(r.text)}}
@@ -310,7 +313,7 @@ let files=[],shown=PAGE,busy=0;
 const plural=(n,w)=>n.toLocaleString('en')+' '+w+(n===1?'':'s');
 function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e}
 function options(sel,auto){SUB_CHOICES.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=v?encName(v):auto;sel.appendChild(o)})}
-options($('all'),'Detect automatically');
+options($('all'),'Detect automatically');const HELLO=$('msg').textContent;
 function msg(t,c){$('msg').textContent=t;$('msg').className=c||''}
 function row(f){
   const cut=f.path.lastIndexOf('/')+1,li=el('li',f.doubt?'doubt':f.kind);
@@ -337,8 +340,12 @@ function state(){
   if(skip.length)s.append(te(', '+skip.length+' left out'));
   if(doubt.length)s.append(te('. '),el('b','warn',plural(doubt.length,'file')+' to check first'));
   $('all').disabled=!conv.some(f=>!/^utf-16/.test(f.enc));
-  if(!conv.length&&n)s.replaceChildren(te(n===1?'This file is UTF-8 already. There is nothing to convert.':'All '+n+' files are UTF-8 already. There is nothing to convert.'))}
-async function add(list){ // [{file, path}]
+  if(!conv.length&&n){const bad=keep.filter(f=>f.broken);
+    if(!bad.length)s.replaceChildren(te(n===1?'This file is UTF-8 already. There is nothing to convert.':'All '+n+' files are UTF-8 already. There is nothing to convert.'));
+    else s.replaceChildren(te(n===1?'This file is UTF-8, but ':'All '+n+' files are UTF-8, but '),el('b','warn',n===1?plural(bad[0].broken,'character')+' in it '+(bad[0].broken===1?'is':'are')+' damaged':plural(bad.length,'file')+(bad.length===1?' has':' have')+' damaged characters'),te('. This page cannot repair them. Look for another copy of the subtitle.'))}}
+let queue=Promise.resolve(); // two drops in a row: one after the other, or both could take the same path in the ZIP
+function add(list){return queue=queue.then(()=>read(list)).catch(()=>msg('Could not read the files.','bad'))}
+async function read(list){ // [{file, path}]
   list=list.filter(x=>x.file);const found=list.filter(x=>EXT.test(x.path));
   if(!found.length){msg(list.length?'No subtitle files in there. This page reads .srt, .vtt, .ass, .ssa, .sub and .txt.':'Nothing to read.','bad');return}
   busy++;$('dl').disabled=true;const taken=new Set(files.map(f=>f.path.toLowerCase())),fresh=[];let last=performance.now(),i=0;
@@ -362,8 +369,8 @@ document.addEventListener('drop',async e=>{if(!e.dataTransfer)return;const out=[
   const ent=[...(e.dataTransfer.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
   if(ent.length){msg('Looking through the folder …');for(const x of ent)await walk(x,out)}else plain.forEach(file=>out.push({file,path:file.name}));add(out)});
 $('all').onchange=()=>{const v=$('all').value;files.forEach(f=>{if(f.kind==='conv'&&!f.keep&&!/^utf-16/.test(f.enc))Object.assign(f,readSub(f.path,f.bytes,v))});draw()};
-$('more').onclick=()=>{shown+=PAGE;draw()};
-$('clr').onclick=()=>{files=[];shown=PAGE;$('all').value='';draw();msg('Nothing is uploaded. Your original files stay as they are.');$('file').focus()};
+$('more').onclick=()=>{const at=shown;shown+=PAGE;draw();const li=$('list').children[at];if(li){li.tabIndex=-1;li.focus({preventScroll:true})}}; // keyboard goes on at the first new file
+$('clr').onclick=()=>{files=[];shown=PAGE;$('all').value='';draw();msg(HELLO);$('file').focus()};
 function save(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('dl').onclick=()=>{const bom=$('bom').checked,out=files.filter(f=>f.kind!=='skip').map(f=>({path:f.path,bytes:toUtf8(f,bom)}));if(!out.length)return;
   if(out.length>65000){msg('That is more than 65,000 files. Please do it in two parts.','bad');return}

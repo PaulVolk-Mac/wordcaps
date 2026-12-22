@@ -2,7 +2,7 @@
 
     python tests/e2e/test_srt_to_utf8.py [--channel chrome|msedge|chromium] [--shots <dir>]
 
-1. tools/subtitle-encoding.js in the browser: own sentences in 25 languages, each saved in its old encoding.
+1. tools/subtitle-encoding.js in the browser: own sentences in 27 languages, each saved in its old encoding.
 2. tools/srt-to-utf-8 at 1280 and 390 px: folder with 200 files, source for all and per file, BOM, ZIP, single file, drop
    (the dropped folder on a local port).
 3. tools/subtitle-converter and tools/srt-word-splitter: old files come out right, UTF-8 files show no extra row.
@@ -32,6 +32,14 @@ def t(name, cond, info: object = ""):
 SURE, ASK = True, False  # ASK: the page has to ask for a look
 LANG = {
     "en": ("cp1252", SURE, "We met at the café.\nI don’t think it’s a good idea…\n– What do you want from me?"),
+    "en-gbp": ("cp1252", SURE, "He owes me £20.\nI don’t think so…"),
+    "en-half": ("cp1252", SURE, "It’s 2½ miles from here.\nThat’s £5 a day.\nWhat do you want?"),
+    "fr-15": ("iso8859_15", SURE, "Ma sœur a le cœur brisé.\nÇa coûte 100 €.\nOù étais-tu hier soir ?"),
+    "es-15": ("iso8859_15", SURE, "¿Dónde está el niño?\nMe debes 100 €."),
+    "it-15": ("iso8859_15", SURE, "Perché non è venuto?\nSono 100 €."),
+    "fi-15": ("iso8859_15", SURE, "Missä sinä olet?\nKäytkö šakkia?\nSe maksaa 100 €."),
+    "et": ("cp1257", SURE, "Unustasin võtmed kööki.\nKas sa nägid punast autot?\nŠokolaad on siin."),
+    "sl": ("cp1250", SURE, "Ne vem, kje je moj brat.\nPolicija nas išče.\nKljuče sem pozabil v kuhinji."),
     "de": ("cp1252", SURE, "Warum hörst du mir nie zu?\nWir müssen los, der Zug fährt gleich."),
     "fr": ("cp1252", SURE, "Où étais-tu hier soir ?\nJe t’ai attendu près de la gare…\nÇa ne fait rien, viens là."),
     "es": ("cp1252", SURE, "¿Dónde está el niño?\nMañana salimos temprano.\nNo sé qué decirte."),
@@ -129,6 +137,14 @@ with sync_playwright() as p:
         r = pg.evaluate("a=>decodeSub(new Uint8Array(a))", list(srt(x).encode(e)))
         t(f"decode {k}", r["text"] == srt(x), (r["enc"], r["text"][30:60]))
         t(f"certain {k}", r["sure"] == sure, r)
+
+    # almost only numbers: right letters, but never certain
+    r = pg.evaluate("a=>decodeSub(new Uint8Array(a))", list(srt("1974\n100 €").encode("cp1252")))
+    t("numbers and one €", "100 €" in r["text"] and not r["sure"], r)
+    # 4 MB with 60,000 lines: a second or two, not twenty
+    ms = pg.evaluate("()=>{const l=[];for(let i=0;i<60000;i++)l.push(i+'\\n00:00:01,000 --> 00:00:02,000\\nO\\xf9 est la cl\\xe9 '+i+' ?\\n');const b=Uint8Array.from(l.join('\\n'),c=>c.charCodeAt(0)),t=performance.now();readSub('a.srt',b);return performance.now()-t}")
+    t("large file is quick", ms < 6000, ms)
+    print(f"60,000 lines: {ms:.0f} ms")
     pg.context.close()
 
     for w, h in ((1280, 900), (390, 844)):
@@ -156,7 +172,9 @@ with sync_playwright() as p:
         t(tag + " short file guessed wrong", "Ναι" not in short.inner_text(), short.inner_text())
         short.locator("select").select_option("windows-1253")
         t(tag + " short file fixed by hand", "Ναι." in short.inner_text() and "Read as Greek" in short.inner_text(), short.inner_text())
-        pg.click("#more")
+        pg.focus("#more")
+        pg.keyboard.press("Enter")
+        t(tag + " focus on the first new row", pg.evaluate("document.activeElement===document.querySelectorAll('#list > li')[100]"), pg.evaluate("document.activeElement.tagName"))
         t(tag + " all rows after one more click", rows.count() == 200 or pg.is_visible("#more"), rows.count())
         name, z = download(pg)
         t(tag + " zip name", name == "subtitles_utf-8.zip", name)
@@ -193,6 +211,23 @@ with sync_playwright() as p:
         pg.set_input_files("#file", str(lib / "Lupin" / "English.srt"))
         pg.wait_for_selector("#list > li")
         t(tag + " one good file: nothing to do", pg.is_disabled("#dl") and "UTF-8 already" in pg.inner_text("#sum"), pg.inner_text("#sum"))
+        pg.click("#clr")
+        # a damaged UTF-8 file: say so instead of "nothing to convert"
+        bad = tmp / "damaged.srt"
+        bad.write_bytes(srt(LANG["fr"][2]).encode("utf-8") * 3 + "Żółw śpi.".encode("cp1250"))
+        pg.set_input_files("#file", str(bad))
+        pg.wait_for_selector("#list > li")
+        s = pg.inner_text("#sum")
+        t(tag + " damaged file: says it is damaged", "damaged" in s and "nothing to convert" not in s, s)
+        t(tag + " damaged file: summary fits", pg.evaluate(fits))
+        pg.click("#clr")
+        # two drops in a row, same name: two different paths in the ZIP
+        pg.evaluate("""()=>{for(const x of ['caf\\xe9 one','caf\\xe9 number two']){const d=new DataTransfer();
+          d.items.add(new File([Uint8Array.from('1\\n00:00:01,000 --> 00:00:02,000\\n'+x+'\\n',c=>c.charCodeAt(0))],'English.srt'));
+          document.dispatchEvent(new DragEvent('drop',{dataTransfer:d,bubbles:true,cancelable:true}))}}""")
+        pg.wait_for_function("document.querySelectorAll('#list > li').length===2")
+        names = pg.locator("#list .nm b").all_inner_texts()
+        t(tag + " two drops: different names", sorted(names) == ["English (2).srt", "English.srt"], names)
         pg.click("#clr")
         # drop
         pg.evaluate("""a=>{const d=new DataTransfer();d.items.add(new File([new Uint8Array(a)],'drop.srt'));
@@ -248,6 +283,17 @@ with sync_playwright() as p:
             for k in ("fr", "el", "el-iso", "ro", "no"):
                 got = q.read(k + ".srt").decode("utf-8")
                 t(f"[{w}] converter zip {k}", all(x in got for x in LANG[k][2].split("\n")), got[:80])
+        # one file read with certainty, one not: the list changes only the second one
+        pg.set_input_files("#file", [str(lib / "World" / "fr.srt"), str(lib / "Short" / "yes.el.srt")])
+        pg.wait_for_function("document.querySelector('#fname').textContent.startsWith('2 files')")
+        t(f"[{w}] converter: says which file the list changes", "changes only yes.el.srt" in pg.inner_text("#enctx"), pg.inner_text("#enctx"))
+        t(f"[{w}] converter: fits with two files", pg.evaluate(fits))
+        pg.screenshot(path=f"{a.shots}/converter_{w}_mixed.png")
+        pg.select_option("#enc", "windows-1253")
+        _, z = download(pg)
+        with zipfile.ZipFile(z) as q:
+            t(f"[{w}] converter: certain file untouched", "Où étais-tu" in q.read("fr.srt").decode("utf-8"), q.read("fr.srt").decode("utf-8")[30:60])
+            t(f"[{w}] converter: uncertain file changed", "Ναι." in q.read("yes.el.srt").decode("utf-8"))
         pg.set_input_files("#file", str(lib / "World" / "el.srt"))
         pg.wait_for_function("document.querySelector('#fname').textContent==='el.srt'")
         pg.fill("#inp", srt("typed by hand"))

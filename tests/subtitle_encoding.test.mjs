@@ -86,6 +86,55 @@ test('wrong or unknown source is never called certain', () => {
   assert.equal(readSub('a.srt', Uint8Array.from([0x47, 0xff, 0xfe, 0x47]), 'windows-1253').doubt, true, 'characters the table does not have');
 });
 
+test('English with £ and fractions is not read as Polish or Slovak', () => { // with curly quotes: tests/e2e/test_srt_to_utf8.py
+  for (const lines of [['He owes me £20.', 'Where is the key?'], ['That was £5 a day.', 'Nothing to say?', 'We have to go.'], ['It is 2½ miles from here.', 'You are late.']]) {
+    const r = decodeSub(encode(srt(...lines), 'windows-1252'));
+    assert.deepEqual([r.text, r.enc], [srt(...lines), 'windows-1252']);
+  }
+});
+
+test('ISO-8859-15: œ, š and € are kept, and the list has it', () => {
+  for (const lines of [
+    ['Ma sœur a le cœur brisé.', 'Où étais-tu hier soir ?', 'Ça ne fait rien.'],
+    ['Ça coûte 100 €.', 'Je ne sais pas où est mon frère.'],
+    ['¿Dónde está el niño?', 'Me debes 20 €.', 'Mañana salimos.'],
+    ['Perché non è venuto?', 'Sono 100 €.'],
+    ['Se maksaa 100 €.', 'Käytkö šakkia?', 'Missä sinä olet?'],
+    ['Ich weiß nicht, wo das ist.', 'Das kostet 100 €.', 'Wir müssen los.'],
+  ]) {
+    const r = decodeSub(encode(srt(...lines), 'iso-8859-15'));
+    assert.deepEqual([r.text, r.enc, r.sure], [srt(...lines), 'iso-8859-15', true]);
+  }
+  assert.ok(SUB_CHOICES.some(([v]) => v === 'iso-8859-15'));
+  // ¤ around a song line is not a € sign
+  const song = srt('¤ Jeg så ham på båten ¤', 'Hvor er nøkkelen?', 'Det er ikke her.');
+  assert.equal(decodeSub(encode(song, 'windows-1252')).text, song);
+});
+
+test('Estonian is read right, almost only numbers is never certain', () => {
+  const text = srt('Unustasin võtmed kööki.', 'Kas sa nägid punast autot?', 'Šokolaad on siin.');
+  const r = decodeSub(encode(text, 'windows-1257'));
+  assert.deepEqual([r.text, r.enc, r.sure], [text, 'windows-1257', true]);
+  const euro = decodeSub(Uint8Array.from([...utf8('1974\n100 '), 0x80, 0x0a])); // "100 €" in windows-1252
+  assert.equal(euro.sure, false);
+  assert.ok(!euro.text.includes('Ђ'), euro.text);
+});
+
+test('preview: 150,000 lines take one pass, lines with rare signs come first', () => {
+  const text = Array.from({ length: 150000 }, (_, i) => (i % 2 ? 'Plain line ' : 'Où était ') + i).join('\n');
+  const start = performance.now();
+  assert.deepEqual(previewLines(text), ['Où était 0', 'Où était 2']);
+  assert.ok(performance.now() - start < 3000, 'was more than a minute');
+  assert.deepEqual(previewLines(srt('Où es-tu ?', 'Ça va ?', 'Ma s½ur')), ['Ma s½ur', 'Où es-tu ?'], 'a wrong table shows here first');
+});
+
+test('zeros at the end are cut, zeros inside mean it is no text file', () => {
+  const f = readSub('a.srt', Uint8Array.from([...encode(GREEK, 'windows-1253'), 0, 0, 0]));
+  assert.deepEqual([f.kind, new TextDecoder().decode(toUtf8(f, false))], ['conv', GREEK]);
+  assert.equal(readSub('a.srt', Uint8Array.from([...utf8(srt('Hi')), 0])).kind, 'ok');
+  assert.equal(readSub('a.sub', Uint8Array.from([1, 0, 2, 0, 0, 3, 66, 67])).kind, 'skip');
+});
+
 test('every choice in the list is an encoding the browser knows', () => {
   for (const [name] of SUB_CHOICES.slice(1)) assert.equal(new TextDecoder(name).encoding, name);
   assert.equal(encName('windows-1253'), 'Greek (windows-1253)');

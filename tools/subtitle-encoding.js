@@ -5,24 +5,26 @@
 //   decodeSub(bytes, 'windows-1253')  -> read with this encoding, whatever the file looks like
 // text never starts with a BOM. broken = characters this encoding cannot explain.
 "use strict";
+const SUB_WEST = ['windows-1252', 'iso-8859-15'];
 const SUB_LANGS = [ // [encodings, letters outside a-z, frequent words]
-  [['windows-1252'], 'éèêëïöüñçàâäáæœ', 'the you to and is it that what of in for me my be this have not we are do'],
-  [['windows-1252'], 'äöüß', 'ich du nicht und das ist wir für über können müssen schön'],
-  [['windows-1252'], 'àâçéèêëîïôùûüœæ', 'je tu pas et le est vous ça été très où même là à'],
-  [['windows-1252'], 'áéíóúñü¿¡', 'que no es la por qué está sí más aquí él también'],
-  [['windows-1252'], 'ãõáéíóúâêôçàü', 'não que é você eu está uma isso então também aqui'],
-  [['windows-1252'], 'àèéìòùîó', 'che non è di sono perché più così già può cosa'],
-  [['windows-1252'], 'åäöé', 'jag du är inte det att och på för vad här när ett'],
-  [['windows-1252'], 'æøåéòóôü', 'jeg du er ikke det og på for hva hvad så når være ikke'],
-  [['windows-1252'], 'äöåšž', 'minä sinä ei se on että mitä hän tämä älä mutta'],
-  [['windows-1252'], 'áéíóúýþæöð', 'ég þú ekki það að er og við hann þetta'],
-  [['windows-1252'], 'éëïöüèêáóíúàç', 'ik je niet het een dat en is van wat we zijn maar hij'],
+  [SUB_WEST, 'éèêëïöüñçàâäáæœ£½¼¾', 'the you to and is it that what of in for me my be this have not we are do'],
+  [SUB_WEST, 'äöüß', 'ich du nicht und das ist wir für über können müssen schön'],
+  [SUB_WEST, 'àâçéèêëîïôùûüÿœæ', 'je tu pas et le est vous ça été très où même là à'],
+  [SUB_WEST, 'áéíóúñü¿¡', 'que no es la por qué está sí más aquí él también'],
+  [SUB_WEST, 'ãõáéíóúâêôçàü', 'não que é você eu está uma isso então também aqui'],
+  [SUB_WEST, 'àèéìòùîó', 'che non è di sono perché più così già può cosa'],
+  [SUB_WEST, 'åäöé', 'jag du är inte det att och på för vad här när ett'],
+  [SUB_WEST, 'æøåéòóôü', 'jeg du er ikke det og på for hva hvad så når være ikke'],
+  [SUB_WEST, 'äöåšž', 'minä sinä ei se on että mitä hän tämä älä mutta'],
+  [SUB_WEST, 'áéíóúýþæöð', 'ég þú ekki það að er og við hann þetta'],
+  [SUB_WEST, 'éëïöüèêáóíúàç', 'ik je niet het een dat en is van wat we zijn maar hij'],
   [['windows-1250', 'iso-8859-2'], 'ąćęłńóśźż', 'nie to się że jest co mnie jak już tak być ale'],
   [['windows-1250', 'iso-8859-2'], 'áčďéěíňóřšťúůýž', 'to je se ne že co jsem jak když tady už být není'],
   [['windows-1250', 'iso-8859-2'], 'áäčďéíľĺňóôŕšťúýž', 'je to sa nie že čo som ako keď už byť tu'],
   [['windows-1250', 'iso-8859-2'], 'áéíóöőúüű', 'nem hogy az és egy ez van mit csak már még én kell'],
   [['windows-1250', 'iso-8859-2'], 'ăâîşţ', 'nu să că este în şi mai ce te asta ţi dacă'],
   [['windows-1250', 'iso-8859-2'], 'čćđšž', 'je da ne to što sam si se nije ću kako šta više'],
+  [['windows-1250', 'iso-8859-2'], 'čšž', 'je ne da se in ki sem si kaj bi na smo za ni kje'],
   [['windows-1253', 'iso-8859-7'], 'αβγδεζηθικλμνξοπρσςτυφχψωάέήίόύώϊϋΐΰ', 'και να το δεν είναι θα με που τι για σου μου από'],
   [['windows-1251', 'koi8-r'], 'абвгдеёжзийклмнопрстуфхцчшщъыьэюяіїєґўјљњћђџ', 'и не что я на ты это в с да как он так но се да це та'],
   [['windows-1254'], 'çğıöşüâî', 'bir bu ne ve için ben sen değil var mı çok evet hayır şey'],
@@ -30,11 +32,16 @@ const SUB_LANGS = [ // [encodings, letters outside a-z, frequent words]
   [['windows-1256'], 'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىيپچژگکی،؟', 'لا في من ما هذا أن على هل أنا يا إلى نعم'],
   [['windows-1257'], 'ąčęėįšųūž', 'ir tai kad ne aš tu jis yra ką man bet kaip'],
   [['windows-1257'], 'āčēģīķļņšūž', 'un es tu ir ka tas ko nav par man jā bet'],
+  [SUB_WEST, 'õäöüšž', 'ma sa ei on ja see et ta mis kas me te siis aga nii mul oli pole'],
+  [['windows-1257'], 'õäöüšž', 'ma sa ei on ja see et ta mis kas me te siis aga nii mul oli pole'],
   [['windows-874'], Array.from({ length: 91 }, (_, i) => String.fromCharCode(0xE01 + i)).join(''), ''],
 ].map(([encs, abc, words]) => ({ encs, abc: new Set(abc), words: new Set(words.split(' ')), dense: /[α-яא-یก-๛]/.test(abc) }));
-const SUB_NEUTRAL = new Set('“”„‘’‚–—…«»‹›♪♫°·´`€£©®™§\u00a0\u00ad\u200e\u200f');
+const SUB_NEUTRAL = new Set('“”„‘’‚–—…«»‹›♪♫°·´`€£©®™§½¼¾\u00a0\u00ad\u200e\u200f');
+/** Pairs no language writes. They give away a neighbouring table: £20 read as Ł20, 100 € as 100 Ђ, 2½ as 2œ or 2ľ,
+    sœur as s½ur, 100 € as 100 ¤, don´t as donŽt. */
+const SUB_ODD = /[ŁЈ] ?\d|\d ?[Ђ¤]|¤ ?\d|\d[œŒŸĽľźž˝]|(?<![\p{L}\d])[œŒŸ](?!\p{L})|(?<=\p{L})[½¼¾]|(?<!\d)[½¼¾](?=\p{L})|(?<=\p{Ll})Ž/gu;
 // [encoding, name shown to people]. The first entry means "find it".
-const SUB_CHOICES = [['', 'Detect automatically'], ['windows-1252', 'Western European'],
+const SUB_CHOICES = [['', 'Detect automatically'], ['windows-1252', 'Western European'], ['iso-8859-15', 'Western European'],
   ['windows-1250', 'Central European'], ['iso-8859-2', 'Central European'],
   ['windows-1253', 'Greek'], ['iso-8859-7', 'Greek'], ['windows-1251', 'Cyrillic'], ['koi8-r', 'Cyrillic'],
   ['windows-1254', 'Turkish'], ['windows-1257', 'Baltic'], ['windows-1255', 'Hebrew'], ['windows-1256', 'Arabic'],
@@ -65,7 +72,7 @@ function subStats(text) {
     if (c > '\x7f') { high++; chars.set(c, (chars.get(c) || 0) + 1); } else if (c >= 'a' && c <= 'z') low++;
   }
   for (const w of t.match(/\p{L}+/gu) || []) { total++; words.set(w, (words.get(w) || 0) + 1); }
-  return { text, chars, words, total, high, low, swaps: (text.match(/\p{Ll}\p{Lu}|(?<!\p{L})’\p{Ll}/gu) || []).length };
+  return { text, chars, words, total, high, low, odd: (text.match(SUB_ODD) || []).length, swaps: (text.match(/(?<=\p{Ll}\p{Lu}{0,20})\p{Lu}|(?<!\p{L})’\p{Ll}/gu) || []).length };
 }
 const SUB_ASIAN = [['shift_jis', /[ぁ-んァ-ヶ]/g], ['euc-kr', /[이다는을를가의에은지고하어나아그요니]/g],
   ['gb18030', /[的我是不了你在他有这们一个]/g], ['big5', /[的我是不了你在他有這們一個]/g]];
@@ -101,7 +108,9 @@ function decodeSub(bytes, force) {
     let good = 0, bad = 0, hit = 0;
     for (const [ch, n] of c.chars) if (L.abc.has(ch)) good += n; else if (!SUB_NEUTRAL.has(ch)) bad += n;
     for (const w of L.words) hit += c.words.get(w) || 0;
-    if (L.dense) bad += c.swaps;
+    // ISO-8859-15 has € where windows-1252 has ¤. Without a number next to it, it may just as well be a ¤ around a song line.
+    if (enc === 'iso-8859-15') bad += (c.text.match(/(?<!\d\s?)€(?!\s?\d)/g) || []).length;
+    bad += c.odd + (L.dense ? c.swaps : 0);
     const wrong = bad;
     // Greek, Cyrillic, Hebrew, Arabic and Thai lines are almost only special letters; a lone è is not Greek.
     if (L.dense && c.high < c.low * 0.5) bad += 9 + 9 * good;
@@ -120,7 +129,9 @@ function decodeSub(bytes, force) {
   // Chinese, Japanese, Korean and Thai are only suggested, never called certain.
   if (best.s < 0.9 || best.wrong || best.enc === 'windows-874') { const e = subAsian(s, dec); if (e) return done(e, false); }
   const r = done(best.enc, best.enc !== 'windows-874' && best.s > 0.5 && twinClear && (!next || best.s - next.s > 0.15));
-  if (r.broken) r.sure = false;
+  // A letter or two of Greek or Cyrillic prove nothing.
+  const hits = [...cache[best.enc].chars].reduce((n, [ch, k]) => n + (best.L.abc.has(ch) ? k : 0), 0);
+  if (r.broken || (best.L.dense && hits < 5)) r.sure = false;
   return r;
 }
 if (typeof module !== 'undefined') module.exports = { decodeSub, encName, brokenIn, SUB_CHOICES };

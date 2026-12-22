@@ -144,7 +144,7 @@ textarea[readonly]#inp{opacity:.85}
 .cta p{margin:0;color:var(--mut);max-width:640px;font-size:14px}
 .cta a.btn{text-decoration:none;white-space:nowrap}
 .buy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.buy p{margin:0;flex:1 1 240px;font-size:14px;color:var(--mut)}.buy p b{color:var(--fg)}.buy a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}.buy a:hover{background:var(--soft,#ffffff0d)}
-.encrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:13px;color:var(--mut)}.encrow[hidden]{display:none}.encrow>span{flex:1 1 170px;min-width:0}.encrow b{color:var(--fg);font-weight:600}
+.encrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:13px;color:var(--mut)}.encrow[hidden]{display:none}.encrow>span{flex:1 1 170px;min-width:0;overflow-wrap:anywhere}.encrow b{color:var(--fg);font-weight:600}
 .encrow select{font:inherit;font-size:13px;color:var(--fg);background:var(--soft,#ffffff0d);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;max-width:100%;min-width:0}.encrow select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .info{display:grid;gap:10px}
 @media(max-width:560px){h1{font-size:14px}.badge span{display:none}.badge{padding:7px}.card{padding:18px}
@@ -469,11 +469,15 @@ function readFiles(list){const fs=[...(list||[])];if(!fs.length)return;
     $('fname').textContent=a.length>1?a.length+' files · preview: '+a[0].name:a[0].name;$('inp').value=a[0].text;run()},()=>msg('Could not read the file.','bad'))}
 // Older files are not UTF-8. Say how they were read and let people change it; clean UTF-8 files never show this row.
 SUB_CHOICES.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=v?encName(v):l;$('enc').appendChild(o)});
-function encRow(){const old=files.filter(f=>f.enc!=='utf-8'||f.broken||f.hand),el=$('enctx');$('encrow').hidden=!old.length;if(!old.length)return;$('enc').hidden=old.every(f=>/^utf-16/.test(f.enc));
+function encRow(){const old=files.filter(f=>f.enc!=='utf-8'||f.broken||f.hand),el=$('enctx');$('encrow').hidden=!old.length;if(!old.length)return;$('enc').hidden=!encFor().length;
   const names=[...new Set(old.map(f=>encName(f.enc)))],doubt=old.filter(f=>!f.sure);
   el.textContent=(files.length>1?old.length+' of '+files.length+' files: read':doubt.length?'Probably':'Read')+(files.length>1?' as ':doubt.length?' ':' as ');
-  const b=document.createElement('b');b.textContent=names.join(', ');el.append(b,doubt.length?(files.length>1?'. Not certain: '+doubt.map(f=>f.name).slice(0,3).join(', ')+(doubt.length>3?' and '+(doubt.length-3)+' more':'')+'.':'. Wrong letters? Pick another one.'):'')}
-$('enc').onchange=()=>{const v=$('enc').value;files.forEach(f=>{if(f.enc==='utf-8'&&!f.broken&&!f.hand)return;f.hand=true;Object.assign(f,decodeSub(f.bytes,v))});
+  const b=document.createElement('b');b.textContent=names.join(', ');el.append(b,doubt.length?(files.length>1?'. Not certain: '+doubt.map(f=>f.name).slice(0,3).join(', ')+(doubt.length>3?' and '+(doubt.length-3)+' more':'')+'.':'. Wrong letters? Pick another one.'):'');
+  if(files.length>1){const to=encFor(),a=document.createElement('a');a.href='../srt-to-utf-8/';a.textContent='SRT to UTF-8';
+    el.append((doubt.length?' ':'. ')+(to.length===old.length?'The list changes all '+old.length+' of them.':'The list changes only '+(to.length===1?to[0].name:'these '+to.length+' files')+'.')+' To set each file on its own, use ',a,'.')}}
+// What the list changes: files that are not certain (or were changed before). Files that were read with certainty stay as they are.
+function encFor(){const old=files.filter(f=>!/^utf-/.test(f.enc)||f.hand),open=old.filter(f=>f.hand||!f.sure);return open.length?open:old.length?old:files.filter(f=>f.broken)}
+$('enc').onchange=()=>{const v=$('enc').value;encFor().forEach(f=>{f.hand=!!v;Object.assign(f,decodeSub(f.bytes,v))});
   if(files.length)$('inp').value=files[0].text;encRow();run()};
 function save(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('file').onchange=e=>readFiles(e.target.files);
