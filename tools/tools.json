@@ -17,10 +17,25 @@
       "categories": ["video"],
       "keywords": ["srt", "vtt", "ass", "txt", "subtitles", "captions", "timing", "sync", "shift"],
       "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 15h4M13 15h4M7 11h10\"/>",
-      "related": ["srt-word-splitter", "safe-zone-checker", "caption-designer"],
+      "related": ["srt-word-splitter", "srt-to-utf-8", "caption-designer"],
       "guides": [
         { "file": "shift-subtitle-timing.html", "title": "How to shift subtitle timing (SRT offset)" },
         { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
+        { "file": "burn-subtitles-into-video-free.html", "title": "Burn subtitles into a video for free" }
+      ]
+    },
+    {
+      "slug": "srt-to-utf-8",
+      "status": "live",
+      "name": "SRT to UTF-8 Converter",
+      "desc": "Convert SRT files to UTF-8 when subtitles show up as question marks or wrong letters in Plex or Jellyfin. One file or a whole folder, in your browser, no upload.",
+      "tagline": "Fix question marks and wrong letters in subtitles.",
+      "categories": ["video"],
+      "keywords": ["srt", "utf-8", "utf8", "encoding", "ansi", "question marks", "weird characters", "plex", "jellyfin", "greek", "bom", "batch", "folder"],
+      "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 15.5l2.5-7 2.5 7M8 13.5h3M15 10a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.7.5-.7 1M16.5 15.4v.1\"/>",
+      "related": ["subtitle-converter", "srt-word-splitter", "caption-designer"],
+      "guides": [
+        { "file": "shift-subtitle-timing.html", "title": "How to shift subtitle timing (SRT offset)" },
         { "file": "burn-subtitles-into-video-free.html", "title": "Burn subtitles into a video for free" }
       ]
     },
@@ -37,7 +52,9 @@
       "guides": [
         { "file": "import-srt-into-capcut.html", "title": "How to import an SRT file into CapCut" },
         { "file": "davinci-resolve-word-by-word-subtitles.html", "title": "Word-by-word subtitles in DaVinci Resolve" },
-        { "file": "premiere-pro-word-by-word-captions.html", "title": "Word-by-word captions in Premiere Pro" }
+        { "file": "premiere-pro-word-by-word-captions.html", "title": "Word-by-word captions in Premiere Pro" },
+        { "file": "tiktok-auto-captions-on-pc.html", "title": "TikTok auto captions on PC – free ways before upload" },
+        { "file": "first-start.html", "title": "WordCaps 2 first start: unzip, SmartScreen, export fixes" }
       ]
     },
     {
