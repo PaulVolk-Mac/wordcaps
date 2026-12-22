@@ -116,7 +116,8 @@ test('overview: filter script finds the right tools and never rewrites the addre
   for (const c of data.categories)
     { chip(c.id); assert.deepEqual(shown(), live.filter((t) => t.categories.includes(c.id)).map((t) => t.slug), c.id); }
   chip('all');
-  type('srt'); assert.deepEqual(shown(), ['subtitle-converter', 'srt-word-splitter']);
+  type('srt'); assert.deepEqual(shown(), ['subtitle-converter', 'srt-to-utf-8', 'srt-word-splitter']);
+  type('question marks'); assert.deepEqual(shown(), ['srt-to-utf-8']);
   type('  SLEEP   timer '); assert.deepEqual(shown(), ['noise-machine']);
   type('tabata'); assert.deepEqual(shown(), ['hiit-timer']);
   type('nightcore'); chip('video');
@@ -353,6 +354,7 @@ const TRIAL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc
 const BUY_A506 = {
   'subtitle-converter': TRIAL_ZIP,
   'safe-zone-checker': TRIAL_ZIP,
+  'srt-to-utf-8': TRIAL_ZIP,
   'srt-word-splitter': TRIAL_ZIP, // 05.12.: trial first, the tracked WordCaps 2 link stays next to it
   'slowed-reverb': tracked('ofhrrc', 'slowed-reverb'),
 };
@@ -445,7 +447,7 @@ test('every Gumroad link on a tool page is measurable per page (A-633)', () => {
     }
   }
   assert.deepEqual(found.sort(), ['caption-designer', 'hiit-timer', 'overview', 'protein-cost-calculator',
-    'safe-zone-checker', 'slowed-reverb', 'srt-word-splitter', 'subtitle-converter', 'teleprompter', 'workout-plan-generator']);
+    'safe-zone-checker', 'slowed-reverb', 'srt-to-utf-8', 'srt-word-splitter', 'subtitle-converter', 'teleprompter', 'workout-plan-generator']);
 });
 
 // 05.12.: teleprompter visitors record videos and come for something free, so the box offers the free trial first
