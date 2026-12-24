@@ -20,6 +20,8 @@ os.makedirs(a.shots, exist_ok=True)
 ok = fail = 0
 
 
+BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
+
 def t(name, cond, info: object = ""):
     global ok, fail
     if cond:
@@ -110,6 +112,10 @@ def page(b, slug, w=1280, h=900):
     pg.on("console", lambda m: pg.errs.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
 
     def route(r):
+        # The cookieless visit counter is the one allowed request; it is blocked here and not counted.
+        if r.request.url.startswith(BEACON):
+            r.abort()
+            return
         if r.request.url.startswith(("file:", "blob:", "data:")):
             r.continue_()
         else:
