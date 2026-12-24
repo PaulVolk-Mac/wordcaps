@@ -1,5 +1,5 @@
-// 15.12.: the build buyers get today (05.12.) has no Look Designer. Landing pages and the vs-CapCut page
-// must not sell it as a feature; the landing card says it comes with the next update. Put buy near the CapCut headline.
+// Since WordCaps 2 1.3.0 the Look Studio is in the app buyers and trial users get. The landing pages name it as a feature,
+// no page says "next update" any more. Put buy near the CapCut headline.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,14 +8,13 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + '/' + f, 'utf8');
 
-test('EN/DE/ES landing: no own-font claim, own look marked as next update', () => {
-  const pages = { 'index.html': 'coming with the next update', 'en/index.html': 'coming with the next update',
-    'de/index.html': 'kommt mit dem nächsten Update', 'es/index.html': 'llega con la próxima actualización' };
-  for (const [file, soon] of Object.entries(pages)) {
+test('EN/DE/ES landing: own look is a feature, no next-update note left', () => {
+  const pages = { 'index.html': 'your own font file (.ttf or .otf)', 'en/index.html': 'your own font file (.ttf or .otf)',
+    'de/index.html': 'eigene Schriftdatei (.ttf oder .otf)', 'es/index.html': 'tu propia fuente (.ttf u .otf)' };
+  for (const [file, look] of Object.entries(pages)) {
     const html = read(file);
-    assert.equal(html.includes('.ttf/.otf'), false, `${file}: still sells a font file`);
-    assert.equal(/save named looks|plus your own look|plus eigener Look|más tu propio look/.test(html), false, `${file}: own look still listed as a feature`);
-    assert.ok(html.includes(soon), `${file}: next-update note missing`);
+    assert.ok(html.includes(look), `${file}: own look missing`);
+    assert.doesNotMatch(html, /next update|nächsten Update|próxima actualización/, `${file}: still says next update`);
   }
 });
 
@@ -27,7 +26,7 @@ test('vs CapCut puts a priced Gumroad CTA before the comparison table', () => {
   assert.ok(h1 >= 0 && table > h1);
   assert.ok(topCta > h1 && topCta < table, 'buy button must sit under the headline, before the table');
   assert.ok(html.includes('Get WordCaps 2 – $16.49 once'));
-  assert.equal(html.includes('.ttf/.otf'), false);
-  assert.ok(html.includes('Comes with the next update'));
+  assert.ok(html.includes('Your own font file (.ttf or .otf)'));
+  assert.doesNotMatch(html, /next update/);
   assert.ok(html.includes('German + English, 9 looks, one video at a time'));
 });

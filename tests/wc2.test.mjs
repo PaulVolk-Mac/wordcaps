@@ -27,17 +27,17 @@ test('page does not claim Studio-only features for WordCaps 2', () => {
   assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically/i);
 });
 
-test('looks and fonts match WordCaps 2 1.2.0: nine looks, five fonts, in English and German', () => {
+test('looks and fonts match WordCaps 2 1.3.0: nine looks, six fonts, in English and German', () => {
   const de = readFileSync(fileURLToPath(new URL('../de/index.html', import.meta.url)), 'utf8');
-  for (const part of ['nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box', '5 bold fonts, 7 colors', 'one of five fonts', 'img/wc2_looks_120.jpg']) {
+  for (const part of ['nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box', '6 bold fonts, 7 colors', 'one of six fonts', 'img/wc2_looks_120.jpg']) {
     assert.ok(html.includes(part), part);
   }
-  for (const part of ['neun Looks: Klar, Wort für Wort, Pop-in, Marker, Pille, Neon, Karaoke, Kasten', '5 kräftige Schriften, 7 Farben', 'eine von fünf Schriften', 'img/wc2_looks_120.jpg']) {
+  for (const part of ['neun Looks: Klar, Wort für Wort, Pop-in, Marker, Pille, Neon, Karaoke, Kasten', '6 kräftige Schriften, 7 Farben', 'eine von sechs Schriften', 'img/wc2_looks_120.jpg']) {
     assert.ok(de.includes(part), part);
   }
   // 1.2.0 removed Comic, Elegant and Handwriting; the old counts must not come back.
-  assert.doesNotMatch(html, /five looks|5 looks|six fonts|6 fonts|Elegant|wc2_cover_five_looks/i);
-  assert.doesNotMatch(de, /fünf Looks|5 Looks|sechs Schriften|6 Schriften|Elegant|wc2_cover_five_looks/i);
+  assert.doesNotMatch(html, /five looks|5 looks|five fonts|5 bold fonts|wc2_cover_five_looks/i);
+  assert.doesNotMatch(de, /fünf Looks|5 Looks|fünf Schriften|5 kräftige Schriften|wc2_cover_five_looks/i);
   for (const f of ['img/wc2_looks_120.jpg', 'img/wc2_fonts_colors.jpg', 'img/wc2_emojis.jpg']) {
     assert.ok(existsSync(new URL('../' + f, import.meta.url)), f);
   }

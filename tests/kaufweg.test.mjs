@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const PRODUCT = 'https://volkster45.gumroad.com/l/ofhrrc';
-const TRIAL = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip';
+const TRIAL = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip';
 const pages = ['index.html', 'de/index.html', 'es/index.html'];
 
 function anchors(html) {
@@ -40,7 +40,7 @@ test('landing trial download is the WordCaps 2 release, not a dead or placeholde
   }
 });
 
-test('phone keeps the hero buy button on screen and still hides the 515 MB zip', () => {
+test('phone keeps the hero buy button on screen and still hides the 517 MB zip', () => {
   const css = read('style.css');
   const phone = css.slice(css.indexOf('/* Phone:'));
   assert.match(css, /@media\(max-width:800px\)\{\.cta-row #trial\{display:none\}/);

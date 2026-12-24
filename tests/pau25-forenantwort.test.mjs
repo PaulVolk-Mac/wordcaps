@@ -7,7 +7,7 @@ const text = readFileSync(new URL('../go/pau-25-forenantwort.md', import.meta.ur
 
 const copy = `WordCaps 2 is a Windows app for word-by-word subtitles. It runs offline on your PC. One-time purchase, $16.49. Free trial: the first 30 seconds of any video, no watermark.
 
-Trial: https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip
+Trial: https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip
 First start (SmartScreen): https://wordcaps.onkeljaulana.com/first-start.html
 Short page: https://wordcaps.onkeljaulana.com/go/forum.html`;
 

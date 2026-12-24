@@ -55,7 +55,7 @@ test('EN before-you-buy FAQ has six purchase doubts in FAQPage JSON-LD', () => {
   }
   assert.match(buy, /14 days/);
   assert.match(buy, /No graphics card is needed/);
-  assert.match(buy, /version 1\.2\.0/);
+  assert.match(buy, /version 1\.3\.0/);
   assert.match(buy, /Windows 10 and Windows 11/);
 });
 
