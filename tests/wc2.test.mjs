@@ -96,11 +96,17 @@ test('start film: German page shows German speech, the others the English versio
     const video = (page.match(/<video class="hero-demo"[\s\S]*?<\/video>/) || [''])[0];
     const name = `demo_wc2_start_130_${lang}`;
     assert.ok(video.includes(`${name}.mp4`) && video.includes(`${name}.jpg`), `${file}: film and still image`);
-    for (const ending of ['mp4', 'jpg']) assert.ok(existsSync(fileURLToPath(new URL(`../${name}.${ending}`, import.meta.url))), `${name}.${ending} exists`);
+    for (const ending of ['.mp4', '_540.mp4', '.jpg']) assert.ok(existsSync(fileURLToPath(new URL(`../${name}${ending}`, import.meta.url))), `${name}${ending} exists`);
+    assert.ok(video.indexOf(`${name}_540.mp4" type="video/mp4" media="(max-width:800px)"`) > 0 && video.indexOf(`${name}_540.mp4`) < video.indexOf(`${name}.mp4`), `${file}: phones get the smaller file first`);
+    assert.match(page, new RegExp(`<link rel="preload" as="image" href="(?:\\.\\./)?${name}\\.jpg" fetchpriority="high">`), `${file}: still image is loaded first`);
+    assert.match(page, /<p class="trialline">[^<]*30[^<]*<a id="mailkurz" href="#mailself">/, `${file}: free trial and link to the PC in the first phone screen`);
+    assert.match(page, /getElementById\('mailkurz'\)/, `${file}: short link uses the same send function`);
+    for (const img of page.match(/<div class="shots">[\s\S]*?<\/div>/)[0].match(/<img [^>]*>/g)) assert.match(img, /loading="lazy"/, `${file}: images further down wait`);
     assert.match(video, /width="720" height="1280"/, `${file}: size against jumping`);
     assert.match(video, /aria-label="[^"]{80,}"/, `${file}: description for screen readers`);
     assert.match(video, /\bcontrols\b[^>]*\bmuted\b/, `${file}: can be paused, starts without sound`);
     assert.match(page, voice, `${file}: says whose voice it is`);
+    assert.match(page, /only the caption height|Nur die Höhe der Untertitel|Solo la altura/i, `${file}: says what was set outside the film`);
     assert.ok(!page.includes('demo_wc2_flow'), `${file}: old film is gone`);
     const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((x) => x['@type'] === 'VideoObject');
     assert.equal(ld.length, 1, `${file}: one VideoObject`);
