@@ -27,17 +27,17 @@ test('page does not claim Studio-only features for WordCaps 2', () => {
   assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically/i);
 });
 
-test('looks and fonts match WordCaps 2 1.2.0: nine looks, five fonts, in English and German', () => {
+test('looks and fonts match WordCaps 2 1.3.0: nine looks, six fonts, in English and German', () => {
   const de = readFileSync(fileURLToPath(new URL('../de/index.html', import.meta.url)), 'utf8');
-  for (const part of ['nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box', '5 bold fonts, 7 colors', 'one of five fonts', 'img/wc2_looks_120.jpg']) {
+  for (const part of ['nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box', '6 bold fonts, 7 colors', 'one of six fonts', 'img/wc2_looks_120.jpg']) {
     assert.ok(html.includes(part), part);
   }
-  for (const part of ['neun Looks: Klar, Wort für Wort, Pop-in, Marker, Pille, Neon, Karaoke, Kasten', '5 kräftige Schriften, 7 Farben', 'eine von fünf Schriften', 'img/wc2_looks_120.jpg']) {
+  for (const part of ['neun Looks: Klar, Wort für Wort, Pop-in, Marker, Pille, Neon, Karaoke, Kasten', '6 kräftige Schriften, 7 Farben', 'eine von sechs Schriften', 'img/wc2_looks_120.jpg']) {
     assert.ok(de.includes(part), part);
   }
   // 1.2.0 removed Comic, Elegant and Handwriting; the old counts must not come back.
-  assert.doesNotMatch(html, /five looks|5 looks|six fonts|6 fonts|Elegant|wc2_cover_five_looks/i);
-  assert.doesNotMatch(de, /fünf Looks|5 Looks|sechs Schriften|6 Schriften|Elegant|wc2_cover_five_looks/i);
+  assert.doesNotMatch(html, /five looks|5 looks|five fonts|5 bold fonts|wc2_cover_five_looks/i);
+  assert.doesNotMatch(de, /fünf Looks|5 Looks|fünf Schriften|5 kräftige Schriften|wc2_cover_five_looks/i);
   for (const f of ['img/wc2_looks_120.jpg', 'img/wc2_fonts_colors.jpg', 'img/wc2_emojis.jpg']) {
     assert.ok(existsSync(new URL('../' + f, import.meta.url)), f);
   }
@@ -73,17 +73,45 @@ test('mobile: wide tables scroll inside their own box instead of widening the pa
 
 test('a second ofhrrc buy button sits directly after the demo clip', () => {
   const media = (html.match(/<div class="hero-media">[\s\S]*?<\/div>/) || [''])[0];
-  assert.ok(media.includes('demo_wc2_flow_v4c.mp4'), 'demo in hero-media');
+  assert.ok(media.includes('demo_wc2_start_130_en.mp4'), 'demo in hero-media');
   assert.ok(media.includes('cta-after-demo'), 'after-demo row');
   assert.ok(media.includes(`href="${BUY}"`), 'same ofhrrc link as the first button');
   assert.ok(media.includes('Get WordCaps 2 – $16.49 once'));
-  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_flow_v4c.mp4'), 'button comes after the video');
+  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_start_130_en.mp4'), 'button comes after the video');
   assert.equal([...hero.matchAll(/Get WordCaps 2 – \$16\.49 once/g)].length, 2);
   assert.ok(!media.includes('ekgiuk'));
 });
 
-test('demo caption names the real German voice and does not say synthetic or Real before/after', () => {
+test('start film: German page shows German speech, the others the English version, and the voice is named honestly', () => {
   assert.equal(html.includes('Real before/after'), false);
   assert.equal(html.includes('synthetic'), false);
-  assert.equal([...html.matchAll(/Demo clip \(real voice, German\), captioned offline with WordCaps 2\./g)].length, 2);
+  const read = (file) => readFileSync(fileURLToPath(new URL('../' + file, import.meta.url)), 'utf8');
+  for (const [file, lang, voice] of [
+    ['index.html', 'en', /translated and spoken by a computer voice/],
+    ['en/index.html', 'en', /translated and spoken by a computer voice/],
+    ['es/index.html', 'en', /las dijo una voz de computadora/],
+    ['de/index.html', 'de', /echte deutsche Sprache/],
+  ]) {
+    const page = read(file);
+    const video = (page.match(/<video class="hero-demo"[\s\S]*?<\/video>/) || [''])[0];
+    const name = `demo_wc2_start_130_${lang}`;
+    assert.ok(video.includes(`${name}.mp4`) && video.includes(`${name}.jpg`), `${file}: film and still image`);
+    for (const ending of ['.mp4', '_540.mp4', '.jpg']) assert.ok(existsSync(fileURLToPath(new URL(`../${name}${ending}`, import.meta.url))), `${name}${ending} exists`);
+    assert.ok(video.indexOf(`${name}_540.mp4" type="video/mp4" media="(max-width:800px)"`) > 0 && video.indexOf(`${name}_540.mp4`) < video.indexOf(`${name}.mp4`), `${file}: phones get the smaller file first`);
+    assert.match(page, new RegExp(`<link rel="preload" as="image" href="(?:\\.\\./)?${name}\\.jpg" fetchpriority="high">`), `${file}: still image is loaded first`);
+    assert.match(page, /<p class="trialline">[^<]*30[^<]*<a id="mailkurz" href="#mailself">/, `${file}: free trial and link to the PC in the first phone screen`);
+    assert.match(page, /getElementById\('mailkurz'\)/, `${file}: short link uses the same send function`);
+    for (const img of page.match(/<div class="shots">[\s\S]*?<\/div>/)[0].match(/<img [^>]*>/g)) assert.match(img, /loading="lazy"/, `${file}: images further down wait`);
+    assert.match(video, /width="720" height="1280"/, `${file}: size against jumping`);
+    assert.match(video, /aria-label="[^"]{80,}"/, `${file}: description for screen readers`);
+    assert.match(video, /\bcontrols\b[^>]*\bmuted\b/, `${file}: can be paused, starts without sound`);
+    assert.match(page, voice, `${file}: says whose voice it is`);
+    assert.match(page, /only the caption height|Nur die Höhe der Untertitel|Solo la altura/i, `${file}: says what was set outside the film`);
+    assert.ok(!page.includes('demo_wc2_flow'), `${file}: old film is gone`);
+    const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((x) => x['@type'] === 'VideoObject');
+    assert.equal(ld.length, 1, `${file}: one VideoObject`);
+    assert.equal(ld[0].contentUrl, `https://wordcaps.onkeljaulana.com/${name}.mp4`);
+    assert.equal(ld[0].thumbnailUrl, `https://wordcaps.onkeljaulana.com/${name}.jpg`);
+    assert.match(ld[0].duration, /^PT\d+S$/);
+  }
 });

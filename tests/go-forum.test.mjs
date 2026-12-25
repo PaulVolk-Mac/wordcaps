@@ -18,7 +18,7 @@ test('forum page shows the buy button and stays out of the sitemap', () => {
   assert.ok(buy[1].includes('volkster45.gumroad.com/l/ofhrrc'));
   assert.ok(buy[2].includes('$16.49'), buy[2]);
   assert.equal([...html.matchAll(/\$16\.49/g)].length, 1);
-  const trial = html.match(/<a [^>]*href="([^"]*WordCaps2_1\.2\.0_portable\.zip)"/);
+  const trial = html.match(/<a [^>]*href="([^"]*WordCaps2_1\.3\.0_portable\.zip)"/);
   assert.ok(trial, 'trial zip link missing');
   assert.ok(!sitemap.includes('go/forum.html'));
 });
