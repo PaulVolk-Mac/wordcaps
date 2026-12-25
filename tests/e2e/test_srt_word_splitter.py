@@ -25,6 +25,8 @@ SRT = ("1\n00:00:01,000 --> 00:00:03,000\nOkay, so this is\nthe bar.\n\n"
 FAST = "1\n00:00:01,000 --> 00:00:01,400\none two three four five six\n"
 
 
+BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
+
 def t(name, cond, info: object = ""):
     global ok, fail
     if cond:
@@ -44,9 +46,13 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         errs, ext = [], []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
 
         def route(r):
+            # The cookieless visit counter is the one allowed request; it is blocked here and not counted.
+            if r.request.url.startswith(BEACON):
+                r.abort()
+                return
             if r.request.url.startswith("file:"):
                 r.continue_()
             else:
