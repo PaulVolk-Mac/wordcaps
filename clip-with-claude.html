@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Clip With Claude for Free: No Claude Code Needed</title>
+<meta name="description" content="How to clip with Claude for free: one prompt plus your transcript gives five Shorts with cut times. It missed a whole fight 6 of 6 times. The fix is here too.">
+<link rel="canonical" href="https://wordcaps.onkeljaulana.com/clip-with-claude.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to clip with Claude for free">
+<meta property="og:description" content="Paste one question and your transcript, get five Shorts with cut times. The page checks Claude’s answer before anything goes into your terminal. My test numbers are on it, misses too.">
+<meta property="og:url" content="https://wordcaps.onkeljaulana.com/clip-with-claude.html">
+<meta property="og:image" content="https://wordcaps.onkeljaulana.com/og_clip-with-claude.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wall of small pictures from a 35-minute speech, in front of it one vertical clip, and the words 35 MIN, 20 SEC">
+<meta name="twitter:image" content="https://wordcaps.onkeljaulana.com/og_clip-with-claude.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to clip a video with Claude for free", "image": "https://wordcaps.onkeljaulana.com/og_clip-with-claude.jpg", "supply": [{"@type": "HowToSupply", "name": "A long video and its transcript with times"}], "tool": [{"@type": "HowToTool", "name": "Claude"}, {"@type": "HowToTool", "name": "ffmpeg, or a video editor"}], "step": [{"@type": "HowToStep", "name": "Get the text with times", "text": "Get the text of your video, with times. On YouTube, open the description and click “Show transcript”. Five other ways are below.", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#steps"}, {"@type": "HowToStep", "name": "Take the names out", "text": "Paste it into box 2 and replace any names. The video stays on your PC, the text goes to Claude.", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#steps"}, {"@type": "HowToStep", "name": "Ask Claude", "text": "Build the question in box 1, copy it with your text and send both in a new Claude chat. I tested with Sonnet.", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#steps"}, {"@type": "HowToStep", "name": "Check the answer", "text": "Paste Claude’s answer into box 3. It tells you if a line is wrong, too long or doesn’t belong there.", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#steps"}, {"@type": "HowToStep", "name": "Cut", "text": "Paste the checked lines into a terminal in the folder with your video, or load the subtitle file into your editor and cut along its blocks. This part needs a computer.", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#steps"}, {"@type": "HowToStep", "name": "Listen to the ends", "text": "Listen to the end of every clip. If it catches the next sentence, take the half second off again.", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#steps"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Claude watch my video?", "acceptedAnswer": {"@type": "Answer", "text": "No. Claude’s help page lists documents and images for upload, no video files. It works from the transcript, and from a screenshot if you add one."}}, {"@type": "Question", "name": "Do I need Claude Code to clip videos?", "acceptedAnswer": {"@type": "Answer", "text": "No. A normal chat is enough: it gives you the times and the cut lines, and you paste them yourself. Claude Code isn’t part of the free plan (claude.com/pricing, December 25, 2026)."}}, {"@type": "Question", "name": "Is it really free to clip with Claude?", "acceptedAnswer": {"@type": "Answer", "text": "The free plan includes Sonnet with limited usage, and ffmpeg costs nothing. I tested on a paid plan and don’t know how many long transcripts the free plan takes before you have to wait."}}, {"@type": "Question", "name": "Is my video uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The video stays on your PC. The text of it goes to Claude, and a screenshot if you add one. The boxes on this page work in your browser and send nothing."}}, {"@type": "Question", "name": "How long can the recording be?", "acceptedAnswer": {"@type": "Answer", "text": "The longest I tried was 72 minutes, about 36 KB of text in one message. That went through in every try. I haven’t tried a four-hour stream."}}, {"@type": "Question", "name": "Does this work on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "The question and the boxes on this page work in any browser, and the cut lines are plain ffmpeg. I only ran the cuts on Windows 11. WordCaps 2 is Windows only."}}, {"@type": "Question", "name": "Does Claude pick the same clips every time?", "acceptedAnswer": {"@type": "Answer", "text": "The strongest ones, yes: the moon passage was on six of six lists. The other places change from try to try, and so do the exact cut points. Ask twice if you don’t like the first list."}}, {"@type": "Question", "name": "Can Claude put captions on the clips?", "acceptedAnswer": {"@type": "Answer", "text": "This way doesn’t add captions. Your editor can, or a caption app like WordCaps 2, whose free version covers the first 30 seconds of any video."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordCaps clip question builder and answer checker", "url": "https://wordcaps.onkeljaulana.com/clip-with-claude.html#question", "description": "Builds a question you can paste into Claude, cleans up a transcript with times and checks the ffmpeg lines or subtitle blocks in the answer. Runs in the browser, nothing is sent. Not affiliated with Anthropic.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<style>
+.cc-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:22px 0 26px}
+.cc-hero h1{font-size:2.6em;line-height:1.1;margin:0 0 .4em}
+.cc-hero .lead{font-size:1.12em;line-height:1.55;margin:0;text-wrap:pretty}
+.cc-free{margin:0 0 26px;font-size:.95em}
+.cc-free b{color:var(--text)}
+.cc-got{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cc-got figcaption{color:var(--muted);font-size:.86em;line-height:1.5;margin-top:10px}
+.cc-out{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+.cc-out img{display:block;width:100%;height:auto;border-radius:10px}
+.cc-got ol{list-style:none;margin:0;padding:0;font-size:.92em;line-height:1.35}
+.cc-got li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cc-got li:first-child{border-top:0}
+.cc-got li small{display:block;color:var(--muted)}
+.cc-act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.cc-act .cta{font:inherit;font-weight:700;min-height:52px;border:0;cursor:pointer}
+.cc-act .cta.secondary{border:1px solid #5b6478}
+.cc-proof{margin:14px 0 0;color:var(--muted);font-size:.97em}
+.cc-m{display:none}
+#form{scroll-margin-top:96px}
+.cc-demo{border-left:4px solid var(--accent2);padding:2px 0 2px 12px;margin:0 0 12px;font-size:.93em;line-height:1.5}
+.cc-bar{position:relative;height:30px;border-radius:7px;background:repeating-linear-gradient(90deg,#262b39 0 9px,#1d212c 9px 11px);overflow:hidden}
+.cc-bar i{position:absolute;top:0;bottom:0;min-width:5px;background:var(--accent2);border-radius:2px}
+.cc-bar i.bad{background:var(--accent)}
+.cc-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8em;margin-top:4px;font-variant-numeric:tabular-nums}
+.cc-tool{color-scheme:dark;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px 24px;margin:0 0 18px;scroll-margin-top:12px}
+.cc-tool h2{display:flex;align-items:center;gap:12px;font-size:1.35em;line-height:1.25;margin:0 0 4px}
+.cc-tool h2 b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent2);color:#14161d;font-size:.72em}
+.cc-sub{color:var(--muted);margin:0 0 18px;font-size:.95em}
+.cc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.cc-stick{position:sticky;top:14px}
+.cc-fields{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-bottom:16px}
+.cc-tool label.f,.cc-tool legend{display:block;font-weight:600;font-size:.95em;margin:0 0 6px;padding:0}
+.cc-tool fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.cc-tool input[type=text],.cc-tool textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#0b0f17;border:1px solid #5b6478;border-radius:10px;padding:10px 12px;min-height:46px}
+.cc-tool input:disabled{opacity:.5}
+.cc-tool textarea{font:14px/1.55 Consolas,Menlo,monospace;min-height:220px;resize:vertical;display:block}
+.cc-tool input::placeholder,.cc-tool textarea::placeholder{color:#8b94a5;opacity:1}
+.cc-hint{display:block;color:var(--muted);font-size:.86em;line-height:1.45;margin-top:6px}
+.cc-hint.warn,.cc-notes li.warn{color:#ffd98a}
+.cc-hint:empty{display:none}
+.cc-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 7px;cursor:pointer;line-height:1.4;font-size:.96em}
+.cc-opt:hover{border-color:#5b6478}
+.cc-opt input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--accent2)}
+.cc-opt small{display:block;color:var(--muted);font-size:.88em}
+.cc-opt:has(input:checked){border-color:var(--accent2);background:#ffd24a14}
+fieldset[disabled] .cc-opt{opacity:.5;cursor:default}
+fieldset[disabled] .cc-opt:has(input:checked){border-color:var(--line);background:none}
+.cc-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc-row2 .cc-opt{margin:0}
+.cc-paper{background:#0b0f17;border:1px solid #2a3142;border-radius:12px;padding:16px 18px;font-size:.97em;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+.cc-paper mark{background:none;color:var(--accent2);font-weight:600}
+.cc-paper mark.eg{text-decoration:underline dashed 1px;text-underline-offset:4px}
+.cc-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cc-tool button,.cc-copy,.cc-py button{font:inherit;cursor:pointer}
+.cc-tool button.cta,.cc-py button.cta{font-weight:700;border:0;min-height:52px}
+.cc-tool button.cta.secondary,.cc-py button.cta.secondary{border:1px solid #5b6478;min-height:48px;padding:11px 18px;font-size:.98em}
+button.cta:disabled{opacity:.45;cursor:default}
+.cc-tool button.cta.big{width:100%;font-size:1.15em;padding:17px 22px}
+.cc-link{background:none;border:0;color:var(--accent2);text-decoration:underline;padding:10px 0;min-height:44px;font-size:.95em!important}
+.cc-msg{min-height:1.6em;margin:8px 0 0;font-size:.95em;color:#7fe3a8}
+.cc-msg.warn{color:#ffd98a}
+.cc-tool :focus-visible,.cc-copy:focus-visible,.cc-py button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.cc-shot{border-left:4px solid var(--accent2);background:#1d2130;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:.93em;line-height:1.5}
+.cc-notes{list-style:none;margin:10px 0 0;padding:0;font-size:.92em;line-height:1.5;color:var(--muted)}
+.cc-notes li{margin:4px 0;padding-left:16px;position:relative}
+.cc-notes li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:currentColor}
+.cc-names{margin:14px 0 0}
+.cc-names .r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(5.5em,auto);gap:8px;align-items:center;margin-bottom:8px;font-size:.92em;color:var(--muted)}
+.cc-verdict{border-radius:12px;padding:14px 16px;margin:0 0 14px;font-weight:600;line-height:1.45;border:1px solid var(--line);background:#0b0f17}
+.cc-verdict.ok{border-color:#2f8f5b;background:#12281d}
+.cc-verdict.warn{border-color:#a07a1c;background:#2a2312}
+.cc-verdict.bad{border-color:var(--accent);background:#2d1219}
+.cc-verdict span{display:block;font-weight:400;font-size:.93em;margin-top:3px}
+.cc-clips{list-style:none;margin:14px 0 0;padding:0}
+.cc-clips>li{border-top:1px solid var(--line);padding:10px 0}
+.cc-clips .h{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.cc-tag{font-size:.8em;font-weight:700;border-radius:999px;padding:2px 10px;text-align:center;white-space:nowrap;border:1px solid currentColor}
+.cc-tag.ok{color:#7fe3a8}.cc-tag.warn{color:#ffd98a}.cc-tag.bad{color:#ff9fb0}
+.cc-clips code{display:block;overflow-wrap:anywhere;margin-top:6px;color:var(--muted);font-size:.84em}
+.cc-empty{color:var(--muted);border:1px dashed #3a4153;border-radius:12px;padding:18px;font-size:.95em;margin:0}
+.cc-cmd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0;background:#0b0f17;border:1px solid #2a3142;border-radius:8px;padding:6px 6px 6px 14px}
+.cc-cmd code{flex:1 1 200px;overflow-wrap:anywhere}
+.cc-copy{background:#262c3a;color:var(--text);border:1px solid #5b6478;border-radius:8px;min-height:44px;padding:0 16px;font-size:.92em}
+.cc-py pre{white-space:pre;word-break:normal;font-size:.86em;max-height:none}
+.cc-try{display:inline-block;font-size:.8em;font-weight:600;color:#ffd98a;border:1px solid #a07a1c;border-radius:999px;padding:0 9px;white-space:nowrap}
+.cc-try.y{color:#7fe3a8;border-color:#2f8f5b}
+.cc-fig{margin:18px 0}
+.cc-fig figcaption{color:var(--muted);font-size:.9em;margin-top:8px}
+.cc-nums td:first-child{min-width:12em}
+.cc-nums td:nth-child(2){white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:800px){
+.cc-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 0 16px}
+.cc-hero h1{font-size:1.9em}
+.cc-hero .lead{font-size:1.02em}
+.cc-hero>div{display:contents}
+.cc-hero h1,.cc-hero .lead{margin:0}
+.cc-act,.cc-proof{margin:0}
+.cc-got{order:1;padding:14px}
+.cc-proof{order:2}
+.cc-out{grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}
+.cc-m{display:block}
+#form{scroll-margin-top:12px}
+.cc-act .cta{width:100%;text-align:center}
+main{padding:0 16px 48px}
+.cc-tool{padding:18px 14px 18px;margin-left:-6px;margin-right:-6px}
+.cc-two{grid-template-columns:minmax(0,1fr);gap:16px}
+.cc-stick{position:static}
+.cc-tool textarea{font-size:16px;min-height:170px}
+.cc-names .r{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.cc-names .r output{grid-column:1/-1}
+.cc-btns .cta{width:100%;text-align:center}
+.cc-clips .h{grid-template-columns:3.6em 1fr auto;gap:8px}
+h2{font-size:1.4em}
+}
+@media(max-width:600px){
+.cc-stack tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cc-stack tr:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0)}
+.cc-stack td{display:block;border:0;padding:0;white-space:normal!important}
+.cc-stack td:first-child{font-weight:600;margin-bottom:2px}
+.cc-stack.t td:nth-child(3),.cc-nums td:nth-child(2){color:var(--muted);font-size:.93em}
+.cc-stack.t td:nth-child(3)::before{content:"Cost: "}
+.cc-nums td:nth-child(2)::before{content:"Tries: "}
+}
+@media(max-width:430px){.cc-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
+<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
+<nav><a href="./">Home</a><a href="tools/">Free tools</a><a href="#faq">FAQ</a></nav></header>
+<main>
+<div class="cc-hero">
+<div>
+<h1>How to clip with Claude for free</h1>
+<p class="lead">You don’t need Claude Code. Paste one question and your transcript into a normal Claude chat and you get five clips for Shorts, each with a start time, an end time and a line that cuts it.</p>
+<div class="cc-act"><button type="button" class="cta" id="copy-top">Copy the question</button><a class="cta secondary" href="#form">Fit it to my video</a>
+<p class="cc-msg" id="msg-top" role="status" style="margin:0;min-height:0;width:100%"></p>
+<p class="cc-m" style="margin:0;font-size:.95em">You can ask Claude on your phone. For the cutting you need a computer. <a class="cc-link" id="tomypc" style="display:inline-block" href="mailto:?subject=How%20to%20clip%20with%20Claude&amp;body=Open%20this%20on%20the%20PC%3A%20https%3A%2F%2Fwordcaps.onkeljaulana.com%2Fclip-with-claude.html%3Fr%3Dmail-self">Send this page to my PC</a></p></div>
+<p class="cc-proof">In my tests, with Sonnet on a paid plan, it found the moon passage of a 35-minute speech six times out of six. It missed a sniper fight in my 72-minute stream six times out of six, until I typed “Clip that.” under it and told Claude what that means (one checkbox in step 1). There’s no sign-up here, and the page checks Claude’s answer before you cut.</p>
+</div>
+<figure class="cc-got">
+<div class="cc-bar" aria-hidden="true"><i style="left:55.4%;width:1.3%"></i><i style="left:60.7%;width:1.3%"></i><i style="left:64.2%;width:1.3%"></i><i style="left:66%;width:1.3%"></i><i style="left:90.5%;width:1.3%"></i></div>
+<div class="cc-scale" aria-hidden="true"><span>0:00</span><span>34:45</span></div>
+<div class="cc-out"><img src="clip-with-claude_clip.jpg" width="324" height="576" decoding="async" alt="A finished vertical clip: a man speaks at a lectern, with the captions NOT BECAUSE">
+<ol>
+<li><span>22:55</span><span>We choose to go to the moon <small>26.6 s</small></span></li>
+<li><span>31:27</span><span>Space is there <small>20.7 s</small></span></li>
+<li><span>22:18</span><span>There is no strife <small>20.0 s</small></span></li>
+<li><span>21:06</span><span>We set sail on this new sea <small>26.3 s</small></span></li>
+<li><span>19:16</span><span>We mean to lead it <small>25.4 s</small></span></li>
+</ol></div>
+<figcaption>What came back for a 35-minute speech on December 22, 2026: five clips, all under 30 seconds. The picture is from the first one, cropped and captioned afterwards.</figcaption>
+</figure>
+</div>
+<p class="note cc-free"><b>What “for free” means here:</b> Claude’s free plan includes Sonnet with limited usage (<a href="https://claude.com/pricing">claude.com/pricing</a>, checked December 25, 2026), and ffmpeg, which does the cutting, costs nothing. My own tests ran on a <b>paid plan</b>. I haven’t tried how many long transcripts the free plan takes before it makes you wait. If you clip for clients or a business, read <a href="https://www.anthropic.com/legal/consumer-terms">Anthropic’s terms</a> for your plan and country first. This guide is by the maker of WordCaps 2, not by Anthropic.</p>
+
+<section class="cc-tool" id="question" aria-labelledby="h-q">
+<h2 id="h-q"><b aria-hidden="true">1</b> Build your question</h2>
+<p class="cc-sub">All three boxes run in your browser. Nothing you type or paste here is sent anywhere.</p>
+<div class="cc-two">
+<form id="form" autocomplete="off">
+<p class="cc-m" style="margin:0 0 12px"><b>Fit it to your video.</b> The question above changes with every field.</p>
+<div class="cc-fields">
+<div><label class="f" for="len">Recording length</label><input type="text" id="len" inputmode="text" placeholder="35" aria-describedby="len-h" spellcheck="false"><span class="cc-hint" id="len-h">Minutes, or 1:12:21</span></div>
+<div id="file-w"><label class="f" for="file">File name</label><input type="text" id="file" placeholder="speech.mp4" aria-describedby="file-h" spellcheck="false" autocapitalize="off"><span class="cc-hint" id="file-h">With the ending. Right click the file, Properties, if Windows hides it.</span></div>
+</div>
+<fieldset id="fs-max"><legend>How long can a clip be?</legend>
+<div class="cc-row2">
+<label class="cc-opt"><input type="radio" name="max" value="30" checked><span>Under 30 seconds</span></label>
+<label class="cc-opt"><input type="radio" name="max" value="60"><span>Under 60 seconds</span></label>
+</div></fieldset>
+<fieldset id="fs-cut"><legend>How do you cut?</legend>
+<label class="cc-opt"><input type="radio" name="cut" value="lines" checked><span>With lines Claude writes <small>Free, no editor needed. You paste them into the terminal.</small></span></label>
+<label class="cc-opt"><input type="radio" name="cut" value="srt"><span>In CapCut or DaVinci Resolve <small>You get a subtitle file with a block over every clip.</small></span></label>
+</fieldset>
+<fieldset id="fs-pic"><legend>Who’s in the picture?</legend>
+<label class="cc-opt"><input type="radio" name="pic" value="middle" checked><span>One person, in the middle</span></label>
+<label class="cc-opt"><input type="radio" name="pic" value="side"><span>One person, off to one side <small>Needs a screenshot</small></span></label>
+<label class="cc-opt"><input type="radio" name="pic" value="facecam"><span>A game with a facecam <small>Needs a screenshot</small></span></label>
+<label class="cc-opt"><input type="radio" name="pic" value="two"><span>Two people, left and right <small>The camera has to stay put</small></span></label>
+<label class="cc-opt"><input type="radio" name="pic" value="vertical"><span>It’s already vertical</span></label>
+<span class="cc-hint" id="pic-h" hidden>You do the vertical crop in your editor. <a href="#editor">How that works</a></span>
+<div id="size-w" hidden style="margin-top:12px"><label class="f" for="size">Size of your recording</label><input type="text" id="size" value="1920x1080" list="sizes" aria-describedby="size-h" spellcheck="false" style="max-width:220px"><datalist id="sizes"><option value="1920x1080"><option value="2560x1440"><option value="3840x2160"><option value="1280x720"></datalist><span class="cc-hint" id="size-h">Right click the file, Properties, Details: frame width and height</span></div>
+</fieldset>
+<label class="cc-opt"><input type="checkbox" id="call"><span>I say “clip that” after the good moments <small>Say it as a sentence when nobody else is talking: “Okay, that was a good one. Clip that.” If it isn’t in your text, type it in there.</small></span></label>
+<div class="cc-m" style="margin-top:14px"><button type="button" class="cta big" id="copy-q2">Copy it with my values</button><p class="cc-msg" id="msg-q2" role="status"></p></div>
+</form>
+<div class="cc-stick">
+<div class="cc-paper" id="q">Here is the transcript of a <mark class="eg">35</mark>-minute recording with times. Find the five best clips for Shorts, best first. Each one under 30 seconds. If a long pause makes a good clip too long, tell me which part to cut out. Every clip has to make sense on its own, start with a strong line and end on a finished sentence. For each clip give me start time, end time and one sentence why. Then write one line per clip that I can paste, with half a second added at the end: ffmpeg -nostdin -ss START -to END -i <mark class="eg">speech.mp4</mark> -vf "crop=ih*9/16:ih,scale=1080:1920" clip1.mp4</div>
+<p class="cc-shot" id="shot" hidden><b>Screenshot:</b> play your recording full screen, press Windows + PrtScn, then drag the picture from Pictures, Screenshots into the same chat.</p>
+<button type="button" class="cta big" id="copy-q">Copy the question</button>
+<p class="cc-msg" id="msg-q" role="status"></p>
+<p class="cc-hint" style="margin-top:0">Paste it into a new <a href="https://claude.ai/new">Claude chat</a>, then your text under it. <span id="tested">This exact wording went through 30 test runs on December 22, 2026.</span></p>
+</div>
+</div>
+</section>
+
+<section class="cc-tool" id="text" aria-labelledby="h-t">
+<h2 id="h-t"><b aria-hidden="true">2</b> Clean up your text with times</h2>
+<p class="cc-sub">Paste a YouTube transcript, an .srt or a .vtt. You get one line per sentence or caption, each with start and end. If you don’t have a transcript yet, <a href="#transcript">there are six ways to get one below.</a></p>
+<div class="cc-two">
+<div>
+<label class="f" for="in">Your text</label>
+<textarea id="in" spellcheck="false" placeholder="0:01
+This morning's program will be opened by
+0:07
+followed by the invocation"></textarea>
+<div class="cc-names" id="names" role="group" aria-label="Replace names">
+<p class="cc-hint" style="margin:0 0 8px"><b>Replace names</b> before the text goes to Claude:</p>
+<div id="name-rows"></div>
+<button type="button" class="cc-link" id="name-add">+ another name</button>
+</div>
+</div>
+<div>
+<label class="f" for="out">Clean lines</label>
+<textarea id="out" readonly spellcheck="false" placeholder="[0:00:01.0 - 0:00:07.0] This morning's program will be opened by"></textarea>
+<p class="cc-msg" id="stat" role="status"></p>
+<ul class="cc-notes" id="notes"></ul>
+<div class="cc-btns" style="margin-top:12px"><button type="button" class="cta" id="copy-both" disabled>Copy question + text</button><button type="button" class="cta secondary" id="copy-t" disabled>Copy only the text</button></div>
+<p class="cc-msg" id="msg-t" role="status"></p>
+<p class="cc-hint" style="margin-top:0">I ran my tests from the command line, not in the chat window. If the chat turns your text into a file, paste the question once more next to it.</p>
+</div>
+</div>
+</section>
+
+<section class="cc-tool" id="check" aria-labelledby="h-c">
+<h2 id="h-c"><b aria-hidden="true">3</b> Check Claude’s answer before you cut</h2>
+<p class="cc-sub">Paste the whole answer. The page reads every line and tells you if one doesn’t start with ffmpeg, if a time lies outside your video, and how long each clip runs.</p>
+<div class="cc-two">
+<div>
+<label class="f" for="ans">Claude’s answer</label>
+<textarea id="ans" spellcheck="false" style="min-height:300px" placeholder="ffmpeg -nostdin -ss 00:22:55.5 -to 00:23:22.6 -i speech.mp4 …"></textarea>
+<button type="button" class="cc-link" id="example">See it with a real answer</button>
+</div>
+<div>
+<p class="cc-demo" id="demo" hidden><b>Example:</b> five lines Claude wrote for my 35-minute speech on December 22, 2026. Your fields in step 1 stay as they are.</p>
+<div class="cc-verdict" id="verdict" role="status" hidden></div>
+<div id="res" hidden>
+<div class="cc-bar" id="bar" aria-hidden="true"></div>
+<div class="cc-scale" aria-hidden="true"><span>0:00</span><span id="bar-end"></span></div>
+<ol class="cc-clips" id="clips"></ol>
+</div>
+<p class="cc-empty" id="empty">The check shows up here as soon as you paste something.</p>
+<div class="cc-btns" id="acts" style="margin-top:14px" hidden><button type="button" class="cta" id="fix-n" hidden>Use my file name</button><button type="button" class="cta" id="copy-l">Copy the lines</button><button type="button" class="cta" id="save-s">Save clips.srt</button><button type="button" class="cta secondary" id="copy-s">Copy the subtitle part</button></div>
+<p class="cc-msg" id="msg-c" role="status"></p>
+</div>
+</div>
+</section>
+
+<article>
+<h2 id="steps">How do I clip a video with Claude, step by step?</h2>
+<ol>
+<li data-step="Get the text with times">Get the text of your video, with times. On YouTube, open the description and click “Show transcript”. <a href="#transcript">Five other ways are below.</a></li>
+<li data-step="Take the names out">Paste it into box 2 and replace any names. The video stays on your PC, the text goes to Claude.</li>
+<li data-step="Ask Claude">Build the question in box 1, copy it with your text and send both in a new Claude chat. I tested with Sonnet.</li>
+<li data-step="Check the answer">Paste Claude’s answer into box 3. It tells you if a line is wrong, too long or doesn’t belong there.</li>
+<li data-step="Cut">Paste the checked lines into a terminal in the folder with your video, or load the subtitle file into your editor and cut along its blocks. This part needs a computer.</li>
+<li data-step="Listen to the ends">Listen to the end of every clip. If it catches the next sentence, take the half second off again.</li>
+</ol>
+<p>Only clip recordings you made yourself or have permission to use. If other people talk in them, ask before you post them or send their words to an AI.</p>
+
+<h2 id="transcript">Where do I get a transcript with times?</h2>
+<table class="cc-stack t">
+<tr><th>What you have</th><th>What to do</th><th>Cost</th></tr>
+<tr><td>Your own YouTube video, with captions</td><td>Description → <b>Show transcript</b>, then copy the text. YouTube only gives start times, so check the ends by ear. <span class="cc-try y">6 test runs with text in this format</span></td><td>free</td></tr>
+<tr><td>Subtitles from your editor</td><td>Export them as SRT, open the file in Notepad, copy everything. <span class="cc-try y">6 test runs with an SRT from WordCaps 2</span></td><td>free</td></tr>
+<tr><td>Nothing yet, Windows 11</td><td>Clipchamp comes with it: <b>Captions → Transcribe media</b>, then download the captions. The sound goes to Microsoft for that. <span class="cc-try">not tried</span></td><td>free, needs a Microsoft account</td></tr>
+<tr><td>Nothing yet, and it should stay on your PC</td><td><a href="https://github.com/SubtitleEdit/subtitleedit">Subtitle Edit</a>: <b>Video</b> menu, speech to text, from its manual. <span class="cc-try">not tried</span></td><td>free</td></tr>
+<tr><td>Nothing yet, and Python doesn’t scare you</td><td><a href="#script">My script, nine lines.</a> It stays on your PC too. <span class="cc-try y">tried</span></td><td>free</td></tr>
+<tr><td>Nothing yet, and you’d rather click</td><td><a href="./">WordCaps 2</a>, the app this site is about, writes a whole recording to SRT on your PC. 10 minutes of audio (one minute, repeated) took it about 3 minutes on my desktop (Ryzen 7 5800X, December 22, 2026).</td><td>$16.49 once (tax, if applicable, is added at checkout)</td></tr>
+</table>
+<details class="cc-py" id="script"><summary>The free script, nine lines of Python</summary>
+<p>It writes <code>transcript.txt</code> with the start and end of every sentence. A 6:39 video took 6:00 on my processor (Ryzen 7 5800X). The 35-minute speech took 70 seconds on my graphics card (RTX 2080).</p>
+<div class="cc-cmd"><code>winget install Python.Python.3.12</code><button type="button" class="cc-copy">Copy</button></div>
+<div class="cc-cmd"><code>pip install faster-whisper</code><button type="button" class="cc-copy">Copy</button></div>
+<p class="muted">Run the second line in a new terminal. The first video takes longer, because the speech model is downloaded once.</p>
+<pre><code id="py">import sys
+from faster_whisper import WhisperModel
+model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+words = []
+for s in model.transcribe(sys.argv[1], vad_filter=True, word_timestamps=True)[0]: words += s.words; print(s.text)
+clock = lambda t: "%d:%02d:%04.1f" % (t // 3600, t % 3600 // 60, int(t % 60 * 10) / 10)
+cuts = [0] + [i for i in range(1, len(words)) if words[i-1].word[-1] in ".?!" or int(2 * (words[i].start - words[i-1].end))] + [len(words)]
+lines = [f"[{clock(words[a].start)} - {clock(words[b-1].end)}]" + "".join(w.word for w in words[a:b]) for a, b in zip(cuts, cuts[1:])]
+open("transcript.txt", "w", encoding="utf-8").write("\n".join(lines))</code></pre>
+<div class="cc-btns"><button type="button" class="cta secondary" id="py-save">Save transcribe.py</button><button type="button" class="cta secondary" id="py-copy">Copy the script</button></div>
+<p class="cc-msg" id="msg-p" role="status"></p>
+<p>Put it next to your video, then:</p>
+<div class="cc-cmd"><code>python transcribe.py speech.mp4</code><button type="button" class="cc-copy">Copy</button></div>
+<ul>
+<li>If you have an NVIDIA card, change <code>"cpu"</code> to <code>"cuda"</code>.</li>
+<li><b>No module named ‘faster_whisper’:</b> run the pip line again.</li>
+<li><b>cublas64_12.dll is not found:</b> change <code>"cuda"</code> back to <code>"cpu"</code>.</li>
+<li><b>Another DLL is missing:</b> <code>winget install Microsoft.VCRedist.2015+.x64</code></li>
+</ul>
+</details>
+
+<h2 id="cut">How do I cut the clips without an editor?</h2>
+<p>With <b>ffmpeg</b>, a free program that runs in the terminal. You install it once, after that every cut is copy and paste.</p>
+<ol>
+<li>Right click an empty spot in the folder with your video, then <b>Open in Terminal</b>.</li>
+<li>Paste this and press Enter. If Windows asks you to agree to terms, read them and answer.
+<div class="cc-cmd"><code>winget install Gyan.FFmpeg</code><button type="button" class="cc-copy">Copy</button></div></li>
+<li>Close that window and open a new one the same way. The old one doesn’t know ffmpeg yet.</li>
+<li>Paste the checked lines from <a href="#check">box 3</a> and press Enter. Windows may ask if you really want to paste several lines. The clips land in the same folder.</li>
+</ol>
+<p class="muted">I ran the cuts on my own Windows PC, where this ffmpeg package was already installed. I haven’t tried the install line on a fresh one. Keep a copy of your recording before you run anything. Box 3 looks at names, options and times, it can’t promise that a line does what you want. ffmpeg, Python and faster-whisper are made by other people and come with their own licenses. winget and pip load them from their sources, not from this site.</p>
+<div class="wc2box" id="captions-hint">
+<p><b>If the clips still need captions:</b> that’s why the question asks for clips under 30 seconds. The free version of WordCaps 2 puts word-by-word captions on the first 30 seconds of any video, with no watermark and no account, and the video stays on your PC. It runs on Windows only. If your editor already does captions for free, stay there.</p>
+<p><a href="./">Get the free version of WordCaps 2</a></p>
+</div>
+
+<h2 id="editor">Can I cut in CapCut or DaVinci Resolve instead?</h2>
+<p>Yes. Pick “In CapCut or DaVinci Resolve” in <a href="#question">box 1</a> and Claude writes a subtitle file with one block per clip. Paste the answer into box 3 and press <b>Save clips.srt</b>. All nine files from my tests were valid. I haven’t done the import myself, so the next steps come from the instructions:</p>
+<ul>
+<li><b>CapCut on a PC</b> <span class="cc-try">not tried</span> <b>Captions → Add captions</b>, then pick <code>clips.srt</code>. Cut at both edges of every block, then delete the block. If it doesn’t load, see <a href="import-srt-into-capcut.html">how to import an SRT into CapCut</a>.</li>
+<li><b>DaVinci Resolve</b> <span class="cc-try">not tried</span> Set the start timecode of your timeline to 00:00:00:00. Right click in the Media Pool, <b>Import Subtitle</b>. Right click the file, <b>Insert Selected Subtitles to Timeline Using Timecode</b>.</li>
+<li><b>Any other editor:</b> type in Claude’s start and end times.</li>
+<li><b>Vertical picture</b> <span class="cc-try">not tried</span> The subtitle file only has the times, so you do the crop yourself. Set the project to 9:16 and move the picture until the person is in the frame. With two people, put the video on two tracks, one above the other, and crop each to one person.</li>
+</ul>
+
+<h2 id="measured">Does clipping with Claude work? What I measured</h2>
+<p>Every number is from my own runs on December 22, 2026, with Claude Sonnet 5.6. Each try was a fresh conversation, sent from the command line on a paid plan, so the free chat may answer differently.</p>
+<figure class="cc-fig"><img class="wide" src="clip-with-claude_wall.jpg" width="1040" height="546" loading="lazy" decoding="async" alt="A curved wall of small pictures, one for every second of a 35-minute speech, with one vertical clip in front that shows the captions NOT BECAUSE">
+<figcaption>One small picture for every second of the speech. In front: the 20 seconds Claude picked with an older version of the question. Captions and crop were added afterwards.</figcaption></figure>
+<table class="cc-stack cc-nums">
+<tr><th>Recording</th><th>Tries</th><th>Result</th></tr>
+<tr><td>Speech, 34:45, one clear voice</td><td>6</td><td>The moon passage was on all six lists, five times in first place. Every clip stayed under 30 seconds.</td></tr>
+<tr><td>Food review in a car, 6:39, in German</td><td>6</td><td>The same joke came first all six times, with ten seconds of chewing already cut out.</td></tr>
+<tr><td>Game stream, 1:12:21, two languages, several voices</td><td>6</td><td>The same conversation was on all six lists. The sniper fight an hour in was on none.</td></tr>
+<tr><td>The same stream, “Clip that.” typed in after the fight, box not ticked</td><td>6</td><td>The fight was on three of six lists.</td></tr>
+<tr><td>The same stream, “Clip that.” typed in and the box ticked</td><td>6</td><td>The fight was on all six lists, first or second every time.</td></tr>
+<tr><td>Facecam with a screenshot, built from test pictures</td><td>16</td><td>All 80 lines put the face on top and the game below. I ran 13 of them and looked.</td></tr>
+<tr><td>Two people, left and right</td><td>4</td><td>Right every time. Checked on a test picture, no real podcast yet.</td></tr>
+<tr><td>Under 60 seconds instead of 30</td><td>6</td><td>30 clips, the longest 53.5 seconds.</td></tr>
+<tr><td>Subtitle file for the editor</td><td>9</td><td>Nine valid files, blocks in the right order.</td></tr>
+</table>
+<p>I also counted the cut lines: 342 lines in 68 answers, and every one started with ffmpeg.</p>
+
+<h2 id="misses">Where does Claude miss the good parts?</h2>
+<p><b>When nobody says it out loud.</b> Claude reads the text, it never sees the video. In the text of my stream, the sniper fight is the word “cracked” four times and one swear word. So I typed “Clip that.” under it and ticked the box in the question. That took it from none of six lists to all six. Without the extra sentence in the question it was three of six. It still worked when the call came 15 seconds late.</p>
+<p><b>When you call it while others talk.</b> I mixed a computer voice into the stream’s sound to see if the call reaches the transcript. In quiet spots the full sentence “Okay, that was a good one. Clip that.” came through five times out of six, over other voices never. If it’s missing, type it into your text.</p>
+<p><b>When a pause sits in the middle.</b> The joke in my car is 36 seconds long, and ten of them are chewing. An older question asked for the best 20 seconds and stopped before the punchline four times out of six. That’s why the question now asks which part to cut out.</p>
+<p><b>When you sit at the edge.</b> The plain line takes the middle of the picture. If your head isn’t there, pick “off to one side” and add a screenshot.</p>
+
+<h2 id="fixes">What goes wrong most often?</h2>
+<table class="cc-stack">
+<tr><th>What you see</th><th>What helps</th></tr>
+<tr><td><code>ffmpeg</code> is not recognized</td><td>Close the terminal and open a new one in the same folder.</td></tr>
+<tr><td>No such file or directory</td><td>The name in the line isn’t the name of your file, or the terminal sits in another folder. Box 3 compares the names.</td></tr>
+<tr><td>File ‘clip1.mp4’ already exists</td><td>ffmpeg leaves clips from an earlier try alone. Move or rename the old ones.</td></tr>
+<tr><td>The clip catches the next sentence</td><td>Take the half second at the end off again.</td></tr>
+<tr><td>A line that doesn’t start with ffmpeg</td><td>Don’t paste it. A transcript you got from someone else can contain text that is meant for Claude, not for you.</td></tr>
+<tr><td>Ã¤ or â€™ in your text</td><td>The file was read in the wrong encoding. <a href="tools/srt-to-utf-8/">Fix it here, free.</a></td></tr>
+</table>
+
+<h2 id="faq">FAQ</h2>
+<details class="faq" open><summary>Can Claude watch my video?</summary><p>No. Claude’s help page lists documents and images for upload, no video files. It works from the transcript, and from a screenshot if you add one.</p></details>
+<details class="faq"><summary>Do I need Claude Code to clip videos?</summary><p>No. A normal chat is enough: it gives you the times and the cut lines, and you paste them yourself. Claude Code isn’t part of the free plan (claude.com/pricing, December 25, 2026).</p></details>
+<details class="faq"><summary>Is it really free to clip with Claude?</summary><p>The free plan includes Sonnet with limited usage, and ffmpeg costs nothing. I tested on a paid plan and don’t know how many long transcripts the free plan takes before you have to wait.</p></details>
+<details class="faq"><summary>Is my video uploaded?</summary><p>No. The video stays on your PC. The text of it goes to Claude, and a screenshot if you add one. The boxes on this page work in your browser and send nothing.</p></details>
+<details class="faq"><summary>How long can the recording be?</summary><p>The longest I tried was 72 minutes, about 36 KB of text in one message. That went through in every try. I haven’t tried a four-hour stream.</p></details>
+<details class="faq"><summary>Does this work on a Mac?</summary><p>The question and the boxes on this page work in any browser, and the cut lines are plain ffmpeg. I only ran the cuts on Windows 11. WordCaps 2 is Windows only.</p></details>
+<details class="faq"><summary>Does Claude pick the same clips every time?</summary><p>The strongest ones, yes: the moon passage was on six of six lists. The other places change from try to try, and so do the exact cut points. Ask twice if you don’t like the first list.</p></details>
+<details class="faq"><summary>Can Claude put captions on the clips?</summary><p>This way doesn’t add captions. Your editor can, or a caption app like WordCaps 2, whose free version covers the first 30 seconds of any video.</p></details>
+
+<h2 id="captions">Captions for the finished clips</h2>
+<p>The captions in the picture above come from <b>WordCaps 2</b>, the app this site is about. In the five clips from the speech it got 2 words out of 276 wrong. In 26 seconds of me in a car in the rain, in German, it was three spots, and captioning them took 38 seconds, MP4 included (my desktop, December 22, 2026). Try it on one of your own clips before you decide.</p>
+<div class="wc2box">
+<p><b>WordCaps 2:</b> German + English, 9 looks, one video at a time. The free version does the first 30 seconds of any video with everything in it, no watermark, no account. Longer clips and whole recordings: $16.49 once (tax, if applicable, is added at checkout). Windows 10/11, 64-bit. No upload, no subscription.</p>
+<p class="cta-row"><a class="cta" href="./">Get the free version</a><a class="cta secondary" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=guide&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fguide-clip-with-claude.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p>
+</div>
+<p class="note">This page is not affiliated with Anthropic, and Anthropic doesn’t sponsor or endorse it. Claude, YouTube, CapCut, DaVinci Resolve, Clipchamp, Microsoft, Windows, NVIDIA, AMD Ryzen, Python, Subtitle Edit, FFmpeg and other names belong to their owners. They are named only to explain how to use them. Speech: John F. Kennedy, Rice University, 1962, film by <a href="https://archive.org/details/John-F-Kennedy_Speech_Rice-Stadium">NASA</a>, public domain. Colors are brightened, the crop follows his head and the seal on the lectern is removed. Neither NASA nor anyone shown here endorses this page or the app.</p>
+</article></main>
+<footer>WordCaps 2 · <a href="./">Home</a> · <a href="tools/">Free tools</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="how-to-make-word-by-word-captions.html">Word-by-word captions</a> · <a href="import-srt-into-capcut.html">SRT into CapCut</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles free</a> · <a href="srt-generator-from-video-free.html">SRT from video</a> · <a href="shift-subtitle-timing.html">Shift subtitle timing</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<script id="tool">
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+
+/* ---- small helpers ---- */
+var pad=function(n){return(n<10?'0':'')+n};
+/* 0:00:01.8, cut off after one digit, same as in the tested transcripts */
+function clock(s){var t=Math.floor(s*10+1e-6);return Math.floor(t/36000)+':'+pad(Math.floor(t/600)%60)+':'+pad(Math.floor(t/10)%60)+'.'+t%10}
+function short(s){var t=Math.round(s*10),h=Math.floor(t/36000),m=Math.floor(t/600)%60,r=pad(Math.floor(t/10)%60)+(t%10?'.'+t%10:'');return h?h+':'+pad(m)+':'+r:m+':'+r}
+function srtClock(s){var t=Math.round(s*1000);return pad(Math.floor(t/3600000))+':'+pad(Math.floor(t/60000)%60)+':'+pad(Math.floor(t/1000)%60)+','+('00'+t%1000).slice(-3)}
+function secs(v){v=String(v).replace(',','.');if(!/^(\d+:){0,2}\d+(\.\d+)?$/.test(v))return NaN;return v.split(':').reduce(function(a,b){return a*60+parseFloat(b)},0)}
+function r1(n){return Math.round(n*10)/10}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+function radio(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+
+/* ---- 1. the question. Every sentence was tested as it stands: only length, file name and size change ---- */
+function question(o){
+  var an=/^(8\d*|11|18)$/.test(o.min)?'an ':'a ',lines=o.cut==='lines',s=[];
+  var add=function(t,k){s.push({t:t,k:k||''})};
+  add('Here is the transcript of '+an);add(String(o.min),'min');
+  add('-minute recording with times. Find the five best clips for Shorts, best first. Each one under '+o.max+' seconds.'
+    +(o.call?' If I say "clip that", I mean what happened right before it.':'')
+    +' If a long pause makes a good clip too long, tell me which part to cut out. Every clip has to make sense on its own, start with a strong line and end on a finished sentence. For each clip give me start time, end time and one sentence why.');
+  if(!lines){add(' Then write the five clips as one SRT file, in the order they happen in the recording, one block per clip, with the rank and a short title as the text. If a part has to come out, make that clip two blocks.');return s}
+  add(' Then write one line per clip that I can paste, with half a second added at the end: ffmpeg -nostdin -ss START -to END -i ');add(o.file,'file');
+  add((o.pic==='middle'?' -vf "crop=ih*9/16:ih,scale=1080:1920"':'')+' clip1.mp4');
+  if(o.pic==='side'){add('\nMake them vertical, 1080x1920, no black bars. My recording is ');add(o.size,'size');add(', the screenshot shows the picture. Keep the person in the frame.')}
+  if(o.pic==='facecam'){add('\nMake them vertical, 1080x1920, no black bars. My recording is ');add(o.size,'size');add(', the screenshot shows where my facecam is. Put the facecam on top and the game below it.')}
+  if(o.pic==='two'){add('\nMake them vertical, 1080x1920. My recording is ');add(o.size,'size');add(' and two people sit in it, one on the left, one on the right. Put the left one on top and the right one below, same size.')}
+  return s;
+}
+/* how often each exact wording went through a test run on December 22, 2026 */
+var RUNS={'lines|30|middle|0':30,'lines|30|middle|1':24,'lines|30|vertical|0':12,'lines|60|middle|0':6,'lines|30|side|0':4,'lines|30|facecam|0':16,'lines|30|two|0':4,'srt|30||0':9};
+
+function readLength(v){
+  v=v.trim().toLowerCase();if(!v)return null;var m,s;
+  if(/^\d+:\d{1,2}(:\d{1,2})?$/.test(v)){if(v.split(':').slice(1).some(function(x){return+x>59}))return{err:'Minutes and seconds only go up to 59, like 1:12:21.'};s=secs(v)}
+  else if((m=/^(\d+[.,]\d+)\s*h(?:ours?|rs?)?$/.exec(v)))return ok(parseFloat(m[1].replace(',','.'))*3600,false);
+  else if((m=/^(\d+)\s*h(?:ours?)?\s*(?:(\d+)\s*(?:m|min|minutes?)?)?$/.exec(v)))return ok(m[1]*3600+(m[2]||0)*60,false);
+  else if((m=/^(\d+(?:[.,]\d+)?)\s*(?:m|mins?|minutes?)?$/.exec(v)))return ok(parseFloat(m[1].replace(',','.'))*60,false);
+  else return{err:'Write it as minutes, like 35, or as 1:12:21.'};
+  return ok(s,true);
+  function ok(sec,exact){return sec<1?{err:'That’s zero minutes.'}:sec>43200?{err:'That’s more than 12 hours. Write minutes, like 35, or 1:12:21.'}:{sec:sec,exact:exact,min:Math.max(1,Math.round(sec/60)),two:/^\d+:\d{1,2}$/.test(v)}}
+}
+function readFile(v){
+  var raw=v.trim().replace(/^["']+|["']+$/g,''),n=raw.split(/[\\/]/).pop().trim(),notes=[];
+  if(!n)return null;
+  if(n!==raw)notes.push('I only took the name. Your folders stay out of the chat.');
+  if(/[<>:"|?*]/.test(n))return{err:'Windows doesn’t allow < > : " | ? * in a file name.'};
+  if(/[$`%]/.test(n))notes.push('Rename the file first: the terminal can misread $, % and ` in a name.');
+  if(!/\.[a-z0-9]{2,4}$/i.test(n))notes.push('Add the ending, like .mp4, or ffmpeg won’t find the file.');
+  var q=/[^\p{L}\p{N}._-]/u.test(n);if(q)notes.push('The name has spaces or signs in it, so I put it in quotes.');
+  return{name:n,arg:q?'"'+n+'"':n,notes:notes};
+}
+function readSize(v){var m=/^\s*(\d{3,5})\s*[x×*]\s*(\d{3,5})\s*$/i.exec(v);return m?{t:m[1]+'x'+m[2]}:{err:'Write it like 1920x1080.'}}
+
+var state={};
+function hint(id,text,warn){var e=$(id);e.textContent=text;e.classList.toggle('warn',!!warn)}
+function build(){
+  var len=readLength($('len').value),file=readFile($('file').value),size=readSize($('size').value);
+  var o={cut:radio('cut'),max:+radio('max'),pic:radio('pic'),call:$('call').checked};
+  var fromText=!len&&text.lines.length?Math.max(1,Math.round(text.end/60)):0;
+  o.min=len&&!len.err?len.min:fromText||35;
+  o.file=file&&!file.err?file.arg:'speech.mp4';o.size=size.err?'1920x1080':size.t;
+  var srt=o.cut==='srt',needs=!srt&&/side|facecam|two/.test(o.pic);
+  $('fs-pic').disabled=srt;$('file').disabled=srt;$('size-w').hidden=!needs;$('pic-h').hidden=!srt;
+  hint('len-h',len&&len.err?len.err:len&&len.two&&len.sec<600?'Read as '+short(len.sec)+' minutes. For hours write 1:12:00.':fromText?'Taken from your text: '+plural(fromText,'minute')+'.':'Minutes, or 1:12:21',len&&len.err);
+  hint('file-h',srt?'Not needed for a subtitle file.':file&&file.err?file.err:file&&file.notes.length?file.notes.join(' '):'With the ending. Right click the file, Properties, if Windows hides it.',!srt&&file&&(file.err||/Add|Rename/.test(file.notes.join())));
+  hint('size-h',size.err||'Right click the file, Properties, Details: frame width and height',size.err);
+  $('shot').hidden=srt||!/side|facecam/.test(o.pic);
+  var seg=question(o),box=$('q');box.textContent='';
+  var own={min:!!(len&&!len.err)||!!fromText,file:!!(file&&!file.err),size:!size.err};
+  seg.forEach(function(p){if(!p.k){box.appendChild(document.createTextNode(p.t));return}
+    var m=document.createElement('mark');m.textContent=p.t;if(!own[p.k])m.className='eg';box.appendChild(m)});
+  var key=[o.cut,o.max,srt?'':o.pic,o.call?1:0].join('|'),n=RUNS[key];
+  $('tested').textContent=(n?'This exact wording went through '+n+' test runs on December 22, 2026.':'I tested every sentence in it on December 22, 2026, but not in this exact mix.')
+    +(needs&&o.size!=='1920x1080'?' The picture part I only tested with 1920x1080.':'');
+  state={q:seg.map(function(p){return p.t}).join(''),o:o,len:len&&!len.err?len:null,file:file&&!file.err?file:null,
+    eg:[own.min?'':'35 minutes',srt||own.file?'':'speech.mp4'].filter(Boolean)};
+}
+
+/* ---- 2. text with times ---- */
+var T='(?:\\d{1,3}:)?\\d{1,2}:\\d{2}(?:[.,]\\d{1,3})?';
+var CUE=new RegExp('^\\s*('+T+')\\s*-{1,2}>\\s*('+T+')(?:\\s.*)?$');
+var RANGE=new RegExp('^\\s*[\\[(]?\\s*('+T+')\\s*(?:-|–|—|to)\\s*('+T+')\\s*[\\])]?\\s*:?\\s*(.*)$');
+var STAMP=new RegExp('^\\s*[\\[(]?('+T+')[\\])]?\\s*(?:[-–—|:]\\s+)?(.*)$');
+function entities(s){return s.replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,'&')}
+function tidy(s){return entities(s.replace(/<v(?:\.[^\s>]*)?\s+([^>]+)>/g,'$1: ').replace(/<\/?[a-z\d:.][^>]*>/gi,'').replace(/\{\\[^}]*\}/g,'')).replace(/\s+/g,' ').trim()}
+function spoken(s){var h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=Math.floor(s)%60,a=[];if(h)a.push(plural(h,'hour'));if(m)a.push(plural(m,'minute'));if(x||!a.length)a.push(plural(x,'second'));return a.join(', ')}
+
+function readText(raw){
+  var r={lines:[],kind:'',skipped:[],notes:[],end:0};
+  var t=String(raw||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ');
+  if(!t.trim())return r;
+  var L=t.split('\n'),cues=[],cur=null,i,m,l;
+  if(L.some(function(x){return CUE.test(x)})){
+    r.kind=/^\s*WEBVTT/.test(t)?'vtt':'srt';
+    for(i=0;i<L.length;i++){l=L[i];
+      if((m=CUE.exec(l))){cur={a:secs(m[1]),b:secs(m[2]),raw:[]};cues.push(cur);continue}
+      if(l.indexOf('-->')>-1){r.skipped.push(l.trim());cur=null;continue}
+      if(!l.trim()){if(!l)cur=null;continue}
+      if(/^\s*\d+\s*$/.test(l)&&(L[i+1]||'').indexOf('-->')>-1){cur=null;continue}
+      if(cur)cur.raw.push(l);
+    }
+    /* YouTube's automatic .vtt repeats the last line in every caption */
+    var roll=/<\d{2}:\d{2}:\d{2}\.\d{3}>/.test(t),twice=0,k;
+    if(!roll){for(i=1;i<cues.length;i++)if(cues[i].raw.length>1&&tidy(cues[i].raw[0])===tidy(cues[i-1].raw[cues[i-1].raw.length-1]||''))twice++;roll=cues.length>4&&twice>cues.length*.4}
+    for(i=0;i<cues.length;i++){var c=cues[i],keep=c.raw.map(tidy).filter(Boolean);
+      if(roll&&i){k=cues[i-1].raw.map(tidy);keep=keep.filter(function(x){return k.indexOf(x)<0})}
+      c.t=keep.join(' ')}
+  }else{
+    var hits=0;L.forEach(function(x){if(STAMP.test(x))hits++});
+    if(hits<2&&(t.match(new RegExp('(?:^|[\\s\\[(])'+T+'(?=[\\s\\])]|$)','g'))||[]).length>3){r.kind='flat';return r}
+    if(!hits||(hits===1&&t.length>600)){r.kind='none';return r}
+    for(i=0;i<L.length;i++){l=L[i];
+      if((m=RANGE.exec(l))){r.kind=r.kind||'clean';cur={a:secs(m[1]),b:secs(m[2]),t:tidy(m[3])};cues.push(cur);continue}
+      if((m=STAMP.exec(l))){r.kind='youtube';cur={a:secs(m[1]),b:null,t:''};cues.push(cur);l=m[2]}
+      l=tidy(l);if(!l||!cur)continue;
+      if(cur.b===null){var sp=spoken(cur.a);if(l.toLowerCase().indexOf(sp)===0&&!cur.t)l=l.slice(sp.length).trim()}
+      if(!l||/^Chapter \d+:/.test(l)||/\((auto-generated|automatisch erzeugt)\)$/.test(l))continue;
+      cur.t+=(cur.t?' ':'')+l;
+    }
+  }
+  var back=0,turned=0;
+  for(i=1;i<cues.length;i++)if(cues[i].a<cues[i-1].a-1)back++;
+  if(back)cues.sort(function(x,y){return x.a-y.a});
+  for(i=0;i<cues.length;i++){var q=cues[i],nx=cues[i+1];
+    if(q.b!==null&&q.b<q.a){if(q.t)turned++;q.b=null}
+    if(q.b===null){q.b=nx&&nx.a>q.a?nx.a:q.a+Math.max(1.5,q.t.split(' ').length*.4);q.est=true}}
+  cues=cues.filter(function(x){return x.t});
+  /* one word per caption: put the words back into sentences, new line at a sentence end or a pause of half a second */
+  var wc=cues.map(function(x){return x.t.split(' ').length}).sort(function(a,b){return a-b});
+  if(cues.length>11&&wc[Math.floor(wc.length/2)]<=2){
+    var joined=[];cues.forEach(function(x){var p=joined[joined.length-1];
+      if(p&&!/[.!?…]["”’']?$/.test(p.t)&&x.a-p.b<.5&&p.t.split(' ').length<30){p.t+=' '+x.t;p.b=x.b}else joined.push({a:x.a,b:x.b,t:x.t})});
+    r.notes.push(['','Your file had single words. I put '+cues.length+' captions back into '+joined.length+' lines.']);cues=joined}
+  r.lines=cues;r.end=cues.reduce(function(a,x){return Math.max(a,x.b)},0);
+  if(r.kind==='youtube')r.notes.push(['','YouTube only gives start times, so each line ends where the next one starts. Check the ends of your clips by ear.']);
+  if(back)r.notes.push(['warn','The times jumped back '+plural(back,'time')+'. I sorted the lines, have a quick look.']);
+  if(turned)r.notes.push(['warn',plural(turned,'caption')+' ended before '+(turned===1?'it':'they')+' started. I used the next start instead.']);
+  if(r.skipped.length)r.notes.push(['warn','I left out '+plural(r.skipped.length,'caption')+' with a broken time: '+r.skipped.slice(0,3).join(' · ')]);
+  if(/Ã[\u0080-\u00bf¤¶¼Ÿ„–œ©¨]|â€/.test(t))r.notes.push(['warn','Some letters look broken, like Ã¤. The converter at /tools/srt-to-utf-8/ on this site fixes that.']);
+  return r;
+}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function swap(lines,pairs){
+  var n=pairs.map(function(){return 0});
+  var out=lines.map(function(x){var t=x.t;
+    pairs.forEach(function(p,i){if(!p[0])return;
+      t=t.replace(new RegExp('(^|[^\\p{L}\\p{N}_])('+esc(p[0])+')(?![\\p{L}\\p{N}_])','giu'),function(m,a){n[i]++;return a+p[1]})});
+    return{a:x.a,b:x.b,t:t}});
+  return{lines:out,n:n};
+}
+var text={lines:[],end:0,out:''};
+function rows(){return[].slice.call($('name-rows').children)}
+function addRow(){
+  var i=rows().length+1,d=document.createElement('div');d.className='r';
+  d.innerHTML='<input type="text" placeholder="Name" spellcheck="false" aria-label="Name '+i+'"><span>becomes</span><input type="text" value="Person '+i+'" spellcheck="false" aria-label="New name '+i+'"><output></output>';
+  $('name-rows').appendChild(d);d.addEventListener('input',clean);return d;
+}
+function clean(){
+  var raw=$('in').value,r=readText(raw),pairs=rows().map(function(d){var f=d.querySelectorAll('input');return[f[0].value.trim(),f[1].value.trim()||'Person']});
+  var s=swap(r.lines,pairs);
+  rows().forEach(function(d,i){d.querySelector('output').textContent=pairs[i][0]&&r.lines.length?(s.n[i]?plural(s.n[i],'time'):'not found'):''});
+  text={lines:s.lines,end:r.end,out:s.lines.map(function(x){return'['+clock(x.a)+' - '+clock(x.b)+'] '+x.t}).join('\n')};
+  $('out').value=text.out;
+  var has=!!s.lines.length,st=$('stat'),notes=r.notes.slice();
+  build();
+  st.classList.toggle('warn',!!raw.trim()&&!has);
+  st.textContent=!raw.trim()?'':has?plural(s.lines.length,'line')+', from '+short(s.lines[0].a)+' to '+short(r.end)
+    :r.kind==='flat'?'I can see times in this text, but the line breaks are missing. Copy it again so that every time starts a new line.':'I can’t find any times in this text, and Claude can’t name cut points without them. Copy the transcript with its timestamps, or open the .srt in Notepad and copy all of it.';
+  if(has){
+    var calls=(text.out.match(/clip that/gi)||[]).length;
+    if(calls&&!state.o.call)notes.push(['warn','Your text has “clip that” in it, '+plural(calls,'time')+'. Tick the box in step 1, so Claude knows what it means.']);
+    if(!calls&&state.o.call)notes.push(['warn','You ticked “clip that”, but it’s not in your text. Type it in on the left, right after the good moment.']);
+    if(state.len&&r.end>state.len.sec+(state.len.exact?2:45))notes.push(['warn','Your text runs to '+short(r.end)+', longer than the '+state.o.min+' minutes in step 1.']);
+  }
+  var ul=$('notes');ul.textContent='';
+  notes.forEach(function(n){var li=document.createElement('li');li.className=n[0];li.textContent=n[1];ul.appendChild(li)});
+  $('copy-both').disabled=$('copy-t').disabled=!has;
+}
+
+/* ---- 3. Claude's answer ---- */
+var VAL='-ss -to -t -i -vf -af -filter:v -filter:a -filter_complex -lavfi -map -c -c:v -c:a -codec -codec:v -codec:a -vcodec -acodec -crf -cq -cq:v -qp -q:v -q:a -rc -rc:v -preset -tune -profile:v -level -b:v -b:a -maxrate -bufsize -pix_fmt -r -fps_mode -vsync -s -aspect -ar -ac -movflags -avoid_negative_ts -threads -async -loglevel -v -g -hwaccel -map_metadata -max_muxing_queue_size'.split(' ');
+var FLAG='-nostdin -y -n -an -vn -sn -dn -hide_banner -shortest -accurate_seek -stats -nostats'.split(' ');
+function split(s){
+  var out=[],cur='',q='',has=false,meta='',i,c;
+  for(i=0;i<s.length;i++){c=s[i];
+    if(q){if(c===q)q='';else{if(q==='"'&&(c==='`'||c==='$'))meta+=c;cur+=c}}
+    else if(c==='"'||c==="'"){q=c;has=true}
+    else if(/\s/.test(c)){if(cur||has)out.push(cur);cur='';has=false}
+    else{if(/[|;&<>`$]/.test(c))meta+=c;cur+=c}}
+  if(cur||has)out.push(cur);
+  return{t:out,meta:meta,open:!!q};
+}
+/* seconds a filter takes out (cut) or keeps (keep) */
+function pauses(f){
+  var r={cut:0,keep:null,odd:false,m:null},m,s=0,n=0;
+  var re=/(^|[^a])trim=(?:start=)?([\d.]+):(?:end=)?([\d.]+)/g;
+  while((m=re.exec(f))){s+=m[3]-m[2];n++}
+  if(n){r.keep=s;return r}
+  m=/(^|[^a])select=(?:expr=)?(?:'([^']*)'|([^,;[]*))/.exec(f);if(!m)return r;
+  var x=m[2]||m[3]||'',b=[],bt=/between\(\s*t\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)/g,k,sum=0;
+  while((k=bt.exec(x))){b.push(k);sum+=k[2]-k[1]}
+  if(b.length){if(/not\(|1-|!/.test(x))r.cut=sum;else r.keep=sum;return r}
+  if((k=/lte?\(\s*t\s*,\s*([\d.]+)\s*\)\s*\+\s*gte?\(\s*t\s*,\s*([\d.]+)\s*\)/.exec(x))){r.cut=k[2]-k[1];return r}
+  r.odd=true;return r;
+}
+function checkLine(s,ctx){
+  var c={line:s,parts:[],notes:[],dur:null},bad=function(t){c.notes.push(['bad',t])},warn=function(t){c.notes.push(['warn',t])},info=function(t){c.notes.push(['',t])};
+  if(/[“”„]/.test(s)){s=s.replace(/[“”„]/g,'"');info('I turned curly quotes into straight ones.')}
+  if(/(^|\s)[–—](?=[a-z])/i.test(s)){s=s.replace(/(^|\s)[–—](?=[a-z])/gi,'$1-');info('I turned long dashes into normal ones.')}
+  c.line=s;
+  var k=split(s),t=k.t,i=1,ins=[],outs=[],pend={},filter='',o;
+  if(k.open)bad('A quote mark is missing, so the line is not complete.');
+  if(k.meta)bad('It has a '+k.meta[0]+' outside the ffmpeg part. That can start a second command.');
+  for(;i<t.length;i++){o=t[i];
+    if(o[0]==='-'&&o.length>1){
+      if(FLAG.indexOf(o)>-1){if(o==='-y')info('-y replaces older clips with the same name without asking.');continue}
+      if(VAL.indexOf(o)<0&&!/^-(map|metadata):?/.test(o)){bad('I don’t know the option '+o+', so I leave this line out.');if(i+2<t.length&&t[i+1][0]!=='-')i++;continue}
+      var v=t[++i];if(v===undefined){bad('After '+o+' something is missing.');break}
+      if(o==='-i'){ins.push({name:v,ss:pend.ss,to:pend.to,t:pend.t});pend={}}
+      else if(o==='-ss'||o==='-to'||o==='-t'){var n=secs(v);if(isNaN(n))bad('“'+v+'” is not a time.');else pend[o.slice(1)]=n}
+      else if(/^-(vf|filter:v|filter_complex|lavfi)$/.test(o))filter+=v+';';
+    }else outs.push(o)}
+  if(!ins.length)bad('It never says which video to open.');
+  if(!outs.length)bad('It doesn’t say what the clip should be called.');
+  if(outs.length>1)bad('I can’t tell which part is the file name: '+outs.join(' · '));
+  c.out=outs[0]||'';c.src=ins.length?ins[0].name:'';
+  ins.forEach(function(x,n){
+    if(/^[a-z]{2,}:|^\\\\/i.test(x.name))bad('It opens something other than your file: '+x.name);
+    else if(ctx.name){if(x.name.toLowerCase()!==ctx.name.toLowerCase()&&!n)warn('It opens “'+x.name+'”, but your file is “'+ctx.name+'”.')}
+  });
+  if(/[\\/]/.test(c.out)||/^[a-z]+:/i.test(c.out))bad('It writes into another folder: '+c.out);
+  else if(c.out&&!/\.(mp4|mov|mkv|webm|m4v|mp3|m4a|wav|gif)$/i.test(c.out))bad('“'+c.out+'” is not a video name.');
+  if(ins.some(function(x){return x.name.toLowerCase()===c.out.toLowerCase()}))bad('It would write over your recording.');
+  /* times */
+  ins.forEach(function(x){var a=x.ss||0,b=x.to!==undefined?x.to:x.t!==undefined?a+x.t:null;c.parts.push([a,b])});
+  if(ins.length===1&&(pend.ss!==undefined||pend.to!==undefined||pend.t!==undefined)){
+    var p=c.parts[0],shift=ins[0].ss!==undefined&&pend.ss===undefined;
+    if(pend.ss!==undefined)p[0]+=pend.ss;
+    if(pend.t!==undefined)p[1]=p[0]+pend.t;
+    else if(pend.to!==undefined){p[1]=shift?p[0]+pend.to:(ins[0].ss||0)+pend.to;
+      if(shift&&pend.to>p[0])bad('-to stands behind -i, so this clip would run '+short(pend.to)+' long. It has to stand in front of -i.')}}
+  var cut=pauses(filter);
+  if(cut.keep!==null&&ins.length===1&&c.parts[0][1]===null)c.parts[0][1]=c.parts[0][0]+cut.keep;
+  var open=c.parts.some(function(x){return x[1]===null});
+  if(ins.length&&open)warn('It has no end time, so the clip would run to the end of your video.');
+  if(ins.length&&!open&&!cut.odd){c.dur=cut.keep!==null?cut.keep:c.parts.reduce(function(a,x){return a+x[1]-x[0]},0)-cut.cut;if(cut.cut)info('A pause of '+r1(cut.cut)+' s is cut out.');else if(ins.length>1)info(ins.length+' parts, joined into one clip.')}
+  times(c,ctx,bad,warn);
+  if(!c.notes.some(function(x){return x[0]==='bad'})&&ctx.pic!=='vertical'&&!/crop|scale|pad/.test(filter))info('This one keeps the picture as it is, without a vertical crop.');
+  return c;
+}
+/* shared by cut lines and subtitle blocks */
+function times(c,ctx,bad,warn){
+  var end=ctx.sec?ctx.sec+(ctx.exact?1:30):Infinity;
+  c.parts.forEach(function(x){
+    if(x[1]!==null&&x[1]<=x[0]){bad('It ends before it starts ('+short(x[0])+' to '+short(x[1])+').');c.dur=null}
+    else if(x[0]>=end)bad('It starts at '+short(x[0])+', but your video is only '+short(ctx.sec)+' long.');
+    else if(x[1]>end)warn('It ends at '+short(x[1])+', after the end of your video ('+short(ctx.sec)+').')});
+  if(c.dur===null)return;
+  if(c.dur<=0)bad('Nothing is left after the cut.');
+  else if(c.dur>ctx.max+.6)warn(r1(c.dur)+' s is longer than the '+ctx.max+' seconds you asked for.');
+  else if(c.dur>ctx.max+.05)warn('The extra half second puts it just over '+ctx.max+'. Take it off if the limit matters to you.');
+  else if(c.dur<3)warn('That’s very short for a clip.');
+}
+var SURE=/^(sudo|iwr|irm|iex|certutil|bitsadmin|mshta|rundll32|regsvr32|schtasks|taskkill|diskpart|remove-item|clear-content|set-executionpolicy|start-process|invoke-\w+)\b/i;
+/* these are normal English words too ("Format 9/16", "PowerShell may ask"), so they only count with something shell-like behind them */
+var CMD='(?:curl|wget|powershell(?:\\.exe)?|pwsh|del|erase|rd|rmdir|rm|format|move|mv|copy|cp|ren|cd|cmd|reg|net|shutdown|attrib|icacls|cipher|python\\d?|py|pip|winget|choco|npm|npx|bash|sh|start|echo|type|chmod|chown|dd|mkfs\\S*|git)';
+var MAYBE=new RegExp('^'+CMD+'\\s+(?:[-/][a-z?]|["\']?[a-z]:(?:\\\\|/|\\s|$)|["\']?\\.{1,2}(?:[\\\\/]|\\s|$)|["\']?(?:~[\\\\/]|%\\w+%|\\$\\w|\\*(?:\\.|\\s|$)|\\\\)|["\']?https?:|["\']?[\\w-]+\\\\|["\']?[\\w-]+\\*)','i');
+var LOWER=new RegExp('^'+CMD+'\\s+(?:["\']?[\\w-]+\\.[a-z][a-z0-9]{1,3}\\b|["\']?/?[\\w-]+/|(?:install|add|delete|clone)\\b)');
+var PIPE=/\|\s*(sh|bash|zsh|iex|cmd|powershell|pwsh|python\d?|invoke-expression)\b/i;
+function why(l){
+  if(PIPE.test(l)||/^(iex|powershell|pwsh|cmd|invoke-expression|mshta|rundll32|regsvr32)\b/i.test(l))return'It runs code from somewhere else on your PC.';
+  if(/^(sudo\s+)?(del|erase|rd|rmdir|rm|remove-item|clear-content|format|diskpart|dd|mkfs|cipher)\b/i.test(l))return'It deletes files.';
+  if(/^(curl|wget|iwr|irm|certutil|bitsadmin|invoke-\w+)\b/i.test(l))return'It downloads something from the internet.';
+  if(/^cd\b/i.test(l))return'It changes the folder. Open the terminal in the folder with your video instead.';
+  return'It isn’t a cut line, and it runs something on your PC.';
+}
+function checkSrt(L,ctx){
+  var bl=[],i,m,cur=null;
+  for(i=0;i<L.length;i++){
+    if((m=CUE.exec(L[i]))){cur={a:secs(m[1]),b:secs(m[2]),t:''};bl.push(cur);continue}
+    if(cur&&!cur.t&&L[i].trim())cur.t=tidy(L[i]);else if(!L[i].trim()||(cur&&cur.t))cur=null}
+  if(!bl.length)return null;
+  var order=bl.every(function(x,k){return!k||x.a>=bl[k-1].a}),by=[],find={};
+  bl.sort(function(x,y){return x.a-y.a});
+  bl.forEach(function(x,k){var n=/^#?\s*(\d+)\b/.exec(x.t),id=n?'#'+n[1]:'b'+k,g=find[id];
+    if(!g){g=find[id]={nr:n?+n[1]:null,title:x.t.replace(/^#?\s*\d+[.:)]?\s*/,'').replace(/\s*\((?:part|teil)[^)]*\)\s*$/i,'')||'Clip',parts:[],notes:[],dur:0};by.push(g)}
+    g.parts.push([x.a,x.b]);g.dur+=x.b-x.a});
+  by.forEach(function(g){times(g,ctx,function(t){g.notes.push(['bad',t])},function(t){g.notes.push(['warn',t])});
+    if(g.parts.length>1)g.notes.push(['',g.parts.length+' blocks, the part between them comes out.'])});
+  by.sort(function(x,y){return(x.nr||99)-(y.nr||99)});
+  return{clips:by,order:order,file:bl.map(function(x,k){return(k+1)+'\r\n'+srtClock(x.a)+' --> '+srtClock(x.b)+'\r\n'+(x.t||'Clip '+(k+1))+'\r\n'}).join('\r\n')};
+}
+function check(raw,ctx){
+  var res={kind:'',clips:[],danger:[],extra:[],lines:[],srt:''};
+  var t=String(raw||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/[ \t]*(?:\\|\^|`)\n[ \t]*(?=-|\S+\.mp4)/g,' \u0001');
+  if(!t.trim())return res;
+  var fence=false,srtFence=false,cmds=[];
+  t.split('\n').forEach(function(z){
+    var l=z.trim(),joined=l.indexOf('\u0001')>-1;l=l.replace(/\s*\u0001/g,' ');
+    if(/^(```|~~~)/.test(l)){fence=!fence;srtFence=fence&&/srt|vtt/i.test(l);return}
+    l=l.replace(/^(?:PS [^>]*>|[A-Z]:\\[^>]*>|[$>]|[-*•]|\d+[.)])\s+/,'').replace(/^`+|`+$/g,'').trim();
+    if(!l||srtFence)return;
+    if(/^ffmpeg(\.exe)?\s/i.test(l)){
+      if(PIPE.test(l)||/^ffmpeg(\.exe)?\s+(is|can|will|has|and|in|to|on|for|needs|cuts|takes|writes)\b/i.test(l)&&!/\s-i\s/.test(l)){if(PIPE.test(l))res.danger.push([l,why(l)]);return}
+      cmds.push([l,joined]);return}
+    if(PIPE.test(l)||SURE.test(l)&&/\s/.test(l)||MAYBE.test(l)||LOWER.test(l)){res.danger.push([l,why(l)]);return}
+    if(fence&&!CUE.test(l)&&!/^\d+$/.test(l)&&!/^#/.test(l)&&/^[\w.\\/:-]+(\.exe)?\s+[-/]\w/.test(l))res.danger.push([l,'It doesn’t start with ffmpeg.']);
+  });
+  var names={};
+  cmds.forEach(function(q){var c=checkLine(q[0],ctx);if(q[1])c.notes.push(['','It was spread over several lines. I put it back into one.']);
+    var n=c.out.toLowerCase();if(n&&names[n])c.notes.push(['warn','“'+c.out+'” is used twice, so the second clip won’t be saved.']);names[n]=1;res.clips.push(c)});
+  if(cmds.length)res.kind='lines';
+  else{var s=checkSrt(t.split('\n'),ctx);if(s){res.kind='srt';res.clips=s.clips;res.srt=s.file;if(!s.order)res.extra.push('The blocks were out of order. I sorted them.')}}
+  res.clips.forEach(function(c){c.level=c.notes.some(function(n){return n[0]==='bad'})?'bad':c.notes.some(function(n){return n[0]==='warn'})?'warn':'ok'});
+  res.lines=res.kind==='lines'?res.clips.filter(function(c){return c.level!=='bad'}).map(function(c){return c.line}):[];
+  /* every line opens the same file: say so once, and offer to swap the name */
+  var src=res.kind==='lines'&&res.clips[0].src;
+  res.src=src&&res.clips.every(function(c){return c.src.toLowerCase()===src.toLowerCase()})?src:'';
+  return res;
+}
+function rename(raw,from,arg){
+  return raw.replace(/(\s-i\s+)("[^"\n]*"|'[^'\n]*'|[“”„][^“”„\n]*[“”„]|[^\s"'“”„]+)/g,function(m,a,n){return n.replace(/^["'“”„]|["'“”„]$/g,'').toLowerCase()===from.toLowerCase()?a+arg:m});
+}
+var DEMO=[['22:55.5','23:22.6'],['31:27.4','31:48.6'],['22:18.7','22:39.2'],['21:06.2','21:33.0'],['19:16.0','19:41.9']].map(function(x,i){return'ffmpeg -nostdin -ss 00:'+x[0]+' -to 00:'+x[1]+' -i speech.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" clip'+(i+1)+'.mp4'}).join('\n');
+var demo=false,mine='';
+var last=null;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function review(){
+  var raw=$('ans').value,sec=state.len?state.len.sec:text.end||0;
+  var ctx={name:state.file?state.file.name:'',sec:sec,exact:state.len?state.len.exact:false,max:state.o.max,pic:state.o.cut==='srt'?'vertical':state.o.pic};
+  if(demo)ctx={name:'speech.mp4',sec:2085,exact:true,max:30,pic:'middle'};sec=ctx.sec;
+  $('demo').hidden=!demo;$('example').textContent=!demo?'See it with a real answer':mine.trim()?'Back to my answer':'Clear the example';
+  var r=last=check(raw,ctx),v=$('verdict'),n=r.clips.length,srt=r.kind==='srt';
+  var bad=r.clips.filter(function(c){return c.level==='bad'}).length,warn=r.clips.filter(function(c){return c.level==='warn'}).length;
+  $('empty').hidden=!!raw.trim();v.hidden=!raw.trim();$('msg-c').textContent='';
+  $('res').hidden=!n&&!r.danger.length;$('acts').hidden=demo||!(r.lines.length||srt);
+  var other=!!(r.src&&ctx.name&&r.src.toLowerCase()!==ctx.name.toLowerCase()&&r.lines.length);
+  $('fix-n').hidden=!other;$('copy-l').classList.toggle('secondary',other);if(other)$('fix-n').textContent='Use “'+ctx.name+'” in '+(n===1?'the line':'all lines');
+  $('copy-l').hidden=!r.lines.length;$('save-s').hidden=$('copy-s').hidden=!srt;
+  if(!raw.trim()){last=null;return}
+  var head,sub=[],cls;
+  if(r.danger.length){cls='bad';head='Stop. '+(r.danger.length===1?'One line here has':r.danger.length+' lines here have')+' nothing to do with cutting.';sub.push('Don’t paste the answer as a whole.'+(r.lines.length?' The button below copies only the cut lines that passed.':''))}
+  else if(!n){cls='warn';head='I can’t find a line that starts with ffmpeg, and no subtitle blocks either.';sub.push('Copy Claude’s whole answer. If it only has times, copy the question from step 1 again, down to the last word.')}
+  else if(bad){cls='bad';head=bad+' of '+plural(n,'clip')+' won’t work like this.';sub.push(srt?'Fix the times or ask Claude again.':r.lines.length?'The button below leaves '+(bad===1?'it':'them')+' out.':'Ask Claude to write the lines again.')}
+  else if(other){cls='warn';head=(n===1?'This line opens':'These lines open')+' “'+r.src+'”, but your file is “'+ctx.name+'”.';sub.push('ffmpeg won’t find it like this. The first button below puts your name in.')}
+  else if(warn){cls='warn';head='Usable. Have a look at '+(warn===1?'the note':'the '+warn+' notes')+' first.'}
+  else{cls='ok';head=(srt?(n===1?'The clip':'All '+n+' clips'):(n===1?'The line':'All '+n+' lines'))+' passed the checks.';
+    var it=n===1?'it':'them';
+    sub.push(demo?'With your own answer you get a button here that copies the lines.':srt?'Save the file and load it into your editor.':'I looked at the program, the options'+(sec?', the file names and the times':' and the file names')+'. Read '+it+' once, then copy '+it+' into your terminal.')}
+  if(n&&n<5)sub.push('You asked for five clips, there '+(n===1?'is one':'are '+n)+' here.');
+  if(r.src&&!ctx.name)sub.push((n===1?'It opens':'They open')+' “'+r.src+'”, so your video needs exactly that name. If it has another one, type it in step 1.');
+  if(n&&!sec)sub.push('Type the length of your recording in step 1, then I can check the times too.');
+  sub=sub.concat(r.extra);
+  v.className='cc-verdict '+cls;v.textContent=head;if(sub.length)v.appendChild(el('span','',sub.join(' ')));
+  var total=Math.max(sec||0,r.clips.reduce(function(a,c){return c.parts.reduce(function(b,p){return Math.max(b,p[1]||p[0])},a)},0)),bar=$('bar');
+  bar.textContent='';bar.parentNode.classList.toggle('none',!n);bar.hidden=!n;bar.nextElementSibling.hidden=!n;$('bar-end').textContent=short(total);
+  var ol=$('clips');ol.textContent='';
+  r.danger.forEach(function(d){var li=el('li'),h=el('div','h');h.appendChild(el('span','cc-tag bad','Don’t'));h.appendChild(el('span','',d[1]));li.appendChild(h);li.appendChild(el('code','',d[0]));ol.appendChild(li)});
+  r.clips.forEach(function(c,i){
+    c.parts.forEach(function(p){if(total&&p[1]>p[0]){var b=el('i',c.level==='bad'?'bad':'');b.style.left=Math.min(98.5,p[0]/total*100)+'%';b.style.width=(p[1]-p[0])/total*100+'%';bar.appendChild(b)}});
+    var li=el('li'),h=el('div','h'),f=c.parts[0],z=c.parts[c.parts.length-1];
+    h.appendChild(el('span','cc-tag '+c.level,c.level==='ok'?'OK':c.level==='warn'?'Look':'Stop'));
+    h.appendChild(el('span','',(srt?(c.nr?'#'+c.nr+' ':'')+c.title+' · ':c.out+' · ')+(f?short(f[0])+(z[1]!==null?' to '+short(z[1]):''):'no times')));
+    h.appendChild(el('span','',c.dur!==null&&c.dur>0?c.dur.toFixed(1)+' s':''));li.appendChild(h);
+    if(c.notes.length){var u=el('ul','cc-notes');c.notes.forEach(function(q){u.appendChild(el('li',q[0]?'warn':'',q[1]))});li.appendChild(u)}
+    ol.appendChild(li)});
+  $('copy-l').textContent=(r.lines.length===1?'Copy the line':'Copy the '+r.lines.length+' lines')+(other?' as '+(r.lines.length===1?'it is':'they are'):' that passed');
+}
+
+/* ---- copy, save, wire up ---- */
+function copy(t,msg,done,warn){
+  var say=function(x,w){msg.textContent=x;msg.classList.toggle('warn',!!w)};
+  var old=function(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();say(ok?done:'Your browser won’t let me copy. Mark the text and press Ctrl+C.',ok?warn:true)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say(done,warn)},old);else old();
+}
+function save(t,name,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function all(){['msg-q','msg-q2','msg-top','msg-t'].forEach(function(x){$(x).textContent=''});clean();review()}
+
+addRow();
+$('form').addEventListener('input',all);$('form').addEventListener('change',all);
+$('form').addEventListener('submit',function(e){e.preventDefault()});
+$('in').addEventListener('input',all);$('ans').addEventListener('input',function(){demo=false;mine='';review()});
+$('ans').addEventListener('focus',function(){if(demo)this.select()});
+$('name-add').addEventListener('click',function(){addRow().querySelector('input').focus()});
+function eg(){return state.eg.length?' Still my example '+(state.eg.length>1?'values: ':'value: ')+state.eg.join(' and ')+'. Change '+(state.eg.length>1?'them':'it')+' in step 1.':''}
+[['copy-q','msg-q'],['copy-q2','msg-q2'],['copy-top','msg-top']].forEach(function(x){$(x[0]).addEventListener('click',function(){copy(state.q,$(x[1]),'Copied.'+(eg()||' Now paste it into Claude, then your text under it.'),!!eg())})});
+$('fix-n').addEventListener('click',function(){$('ans').value=rename($('ans').value,last.src,state.file.arg);review();$('msg-c').textContent='Done. The lines open your file now.';$('msg-c').classList.remove('warn')});
+$('copy-both').addEventListener('click',function(){copy(state.q+'\n\n'+text.out,$('msg-t'),'Copied, question first, your text under it.'+eg(),!!eg())});
+$('copy-t').addEventListener('click',function(){copy(text.out,$('msg-t'),'Copied. Paste it under the question.')});
+$('copy-l').addEventListener('click',function(){copy(last.lines.join('\n')+'\n',$('msg-c'),'Copied. Right click in the terminal to paste.')});
+$('copy-s').addEventListener('click',function(){copy(last.srt,$('msg-c'),'Copied.')});
+$('save-s').addEventListener('click',function(){save(last.srt,'clips.srt','application/x-subrip');$('msg-c').textContent='Saved as clips.srt in your downloads.'});
+$('py-save').addEventListener('click',function(){save($('py').textContent,'transcribe.py','text/x-python');$('msg-p').textContent='Saved as transcribe.py in your downloads.'});
+$('py-copy').addEventListener('click',function(){copy($('py').textContent,$('msg-p'),'Copied. Save it as transcribe.py.')});
+[].forEach.call(document.querySelectorAll('.cc-copy'),function(b){b.addEventListener('click',function(){var c=b.previousElementSibling.textContent;copy(c,b,'Copied');setTimeout(function(){b.textContent='Copy'},2500)})});
+/* the example is checked against its own values and never touches the fields in step 1 */
+$('example').addEventListener('click',function(){
+  if(demo){$('ans').value=mine;demo=false;mine=''}else{mine=$('ans').value;$('ans').value=DEMO;demo=true}
+  review()});
+/* narrow screens: the question first, the fields under it */
+var narrow=matchMedia('(max-width:800px)'),stick=document.querySelector('.cc-stick');
+function place(){if(narrow.matches)$('form').before(stick);else $('form').after(stick)}
+narrow.addEventListener('change',place);place();
+/* same as on the home page: share menu if there is one, mail if not. The source marker stays readable. */
+(function(){var a=$('tomypc'),r=(new URLSearchParams(location.search).get('r')||'').toLowerCase(),pc=/^[a-z0-9][a-z0-9-]{0,35}$/.test(r)?r+'-pc':'';
+  if(pc)a.href=a.href.replace('mail-self',pc);
+  if(!navigator.share)return;
+  a.addEventListener('click',function(e){e.preventDefault();navigator.share({title:document.title,url:location.origin+location.pathname+'?r='+(pc||'share-self')}).catch(function(f){if(f&&f.name!=='AbortError')location.href=a.href})})})();
+function open(){var d=location.hash==='#script'&&$('script');if(d)d.open=true}
+addEventListener('hashchange',open);open();all();
+})();
+</script>
+<script id="quelle">
+(function(){
+var p=new URLSearchParams(location.search),r=(p.get('r')||p.get('ref')||'').toLowerCase(),host='';
+if(!r){try{host=new URL(document.referrer).hostname}catch(e){}if(/(^|\.)producthunt\.com$/.test(host))r='producthunt';}
+if(!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(r))return;
+var a=document.querySelectorAll('a[href^="https://volkster45.gumroad.com/l/ofhrrc"]');
+for(var i=0;i<a.length;i++){var u=new URL(a[i].href),alt='';try{alt=new URL(u.searchParams.get('referrer')).hostname}catch(e){}
+u.searchParams.set('referrer','https://'+r+'.'+(alt||'wordcaps-seite.bruecke.invalid'));a[i].href=u.toString();}
+var h=document.querySelectorAll('a[href="./"]');
+for(var k=0;k<h.length;k++)h[k].setAttribute('href','./?r='+encodeURIComponent(r));
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
+</body></html>
