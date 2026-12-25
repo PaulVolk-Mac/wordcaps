@@ -84,6 +84,14 @@ p.pricecompare{margin:1.2em 0 0;color:var(--text);font-size:1em;line-height:1.65
   .cta-buy{margin:0 0 8px;width:100%}
   .cta-buy #get{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:center;white-space:normal}
 }
+/* Phone: the start film follows right after the buy button, the hints come below it. Same HTML order for screen readers. */
+@media(max-width:800px){
+  .hero{row-gap:0}
+  .hero>div:first-child{display:contents}
+  .hero>div:first-child>*{order:2}
+  .hero>div:first-child>.eyebrow,.hero>div:first-child>h1,.hero>div:first-child>.lead,.hero>div:first-child>.cta-buy{order:0}
+  .hero-media{order:1;margin:8px 0 16px}
+}
 .mobilehint a.phonewant{display:block;margin-top:10px}
 .phonepick{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .phhint{margin:8px 0 0;font-weight:600}
