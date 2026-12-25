@@ -73,17 +73,39 @@ test('mobile: wide tables scroll inside their own box instead of widening the pa
 
 test('a second ofhrrc buy button sits directly after the demo clip', () => {
   const media = (html.match(/<div class="hero-media">[\s\S]*?<\/div>/) || [''])[0];
-  assert.ok(media.includes('demo_wc2_flow_v4c.mp4'), 'demo in hero-media');
+  assert.ok(media.includes('demo_wc2_start_130_en.mp4'), 'demo in hero-media');
   assert.ok(media.includes('cta-after-demo'), 'after-demo row');
   assert.ok(media.includes(`href="${BUY}"`), 'same ofhrrc link as the first button');
   assert.ok(media.includes('Get WordCaps 2 – $16.49 once'));
-  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_flow_v4c.mp4'), 'button comes after the video');
+  assert.ok(media.indexOf('cta-after-demo') > media.indexOf('demo_wc2_start_130_en.mp4'), 'button comes after the video');
   assert.equal([...hero.matchAll(/Get WordCaps 2 – \$16\.49 once/g)].length, 2);
   assert.ok(!media.includes('ekgiuk'));
 });
 
-test('demo caption names the real German voice and does not say synthetic or Real before/after', () => {
+test('start film: German page shows German speech, the others the English version, and the voice is named honestly', () => {
   assert.equal(html.includes('Real before/after'), false);
   assert.equal(html.includes('synthetic'), false);
-  assert.equal([...html.matchAll(/Demo clip \(real voice, German\), captioned offline with WordCaps 2\./g)].length, 2);
+  const read = (file) => readFileSync(fileURLToPath(new URL('../' + file, import.meta.url)), 'utf8');
+  for (const [file, lang, voice] of [
+    ['index.html', 'en', /translated and spoken by a computer voice/],
+    ['en/index.html', 'en', /translated and spoken by a computer voice/],
+    ['es/index.html', 'en', /las dijo una voz de computadora/],
+    ['de/index.html', 'de', /echte deutsche Sprache/],
+  ]) {
+    const page = read(file);
+    const video = (page.match(/<video class="hero-demo"[\s\S]*?<\/video>/) || [''])[0];
+    const name = `demo_wc2_start_130_${lang}`;
+    assert.ok(video.includes(`${name}.mp4`) && video.includes(`${name}.jpg`), `${file}: film and still image`);
+    for (const ending of ['mp4', 'jpg']) assert.ok(existsSync(fileURLToPath(new URL(`../${name}.${ending}`, import.meta.url))), `${name}.${ending} exists`);
+    assert.match(video, /width="720" height="1280"/, `${file}: size against jumping`);
+    assert.match(video, /aria-label="[^"]{80,}"/, `${file}: description for screen readers`);
+    assert.match(video, /\bcontrols\b[^>]*\bmuted\b/, `${file}: can be paused, starts without sound`);
+    assert.match(page, voice, `${file}: says whose voice it is`);
+    assert.ok(!page.includes('demo_wc2_flow'), `${file}: old film is gone`);
+    const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((x) => x['@type'] === 'VideoObject');
+    assert.equal(ld.length, 1, `${file}: one VideoObject`);
+    assert.equal(ld[0].contentUrl, `https://wordcaps.onkeljaulana.com/${name}.mp4`);
+    assert.equal(ld[0].thumbnailUrl, `https://wordcaps.onkeljaulana.com/${name}.jpg`);
+    assert.match(ld[0].duration, /^PT\d+S$/);
+  }
 });
