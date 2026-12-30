@@ -5,16 +5,16 @@ import { readFileSync } from 'node:fs';
 
 const text = readFileSync(new URL('../go/pau-25-forenantwort.md', import.meta.url), 'utf8');
 
-const copy = `WordCaps 2 is a Windows app for word-by-word subtitles. It runs offline on your PC. One-time purchase, $16.49. Free trial: the first 30 seconds of any video, no watermark.
+const copy = `WordCaps 2 is a Windows app for word-by-word subtitles. It runs offline on your PC. One-time purchase, $16.49. The free version does the full video with a small “made with WordCaps” in the picture, the paid version has no watermark.
 
-Trial: https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip
+Free version: https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip
 First start (SmartScreen): https://wordcaps.onkeljaulana.com/first-start.html
 Short page: https://wordcaps.onkeljaulana.com/go/forum.html`;
 
-test('forum reply names the price, the 30-second trial and no watermark', () => {
+test('forum reply names the price, the free version and its small mark', () => {
   assert.ok(text.includes(copy));
   assert.equal(copy.split('$16.49').length - 1, 1);
-  assert.ok(copy.includes('the first 30 seconds of any video, no watermark'));
+  assert.ok(copy.includes('small “made with WordCaps” in the picture, the paid version has no watermark'));
   assert.equal(copy.toLowerCase().includes('srt'), false);
   assert.equal(copy.toLowerCase().includes('import'), false);
   assert.equal(copy.toLowerCase().includes('karaoke'), false);

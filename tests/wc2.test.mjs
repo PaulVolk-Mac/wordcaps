@@ -27,7 +27,7 @@ test('page does not claim Studio-only features for WordCaps 2', () => {
   assert.doesNotMatch(body, /eight ready looks|8 looks|any installed font|keyword highlight|Batch mode|NVIDIA GPU|SRT and ASS|language is detected automatically/i);
 });
 
-test('looks and fonts match WordCaps 2 1.3.0: nine looks, six fonts, in English and German', () => {
+test('looks and fonts match WordCaps 2 1.4.1: nine looks, six fonts, in English and German', () => {
   const de = readFileSync(fileURLToPath(new URL('../de/index.html', import.meta.url)), 'utf8');
   for (const part of ['nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box', '6 bold fonts, 7 colors', 'one of six fonts', 'img/wc2_looks_120.jpg']) {
     assert.ok(html.includes(part), part);
@@ -99,7 +99,7 @@ test('start film: German page shows German speech, the others the English versio
     for (const ending of ['.mp4', '_540.mp4', '.jpg']) assert.ok(existsSync(fileURLToPath(new URL(`../${name}${ending}`, import.meta.url))), `${name}${ending} exists`);
     assert.ok(video.indexOf(`${name}_540.mp4" type="video/mp4" media="(max-width:800px)"`) > 0 && video.indexOf(`${name}_540.mp4`) < video.indexOf(`${name}.mp4`), `${file}: phones get the smaller file first`);
     assert.match(page, new RegExp(`<link rel="preload" as="image" href="(?:\\.\\./)?${name}\\.jpg" fetchpriority="high">`), `${file}: still image is loaded first`);
-    assert.match(page, /<p class="trialline">[^<]*30[^<]*<a id="mailkurz" href="#mailself">/, `${file}: free trial and link to the PC in the first phone screen`);
+    assert.match(page, /<p class="trialline">[^<]*made with WordCaps[^<]*<a id="mailkurz" href="#mailself">/, `${file}: free version and link to the PC in the first phone screen`);
     assert.match(page, /getElementById\('mailkurz'\)/, `${file}: short link uses the same send function`);
     for (const img of page.match(/<div class="shots">[\s\S]*?<\/div>/)[0].match(/<img [^>]*>/g)) assert.match(img, /loading="lazy"/, `${file}: images further down wait`);
     assert.match(video, /width="720" height="1280"/, `${file}: size against jumping`);
