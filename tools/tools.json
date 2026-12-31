@@ -12,10 +12,10 @@
       "slug": "subtitle-converter",
       "status": "live",
       "name": "Subtitle Converter",
-      "desc": "Convert SRT to VTT, VTT to SRT, ASS or TXT and shift timing – a free subtitle converter online that runs in your browser, no upload.",
+      "desc": "Convert SRT to VTT, VTT to SRT, ASS or TXT, turn a transcript or plain text into SRT and shift timing – a free subtitle converter online that runs in your browser, no upload.",
       "tagline": "SRT, VTT, ASS and TXT – convert and shift timing.",
       "categories": ["video"],
-      "keywords": ["srt", "vtt", "ass", "txt", "subtitles", "captions", "timing", "sync", "shift"],
+      "keywords": ["srt", "vtt", "ass", "txt", "subtitles", "captions", "timing", "sync", "shift", "transcript", "text to srt"],
       "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 15h4M13 15h4M7 11h10\"/>",
       "related": ["srt-word-splitter", "srt-to-utf-8", "caption-designer"],
       "guides": [
