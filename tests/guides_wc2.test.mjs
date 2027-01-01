@@ -48,9 +48,14 @@ test('every WordCaps 2 buy page states German + English, 9 looks, one video at a
       || html.includes('alemán e inglés probados, español en beta, 9 looks, un video tras otro');
     // 1.2.0 has nine looks: a list that jumps from Marker straight to Bar is the old five-look list.
     assert.doesNotMatch(html, /Pop-in, Marker(,| or| and| und| oder) (Bar|Balken)/, rel + ' still lists only five looks');
-    const isIndex = rel === 'index.html';
-    if (isIndex) {
-      assert.ok(html.includes('one video at a time') && html.includes('nine looks'), rel);
+    // The three start pages say the same in their own words (since 1.4.1: nine looks word by word, 13 in all).
+    const start = {
+      'index.html': ['one video at a time', 'nine looks'],
+      'de/index.html': ['ein Video nach dem anderen', '13 Looks'],
+      'es/index.html': ['un video tras otro', '13 looks'],
+    }[rel.replaceAll('\\', '/')];
+    if (start) {
+      for (const s of start) assert.ok(html.includes(s), rel + ': ' + s);
       continue;
     }
     assert.ok(hasBox || hasPhrase, rel + ' is missing the WordCaps 2 honesty line');

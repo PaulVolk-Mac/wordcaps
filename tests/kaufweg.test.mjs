@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const PRODUCT = 'https://volkster45.gumroad.com/l/ofhrrc';
-const TRIAL = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip';
+const TRIAL = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip';
 const pages = ['index.html', 'de/index.html', 'es/index.html'];
 
 function anchors(html) {
@@ -50,6 +50,6 @@ test('phone keeps the hero buy button on screen and still hides the 517 MB zip',
   assert.match(phone, /\.cta-buy #get\{[^}]*width:100%/);
   assert.doesNotMatch(phone, /#get\{[^}]*display:\s*none/);
   for (const file of pages) {
-    assert.match(read(file), /<div class="cta-row cta-buy"><a class="cta" id="get" href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc\?/);
+    assert.match(read(file), /<div class="cta-row cta-buy"><a class="cta" id="trial" [^>]+>[^<]+<\/a><a class="cta" id="mailself" [^>]+>[^<]+<\/a><a class="cta secondary" id="get" href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc\?/);
   }
 });

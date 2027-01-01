@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const lies = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const start = [
   ['index.html', 'Gumroad emails you the download link for your PC', 'href="phone/"'],
-  ['de/index.html', 'Gumroad schickt dir den Download-Link per Mail', 'href="../phone/?l=de"'],
+  ['de/index.html', 'dann mailt dir Gumroad den Download-Link für den PC', 'href="../phone/?l=de"'],
   ['es/index.html', 'Gumroad te envía por correo el enlace de descarga', 'href="../phone/?l=es"'],
 ];
 
@@ -19,7 +19,7 @@ for (const [datei, satz, link] of start) {
     assert.ok(hint.includes('500 MB'), 'Größe der Testversion fehlt');
   });
   test(`${datei}: Teilen-Knopf mit Mail als Rückfall`, () => {
-    assert.match(hint, /<a class="cta secondary" id="mailself" href="mailto:\?subject=[^"]+" data-share="[^"]{20,}">/);
+    assert.match(html, /<a class="cta" id="mailself" href="mailto:\?subject=[^"]+" data-share="[^"]{20,}">/);
     assert.ok(html.includes('<script id="sharepc">'), 'Teilen-Skript fehlt');
     assert.ok(html.includes("if(!a||!navigator.share)return;"), 'ohne Web Share bleibt der Mail-Link');
     assert.ok(html.includes("'?r=share-self'"), 'geteilter Link trägt die Marke r=share-self');

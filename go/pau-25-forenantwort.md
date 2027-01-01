@@ -5,14 +5,16 @@ Paul postet den Text selbst. Hier wurde nichts in ein Forum oder auf Reddit gesc
 ## Copy-Paste
 
 ```
-WordCaps 2 is a Windows app for word-by-word subtitles. It runs offline on your PC. One-time purchase, $16.49. Free trial: the first 30 seconds of any video, no watermark.
+WordCaps 2 is a Windows app for word-by-word subtitles. It runs offline on your PC. One-time purchase, $16.49. The free version does the full video with a small “made with WordCaps” in the picture, the paid version has no watermark.
 
-Trial: https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip
+Free version: https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip
 First start (SmartScreen): https://wordcaps.onkeljaulana.com/first-start.html
 Short page: https://wordcaps.onkeljaulana.com/go/forum.html
 ```
 
 ## Prüfung der drei Links (10.12.2026)
+
+Diese Prüfung stammt aus der Zeit vor dem neuen Gratis-Angebot (Version 1.4.1). Vor dem Posten die drei Links neu prüfen.
 
 - Trial-ZIP: `https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.2.0/WordCaps2_1.2.0_portable.zip` antwortet 302 und danach 200. Die Datei heißt `WordCaps2_1.2.0_portable.zip`, ist 539633070 Bytes groß und beginnt mit einem ZIP-Header. Die Release `wc2-trial-v1.2.0` heißt „WordCaps 2 free trial (1.2.0, first 30 seconds of any video)“ und sagt im Text: offline, word-by-word auto captions, no watermark, first 30 seconds of any video. Einen Preis in Dollar nennt diese Release nicht.
 - `https://wordcaps.onkeljaulana.com/first-start.html` antwortet 200 und sagt „$16.49 once“ sowie „the first 30 seconds of any video, with no watermark“.

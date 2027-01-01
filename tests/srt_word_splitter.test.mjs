@@ -129,7 +129,7 @@ test('page: says plainly that the timing inside a line is estimated', () => {
   assert.doesNotMatch(main.replace(/<div class="buy">[\s\S]*?<\/div>/, ''), /frame[- ]accurate|perfect timing/i);
 });
 
-test('page: one product box below the tool: free trial first, then one measurable WordCaps 2 link', () => {
+test('page: one product box below the tool: free version first, then one measurable WordCaps 2 link', () => {
   assert.equal(main.split('<div class="buy">').length - 1, 1);
   const at = main.indexOf('<div class="buy">');
   assert.ok(at > main.lastIndexOf('</section>'), 'box comes after the tool');
@@ -139,15 +139,15 @@ test('page: one product box below the tool: free trial first, then one measurabl
   const links = anchors.map((x) => x[1]);
   const labels = anchors.map((x) => x[2]);
   assert.equal(links.length, 2);
-  assert.equal(labels[0], 'Get the free trial (Windows, ZIP, 517 MB)');
+  assert.equal(labels[0], 'Get the free version (Windows, ZIP, 517 MB)');
   assert.equal(labels[1], 'Get WordCaps 2 – $16.49 once');
   for (const l of links) {
     assert.match(l, /rel="noopener"/);
     assert.doesNotMatch(l, /target=/);
   }
   // 05.12.: tool visitors come for something free (see A-506 in tools.test.mjs), so the trial comes first.
-  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip');
-  assert.match(box, /Free trial: all features for the first 30 seconds/);
+  assert.equal(links[0].match(/href="([^"]*)"/)[1], 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip');
+  assert.match(box, /Free version: SRT and VTT for the first 30 seconds of every video, or the full video as an MP4 with a small “made with WordCaps” in the picture/);
   const url = new URL(links[1].match(/href="([^"]*)"/)[1].replaceAll('&amp;', '&'));
   assert.equal(url.origin + url.pathname, 'https://volkster45.gumroad.com/l/ofhrrc');
   assert.equal(url.searchParams.get('utm_source'), 'tool_srt-word-splitter');

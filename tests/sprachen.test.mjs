@@ -52,11 +52,11 @@ test('sitemap lists both German pages', () => {
   for (const u of [BASE + 'de/', BASE + 'coach-kit/de/']) assert.ok(map.includes(`<loc>${u}</loc>`), u);
 });
 
-test('German page offers the same 30-second trial as the English page', () => {
+test('German page offers the same free version as the English page', () => {
   const zip = en.match(/id="trial" href="([^"]+)"/)[1];
   assert.equal(de.split(`href="${zip}"`).length, en.split(`href="${zip}"`).length);
-  assert.ok(de.indexOf(`id="trial" href="${zip}"`) > de.indexOf('id="get"'), 'buy button stays first');
+  assert.ok(de.indexOf(`id="trial" href="${zip}"`) < de.indexOf('id="get"'), 'free version comes first, as on the English page');
   assert.doesNotMatch(de, /2:00|2[ -]Min/i);
-  assert.match(de, /ersten 30 Sekunden jedes Videos/);
+  assert.match(de, /ganze Video in voller Auflösung, mit einem kleinen „made with WordCaps“ im Bild/);
   assert.match(de, /517 MB/);
 });

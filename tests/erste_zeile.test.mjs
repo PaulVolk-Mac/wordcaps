@@ -5,8 +5,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const pages = {
-  'index.html': 'Runs locally · Pay once · No subscription · No cloud',
-  'de/index.html': 'Läuft lokal · Einmal kaufen · Kein Abo · Keine Cloud',
+  // 01.01.2027: of 120 simulated visitors 34 found the price unclear and 29 did not know where it runs.
+  // So the start pages say Windows and free first; "pay once" stands in the button, "your PC" in the h1.
+  'index.html': 'Windows app · Free with watermark · No subscription',
+  'de/index.html': 'Für Windows · Gratis mit Wasserzeichen · Kein Abo',
+  'es/index.html': 'Windows · Gratis con marca de agua · Sin suscripción',
   'coach-kit/index.html': 'Runs locally · Pay once · No subscription · No cloud',
   'coach-kit/de/index.html': 'Läuft lokal · Einmal kaufen · Kein Abo · Keine Cloud',
 };

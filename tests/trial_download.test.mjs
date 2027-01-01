@@ -1,21 +1,23 @@
-// A-670/A-780: free 30-second trial (first 30 s of any video, 1.2.0 since 05.12.) is downloadable from the home page; no page keeps the old 2-minute claim.
+// Free version (since 1.4.1: full videos with a small “made with WordCaps”, SRT and VTT for the first 30 s) is downloadable from the home page; no page keeps the old 2-minute claim.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const html = read('index.html');
-const URL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip';
+const URL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip';
 
+// Since 01.01.2027 the free version comes first: synthetic buyers chose that order 157 to 79, and nobody finds the price hidden.
 test('hero has exactly one trial download button next to the buy button', () => {
   const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('class="buyfacts"'));
   assert.equal(hero.split(`href="${URL_ZIP}"`).length - 1, 1);
-  assert.ok(hero.indexOf(URL_ZIP) > hero.indexOf('id="get"'), 'buy button stays first');
-  assert.match(hero, /Try free \(first 30 sec of any video\)/);
+  assert.ok(hero.indexOf(URL_ZIP) < hero.indexOf('id="get"'), 'free version comes first');
+  assert.match(hero, /id="get"[^>]+>[^<]*\$16\.49/, 'the price stays on the button next to it');
+  assert.match(hero, /Try free \(full videos\)/);
 });
 
 test('trial answer names the limit, the download and its size, visible and in JSON-LD', () => {
-  const answer = 'Without a license key: all features, no watermark, no account, the first 30 seconds of any video.';
+  const answer = 'Without a license key the app saves the full video in full resolution, with a small “made with WordCaps” in the picture and no account. SRT and VTT files cover the first 30 seconds.';
   assert.equal(html.split(answer).length - 1, 2);
   assert.match(html, /517 MB/);
 });

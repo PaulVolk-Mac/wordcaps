@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WordCaps 2 – Word by Word Subtitles for TikTok &amp; Shorts</title>
 <meta name="description" content="Word by word subtitles: auto captions burned into TikTok, YouTube Shorts and Reels videos. Offline on Windows, no upload, no subscription. $16.49 once.">
+<link rel="preload" as="image" type="image/avif" href="img/141/hero.avif" media="(min-width:801px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="img/141/hero_m.avif" media="(max-width:800px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-display-600.woff2" crossorigin>
 <link rel="preload" as="image" href="demo_wc2_start_130_en.jpg" fetchpriority="high">
 <link rel="canonical" href="https://wordcaps.onkeljaulana.com/">
 <link rel="alternate" hreflang="en" href="https://wordcaps.onkeljaulana.com/">
@@ -16,8 +19,9 @@
 <meta property="og:image" content="https://wordcaps.onkeljaulana.com/img/og_wc2_donut.jpg">
 <meta name="twitter:image" content="https://wordcaps.onkeljaulana.com/img/og_wc2_donut.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f1e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="start.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication",
  "name":"WordCaps 2","applicationCategory":"MultimediaApplication","applicationSubCategory":"Video captioning",
@@ -26,7 +30,7 @@
  "url":"https://wordcaps.onkeljaulana.com/",
  "screenshot":"https://wordcaps.onkeljaulana.com/img/wc2_looks_120.jpg",
  "offers":{"@type":"Offer","price":"16.49","priceCurrency":"USD","url":"https://volkster45.gumroad.com/l/ofhrrc"},
- "featureList":["Word-by-word auto captions for German and English","Runs offline on Windows 10 and Windows 11 (64-bit)","No upload of your video","No subscription; one-time purchase","Free trial: the first 30 seconds of any video, no license key, no watermark, no account","Export SRT and VTT, optional MP4 with burned-in captions","Nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar","6 bold fonts and 7 colors for the spoken word","Look Studio: your own font file, colors, outline, shadow and background bar; saved looks","Optional emojis above the captions","Check and correct lines before saving","License check at most every 14 days; being offline never locks the app"]}
+ "featureList":["Word-by-word auto captions for German and English","Runs offline on Windows 10 and Windows 11 (64-bit)","No upload of your video","No subscription; one-time purchase","Free version: full videos as MP4 with a small “made with WordCaps” in the picture, SRT and VTT for the first 30 seconds, no license key, no account","Export SRT and VTT, optional MP4 with burned-in captions","Nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar","6 bold fonts and 7 colors for the spoken word","Look Studio: your own font file, colors, outline, shadow and background bar; saved looks","Optional emojis above the captions","Check and correct lines before saving","License check at most every 14 days; being offline never locks the app"]}
 </script>
 <script type="application/ld+json">
 {
@@ -38,7 +42,7 @@
    "name": "How does the license work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app. Without a license key you still get all features for the first 30 seconds of any video, with no watermark and no account."
+    "text": "Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app. Without a license key the app still saves the full video as an MP4, with a small “made with WordCaps” in the picture and no account. SRT and VTT then cover the first 30 seconds."
    }
   },
   {
@@ -46,7 +50,7 @@
    "name": "Do I get updates?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "WordCaps 2 is a one-time purchase with no subscription. The product texts on this site describe version 1.3.0 (portable ZIP). This page does not list a paid update plan or a release schedule."
+    "text": "Yes. Updates for WordCaps 2 are free, and there is no subscription. This page describes version 1.4.1 (portable ZIP)."
    }
   },
   {
@@ -86,7 +90,7 @@
    "name": "What is WordCaps 2?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and never adds a watermark."
+    "text": "WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and adds no watermark. The free version does full videos with a small “made with WordCaps” in the picture."
    }
   },
   {
@@ -99,10 +103,10 @@
   },
   {
    "@type": "Question",
-   "name": "Is there a free trial?",
+   "name": "Is there a free version?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Without a license key: all features, no watermark, no account, the first 30 seconds of any video."
+    "text": "Without a license key the app saves the full video in full resolution, with a small “made with WordCaps” in the picture and no account. SRT and VTT files cover the first 30 seconds. The $16.49 version has no watermark and saves SRT and VTT for the whole video."
    }
   },
   {
@@ -166,7 +170,7 @@
    "name": "How big is the download?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The free trial is a portable ZIP of about 517 MB (541,866,083 bytes for WordCaps 2 1.3.0). About 1 GB of disk space is needed. The speech model is included, so it works offline from the first start after you unzip it."
+    "text": "The free version is a portable ZIP of about 517 MB. About 1 GB of disk space is needed. The speech model is included, so it works offline from the first start after you unzip it."
    }
   },
   {
@@ -182,111 +186,174 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"WordCaps 2: from clip to captioned video","description":"A street clip from New York gets word-by-word captions in WordCaps 2 on a Windows PC: choose a video, click the word that matters, cut pauses, add zoom, pick a look, save the MP4.","thumbnailUrl":"https://wordcaps.onkeljaulana.com/demo_wc2_start_130_en.jpg","contentUrl":"https://wordcaps.onkeljaulana.com/demo_wc2_start_130_en.mp4","uploadDate":"2026-12-25T15:00:00+01:00","duration":"PT15S","width":720,"height":1280,"inLanguage":"en"}</script>
 </head><body>
-<header class="top"><a class="logo" href="./">Word<span>Caps</span> <small style="font-weight:600;color:#c9d1e0">2</small></a>
-<nav><a href="#features">Features</a><a href="wordcaps-vs-capcut.html">vs CapCut</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="es/" hreflang="es" lang="es">Español</a></nav></header>
+<header class="bar"><a class="logo" href="./">Word<span>Caps</span> 2</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="wordcaps-vs-capcut.html">vs CapCut</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="es/" hreflang="es" lang="es">Español</a></nav></header>
 <main>
 <section class="hero">
-<div>
-<p class="eyebrow">Runs locally · Pay once · No subscription · No cloud</p>
-<h1>Word by word subtitles.<br><em>Offline on Windows.</em> No subscription.</h1>
-<p class="lead">WordCaps 2 is a Windows app for word by word subtitles. It adds auto captions to your TikToks, Shorts and Reels on your own PC – no upload, no account, no monthly fee.</p>
-<div class="cta-row cta-buy"><a class="cta" id="get" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid">Get WordCaps 2 – $16.49 once</a><a class="cta secondary" id="trial" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip">Try free (first 30 sec of any video)</a></div>
-<p class="phhint" id="phhint" hidden>Product Hunt launch: 20&nbsp;% off with code PH20 until Dec 16 – already applied when you click “Get WordCaps 2”.</p>
-<p class="trialline">Free trial: first 30 seconds of any video. <a id="mailkurz" href="#mailself">Send the link to my PC</a></p>
-<p class="mobilehint">On your phone? WordCaps 2 runs on Windows. Buy here and Gumroad emails you the download link for your PC – or send yourself the free trial (about 500 MB). <a class="cta secondary" id="mailself" href="mailto:?subject=WordCaps%202%20%E2%80%93%20free%20trial%20for%20my%20PC&amp;body=Free%20Windows%20trial%20%28first%2030%20seconds%20of%20any%20video%2C%20no%20watermark%29%3A%20https%3A%2F%2Fwordcaps.onkeljaulana.com%2F%3Fr%3Dmail-self" data-share="WordCaps 2 – free Windows trial (first 30 seconds of any video, no watermark)">Send the link to my PC</a> <a class="phonewant" href="phone/">Rather have it on your phone? Tell me</a></p>
-<p class="buyfacts">Free 30-sec trial · Windows 10/11 · no watermark</p>
-<div class="badges"><b>Windows 10/11 (64-bit)</b> · Offline · No upload · No subscription · SRT + VTT + optional MP4 · German and English</div>
+<div class="stage">
+<div class="film">
+<picture>
+<source media="(max-width:800px)" type="image/avif" srcset="img/141/hero_m.avif" width="864" height="864">
+<source media="(max-width:800px)" type="image/webp" srcset="img/141/hero_m.webp" width="864" height="864">
+<source media="(max-width:800px)" srcset="img/141/hero_m.jpg" width="864" height="864">
+<source type="image/avif" srcset="img/141/hero.avif">
+<source type="image/webp" srcset="img/141/hero.webp">
+<img src="img/141/hero.jpg" width="1920" height="1080" fetchpriority="high" alt="A phone on a wooden table at night shows a laughing man outdoors with the caption “Every word you say”. The word “word” is big and bright yellow.">
+</picture>
+<video id="herofilm" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="img/141/hero.mp4" data-tall="img/141/hero_m.mp4"></video>
+<button type="button" class="stop" id="filmstop" hidden>Pause</button>
 </div>
+<div class="copy">
+<p class="eyebrow">Windows app · Free with watermark · No subscription</p>
+<h1>Word by word subtitles, made on your Windows PC.</h1>
+<p class="lead">WordCaps 2 listens to your video and puts every word on screen as you say it. You save a finished MP4 for TikTok, Shorts or Reels.</p>
+<div class="cta-row cta-buy"><a class="cta" id="trial" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip">Try free (full videos)</a><a class="cta" id="mailself" href="mailto:?subject=WordCaps%202%20%E2%80%93%20free%20version%20for%20my%20PC&amp;body=Free%20Windows%20version%20%28full%20videos%20with%20a%20small%20%E2%80%9Cmade%20with%20WordCaps%E2%80%9D%20in%20the%20picture%29%3A%20https%3A%2F%2Fwordcaps.onkeljaulana.com%2F%3Fr%3Dmail-self" data-share="WordCaps 2 – free Windows version (full videos with a small “made with WordCaps” in the picture)">Send the free version to my PC</a><a class="cta secondary" id="get" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></div>
+<p class="phhint" id="phhint" hidden>Product Hunt launch: 20&nbsp;% off with code PH20 until Dec 16 – already applied when you click “Get WordCaps 2”.</p>
+<p class="mobilehint">Full videos are free with a small “made with WordCaps”. The download is about 500 MB, so open the link on your PC. You can also buy here, and Gumroad emails you the download link for your PC. <a class="phonewant" href="phone/">Tell me if you want it on your phone</a></p>
+<p class="buyfacts">Free: full videos with a small “made with WordCaps” · Paid: no watermark · Windows 10/11</p>
+</div>
+</div>
+
+<div class="trywrap">
+<div class="try" id="try" role="region" aria-labelledby="tryh">
+<div class="tryhead">
+<h2 id="tryh">Type a line and watch it run.</h2>
+<p>This preview runs in your browser. Nothing is sent or saved.</p>
+</div>
+<div class="field"><label for="line">Your line, up to 80 characters</label><input id="line" type="text" maxlength="80" value="Every word you say" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>
+<div class="controls">
+<fieldset class="looks"><legend>Look</legend>
+<label><input type="radio" name="look" value="focus" checked><span>Focus</span></label>
+<label><input type="radio" name="look" value="punch"><span>Punch</span></label>
+<label><input type="radio" name="look" value="marker"><span>Marker</span></label>
+<label><input type="radio" name="look" value="box"><span>Box</span></label>
+<label><input type="radio" name="look" value="bar"><span>Bar</span></label>
+</fieldset>
+</div>
+<div class="phone">
+<img src="img/141/phone.webp" width="540" height="960" loading="lazy" decoding="async" alt="A laughing man outdoors, filmed upright. Your line runs over his jacket.">
+<div class="cap" id="cap" data-look="focus" aria-hidden="true"><span class="row"><span class="w on">Every</span></span><span class="row"><span class="w big on">word</span></span><span class="row"><span class="w on">you</span> <span class="w on">say</span></span></div>
+<button type="button" class="stop" id="trystop" hidden>Pause</button>
+</div>
+<div class="pick">
+<p id="pickh">Tap the word that should be big</p>
+<div class="chips" id="chips" role="group" aria-labelledby="pickh"></div>
+<p class="say" id="say" role="status"></p>
+<p class="trynote">The Windows app does this with your real video and hears the words itself. I’ve tested it with English and German. <a href="#price">See what is free</a></p>
+</div>
+</div>
+</div>
+
 <div class="hero-media">
-<video class="hero-demo" width="720" height="1280" poster="demo_wc2_start_130_en.jpg" controls playsinline preload="metadata" autoplay muted loop aria-label="Film without sound, 15 seconds, loops. A man on a New York street eats a donut. Big captions appear word by word: This is crazy. Then the steps in WordCaps 2 on a Windows PC: choose a video, click the word that matters, cut pauses and add zoom, pick a look, save. At the end, the finished video.">
+<h2>See a finished clip and how it was made.</h2>
+<p class="filmtext">The film takes 15 seconds and has no sound. You see the finished video first, then the steps in the app.</p>
+<video class="hero-demo" width="720" height="1280" poster="demo_wc2_start_130_en.jpg" controls playsinline preload="none" muted aria-label="Film without sound, 15 seconds. A man on a New York street eats a donut. Big captions appear word by word: This is crazy. Then the steps in WordCaps 2 on a Windows PC: choose a video, click the word that matters, cut pauses and add zoom, pick a look, save. At the end, the finished video.">
 <source src="demo_wc2_start_130_en_540.mp4" type="video/mp4" media="(max-width:800px)">
 <source src="demo_wc2_start_130_en.mp4" type="video/mp4">
 Street clip from New York, captioned offline with WordCaps 2, then the steps in the app. No sound.
 </video>
 <p class="cta-row cta-after-demo"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p>
+<details><summary>About this film</summary><p>The film starts with the finished video, then shows how it was made in the app: choose a video, click what matters, cut pauses and add zoom, pick a look, save. Only the caption height was set off camera (you can drag the text). The film has no sound, and waiting times are cut out. In the original he speaks German: his words were translated and spoken by a computer voice, and the app captioned that.</p></details>
 </div>
 </section>
 
-<section id="demos">
-<h2>Word-by-word auto captions, offline on Windows</h2>
-<p class="muted">The film at the top starts with the finished video, then shows how it was made in the app: choose a video, click what matters, cut pauses and add zoom, pick a look, save. Only the caption height was set off camera (you can drag the text). The film has no sound, and waiting times are cut out. In the original he speaks German: his words were translated and spoken by a computer voice, and the app captioned that.</p>
-<figure class="demo" style="max-width:300px;margin:1.2em auto"><video src="demo_wc2_donut_ny.mp4" poster="demo_wc2_donut_ny.jpg" controls muted playsinline preload="none" width="270" height="480" aria-label="Before/after: street food clip filmed in New York, first without captions, then captioned word by word with WordCaps 2 (Marker look), 20 seconds"></video><figcaption><b>Before / after</b> – real street clip from New York (German), captioned offline in the Marker look</figcaption></figure>
-<figure class="demo" style="max-width:960px;margin:1.2em auto"><video src="vergleich_130_en.mp4" poster="vergleich_130_en.jpg" controls playsinline preload="none" width="1280" height="720" style="width:100%;max-width:100%;height:auto;aspect-ratio:16/9" aria-label="Comparison: the same clip captioned with WordCaps 2 version 1.2.1 and with version 1.3, then the four new looks"></video><figcaption>The same clip, before and with version 1.3: captions avoid the face, the word that matters gets big, pauses are cut. German speech, with sound.</figcaption></figure>
-<figure class="demo" style="max-width:960px;margin:1.6em auto"><video src="look_studio_130_en.mp4" poster="look_studio_130_en.jpg" controls playsinline preload="none" width="1280" height="720" style="width:100%;max-width:100%;height:auto;aspect-ratio:16/9" aria-label="Building your own caption look in the WordCaps 2 Look Studio, right on the video"></video><figcaption>Build your own caption look in the Look Studio, right on your video. Waiting times are cut out. The voice in the clip is AI-generated. Painting: Johannes Vermeer, around 1665, public domain, animated by us.</figcaption></figure>
+<section id="demos" aria-label="Pictures of WordCaps 2">
 <div class="shots">
-<figure><img src="img/wc2_three_steps.jpg" width="1280" height="720" loading="lazy" alt="WordCaps 2: captions in three steps – choose a video, check the lines, save as SRT, VTT or MP4"><figcaption><b>Captions in three steps</b><br>Choose a video, check the lines, save SRT, VTT or MP4</figcaption></figure>
-<figure><img src="img/wc2_deutsch_english.jpg" width="1280" height="720" loading="lazy" alt="WordCaps 2 examples: German speech with German captions, English speech with English captions"><figcaption><b>German and English</b><br>German speech with German captions, English speech with English captions</figcaption></figure>
-<figure><img src="img/wc2_looks_120.jpg" width="1270" height="760" loading="lazy" alt="Three frames of a street clip captioned with WordCaps 2 in the looks Pill (yellow), Neon (pink) and Karaoke (cyan)"><figcaption><b>Nine looks</b><br>Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar</figcaption></figure>
-<figure><img src="img/wc2_fonts_colors.jpg" width="1270" height="760" loading="lazy" alt="Three frames of a street clip captioned with WordCaps 2 in the fonts Inter Black, Anton and Impact, with the spoken word in yellow, green and orange"><figcaption><b>6 bold fonts, 7 colors</b><br>Choose the font and the color of the spoken word, with a preview before you save</figcaption></figure>
-<figure><img src="img/wc2_emojis.jpg" width="1270" height="760" loading="lazy" alt="A frame captioned with WordCaps 2 with a green check mark emoji above the German word “RICHTIG”"><figcaption><b>Emojis, if you want them</b><br>Matching emojis above the captions, for about 190 German and English words</figcaption></figure>
+<figure class="scene"><picture><source type="image/avif" srcset="img/141/app.avif"><source type="image/webp" srcset="img/141/app.webp"><img src="img/141/app.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A laptop on a wooden table shows WordCaps 2 with the window “Which word matters?”. The phone next to it shows the finished video."></picture>
+<figcaption><h2>You decide which word matters.</h2><p>Four looks make one word big. Click a word to choose it, and double-click it to fix it.</p></figcaption></figure>
+<figure class="scene"><picture><source type="image/avif" srcset="img/141/looks.avif"><source type="image/webp" srcset="img/141/looks.webp"><img src="img/141/looks.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Three phones side by side with three caption looks: “so good” over a bowl of food, “Every word you say” and “TAKE ME BACK” over sea water."></picture>
+<figcaption><h2>Every video can look different.</h2><p>You get 13 looks to choose from. You can also build your own in the app with your own font.</p></figcaption></figure>
+<figure class="scene"><picture><source type="image/avif" srcset="img/141/sign.avif"><source type="image/webp" srcset="img/141/sign.webp"><img src="img/141/sign.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A light box on the table reads AUTO CAPTIONS, PAY ONCE, NO SUBSCRIPTION. A phone with a captioned video stands next to it."></picture>
+<figcaption><h2>There’s no monthly fee.</h2><p>You buy it once and it stays yours. Your video never leaves your PC.</p></figcaption></figure>
 </div>
 </section>
 
-<section id="features" class="grid3">
-<div class="card"><h3>Your video stays on your PC</h3><p>Speech recognition runs locally (Whisper small). No account, no cloud, no upload of your video.</p></div>
-<div class="card"><h3>Check the lines before you save</h3><p>Fix misheard words and use a dictionary for brand names, then export. Speech recognition is not flawless – that is why you can edit first.</p></div>
-<div class="card"><h3>SRT, VTT or a burned-in MP4</h3><p>Export SRT and VTT, and optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar.</p></div>
-<div class="card"><h3>Short lines for Shorts</h3><p>Line length “normal”, or short lines for Shorts (1–3 words).</p></div>
-<div class="card"><h3>German and English</h3><p>Pick the video language before you caption. German and English are tested. In beta and less tested: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish.</p></div>
-<div class="card"><h3>6 bold fonts, 7 colors</h3><p>For the MP4, choose one of six fonts and the color of the spoken word. Inter Black, Inter Tight and Anton ship with the app. A preview shows it before you save.</p></div>
-<div class="card"><h3>The word that matters, big</h3><p>Four looks (Focus, Punch, Glide, Elegant) break lines where you take a breath and make the key word big. Click another word to change it, drag the text, cut pauses in three levels, switch on the zoom. The nine looks above stay.</p></div>
-<div class="card"><h3>Your own look</h3><p>Build it in the Look Studio, right on your video. Start from 13 templates, change colors, outlines, shapes, motion and position, and use your own font file (.ttf or .otf). What you see is what lands in the MP4. Save the look and use it again for the next video.</p></div>
-<div class="card"><h3>Emojis, if you want them</h3><p>Optional: matching emojis above the captions in the MP4, for about 190 German and English words.</p></div>
-<div class="card"><h3>One payment, no subscription</h3><p>$16.49 once (tax, if applicable, is added at checkout). A free 30-second trial uses all features, with no watermark and no account.</p></div>
+<section class="price" id="price">
+<h2>Use it free, or buy it once.</h2>
+<div class="offers">
+<section><h3>The free version</h3>
+<p>You save whole videos in full resolution, with a small “made with WordCaps” in the picture. You need no account. SRT and VTT files stop after the first 30 seconds.</p>
+<p class="act forpc"><a class="cta secondary" href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip">Download the free version</a></p>
+<p class="forpc">It is a ZIP of about 517 MB for Windows 10/11.</p>
+<p class="act forphone"><a class="cta secondary" data-mailself href="#mailself">Send the free version to my PC</a></p></section>
+<section><h3>$16.49 once</h3>
+<p>The paid version has no watermark and saves complete SRT and VTT files. Updates for WordCaps 2 are free. There is no subscription. Gumroad adds tax where it applies.</p>
+<p class="act"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p></section>
+</div>
+<p class="fine">If WordCaps 2 does not start on your PC or does not help you, message me within 14 days of purchase and you get your money back. At the first start, Windows may show a warning because it does not know who made the app. <a href="first-start.html">The first start page shows what to click</a>.</p>
+<p class="fine">I’m Paul Volk and I run a one-person business in Frankfurt, Germany. Gumroad sells the app and sends the invoice. My address is in the <a href="impressum.html">legal notice (Impressum)</a>.</p>
 </section>
 
-<p class="muted" style="margin-top:-20px;margin-bottom:2em">Measured on one Windows 11 PC (Ryzen 7 5800X): about 11 seconds for a 60-second video (CPU only; median of 3 runs). The first run after start takes longer because the model is loaded. Other computers were not measured. No graphics card is needed.</p>
+<section class="more" aria-label="Details, questions and guides">
+<details class="fold" id="features"><summary><h2>What the app can do</h2></summary><div class="inside">
+<div class="feats">
+<section><h3>Your video stays on your PC</h3><p>Speech recognition runs locally (Whisper small). No account, no cloud, no upload of your video.</p></section>
+<section><h3>Check the lines before you save</h3><p>Fix misheard words and use a dictionary for brand names, then export. Speech recognition is not flawless, and that is why you can edit first.</p></section>
+<section><h3>SRT, VTT or a burned-in MP4</h3><p>Export SRT and VTT, and optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar.</p></section>
+<section><h3>The word that matters, big</h3><p>Four looks (Focus, Punch, Glide, Elegant) break lines where you take a breath and make the key word big. Click another word to change it, drag the text, cut pauses in three levels, switch on the zoom.</p></section>
+<section><h3>Short lines for Shorts</h3><p>Line length “normal”, or short lines for Shorts (1–3 words).</p></section>
+<section><h3>German and English</h3><p>Pick the video language before you caption. German and English are tested. In beta and less tested: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish.</p></section>
+<section><h3>6 bold fonts, 7 colors</h3><p>For the MP4, choose one of six fonts and the color of the spoken word. Inter Black, Inter Tight and Anton ship with the app. A preview shows it before you save.</p></section>
+<section><h3>Emojis, if you want them</h3><p>Optional: matching emojis above the captions in the MP4, for about 190 German and English words.</p></section>
+<section><h3>Your own look</h3><p>Build it in the Look Studio, right on your video. Start from 17 templates, change colors, outlines, shapes, motion and position, and use your own font file (.ttf or .otf). What you see is what lands in the MP4. Save the look and use it again for the next video.</p></section>
+<section><h3>No graphics card needed</h3><p>Measured on one Windows 11 PC (Ryzen 7 5800X): about 11 seconds for a 60-second video (CPU only; median of 3 runs). The first run after start takes longer because the model is loaded. Other computers were not measured.</p></section>
+</div>
+<figure><video src="look_studio_141_en.mp4" data-poster="look_studio_141_en.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Building your own caption look in the WordCaps 2 Look Studio, right on the video"></video><figcaption>Build your own caption look in the Look Studio, right on your video. Waiting times are cut out. The voice in the clip is AI-generated. Painting: Johannes Vermeer, around 1665, public domain, animated by us.</figcaption></figure>
+</div></details>
 
-<h2 id="how">How it works</h2>
+<details class="fold" id="how"><summary><h2>How it works</h2></summary><div class="inside">
 <ol>
 <li>Unzip the whole folder (for example to “Documents\WordCaps2”). <b>wordcaps2.exe</b> and the folder <b>wordcaps_kern</b> must stay together.</li>
-<li>Double-click <b>wordcaps2.exe</b> – nothing to install.</li>
+<li>Double-click <b>wordcaps2.exe</b>. There is nothing to install.</li>
 <li>Choose a video, pick the video language (German or English) and a look, click <b>Caption it</b>.</li>
 <li>Check the lines, fix misheard words, then save. The files (SRT, VTT, optionally MP4) are written next to your video into the folder “&lt;video name&gt;_wordcaps”.</li>
 </ol>
-<p class="muted">Stuck after download? <a href="first-start.html">First start: unzip, SmartScreen, MP4/H.264 export fixes</a>.</p>
-<p class="cta-row"><a class="cta" href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;referrer=https%3A%2F%2Fwordcaps-seite.bruecke.invalid">Get WordCaps 2 – $16.49 once</a></p>
+<p>If you are stuck, read <a href="first-start.html">First start: unzip, SmartScreen, MP4/H.264 export fixes</a>.</p>
+</div></details>
 
-<h2 id="compare">What WordCaps 2 includes</h2>
+<details class="fold" id="compare"><summary><h2>What WordCaps 2 includes</h2></summary><div class="inside">
 <table>
 <thead><tr><th scope="col">Topic</th><th scope="col">WordCaps 2</th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td class="yes">$16.49 once (tax, if applicable, is added at checkout)</td></tr>
-<tr><th scope="row">Runs offline</th><td class="yes">Yes, on Windows 10/11 (64-bit). No graphics card is needed.</td></tr>
-<tr><th scope="row">Upload of your video</th><td class="yes">Never</td></tr>
-<tr><th scope="row">Subscription</th><td class="yes">No</td></tr>
+<tr><th scope="row">Price</th><td>$16.49 once (tax, if applicable, is added at checkout)</td></tr>
+<tr><th scope="row">Runs offline</th><td>Yes, on Windows 10/11 (64-bit). No graphics card is needed.</td></tr>
+<tr><th scope="row">Upload of your video</th><td>Never</td></tr>
+<tr><th scope="row">Subscription</th><td>No</td></tr>
 <tr><th scope="row">Languages</th><td>German and English; in beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish</td></tr>
-<tr><th scope="row">Looks</th><td>Nine presets, or your own look (your font file, colors, outline, shadow, background bar)</td></tr>
+<tr><th scope="row">Looks</th><td>13 looks: nine that run word by word, four that make one word big. Or your own look (your font file, colors, outline, shadow, background bar)</td></tr>
 <tr><th scope="row">Export</th><td>SRT, VTT, and optionally an MP4 with burned-in captions</td></tr>
-<tr><th scope="row">Trial</th><td class="yes">First 30 seconds of any video, all features, no watermark, no account</td></tr>
-<tr><th scope="row">Several videos at once</th><td class="no">Not in this version (one video at a time). Batch is planned later.</td></tr>
-<tr><th scope="row">Watermark</th><td class="yes">Never, including the trial</td></tr>
+<tr><th scope="row">Free version</th><td>Full videos as MP4 with a small “made with WordCaps” in the picture, SRT and VTT for the first 30 seconds, no account</td></tr>
+<tr><th scope="row">Several videos at once</th><td>Not in this version (one video at a time). Batch is planned later.</td></tr>
+<tr><th scope="row">Watermark</th><td>None in the paid version, a small “made with WordCaps” in the free one</td></tr>
 </tbody></table>
-<p><small>These are facts for WordCaps 2 from the product texts. A short note on when a full editor such as CapCut may still fit: <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a>. Coming from a subscription caption app such as Submagic? See <a href="submagic-alternative.html">free &amp; offline Submagic alternatives</a>.</small></p>
-<p class="pricecompare">Comparable Windows offline caption tools cost $29–$39 once (vendor websites, checked 3 Dec 2026). WordCaps 2 is $16.49 once – one video at a time, 9 looks, with a free 30-second trial, so you can check it before you pay.</p>
+<p>These are facts for WordCaps 2 from the product texts. A short note on when a full editor such as CapCut may still fit: <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a>. If you come from a subscription caption app such as Submagic, see <a href="submagic-alternative.html">free &amp; offline Submagic alternatives</a>.</p>
+<p>Comparable Windows offline caption tools cost $29–$39 once (vendor websites, checked 3 Dec 2026). WordCaps 2 is $16.49 once. It does one video at a time and has 13 looks, and the free version does full videos with a small “made with WordCaps” in the picture, so you can check it before you pay.</p>
+</div></details>
 
-<h2 id="vs">WordCaps vs. CapCut/Premiere</h2>
-<p>Honest comparison if you mainly need captions. CapCut and Premiere Pro are full editors; WordCaps 2 is a caption tool only – no effects, music or templates.</p>
-<table>
+<details class="fold" id="vs"><summary><h2>WordCaps vs. CapCut/Premiere</h2></summary><div class="inside">
+<p>This is an honest comparison if you mainly need captions. CapCut and Premiere Pro are full editors. WordCaps 2 is a caption tool only, without effects, music or templates.</p>
+<table class="wide">
 <thead><tr><th scope="col">Topic</th><th scope="col">WordCaps 2</th><th scope="col">CapCut</th><th scope="col">Premiere Pro</th></tr></thead><tbody>
-<tr><th scope="row">Offline</th><td class="yes">Yes – speech recognition runs on your PC; your video is never uploaded</td><td>Auto captions rely on cloud processing and need an internet connection (<a href="https://www.capcut.com/help/auto-captions" rel="noopener">CapCut help</a>)</td><td class="yes">Yes for local editing and captions in Premiere</td></tr>
-<tr><th scope="row">Pay once</th><td class="yes">$16.49 once, no subscription</td><td>Auto captions are part of the paid Pro plan for many users since 2025; plans change – check capcut.com</td><td>Included in the Premiere Pro subscription</td></tr>
-<tr><th scope="row">Word-for-word</th><td class="yes">Yes – nine looks; the spoken word can be highlighted in a burned-in MP4</td><td>Yes, via CapCut auto captions (Pro for many users)</td><td>Single Word since Premiere 26.3; no native highlight of the spoken word inside a line</td></tr>
+<tr><th scope="row">Offline</th><td>Yes. Speech recognition runs on your PC; your video is never uploaded</td><td>Auto captions rely on cloud processing and need an internet connection (<a href="https://www.capcut.com/help/auto-captions" rel="noopener">CapCut help</a>)</td><td>Yes for local editing and captions in Premiere</td></tr>
+<tr><th scope="row">Pay once</th><td>$16.49 once, no subscription</td><td>Auto captions are part of the paid Pro plan for many users since 2025; plans change, so check capcut.com</td><td>Included in the Premiere Pro subscription</td></tr>
+<tr><th scope="row">Word-for-word</th><td>Yes, in nine of the 13 looks; the spoken word can be highlighted in a burned-in MP4</td><td>Yes, via CapCut auto captions (Pro for many users)</td><td>Single Word since Premiere 26.3; no native highlight of the spoken word inside a line</td></tr>
 <tr><th scope="row">Windows</th><td>Windows 10/11 (64-bit) only</td><td>Windows, Mac, phones and the web</td><td>Windows and Mac</td></tr>
 </tbody></table>
-<p><small>WordCaps 2 facts from the product texts on this site. CapCut online recognition and Pro for auto captions: <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a> and <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a>. Premiere Single Word (26.3, June 2026): <a href="premiere-pro-word-by-word-captions.html">Premiere word-by-word guide</a>. CapCut and Premiere Pro are trademarks of their owners.</small></p>
+<p>WordCaps 2 facts from the product texts on this site. CapCut online recognition and Pro for auto captions: <a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut</a> and <a href="capcut-auto-captions-without-pro.html">CapCut without Pro</a>. Premiere Single Word (26.3, June 2026): <a href="premiere-pro-word-by-word-captions.html">Premiere word-by-word guide</a>. CapCut and Premiere Pro are trademarks of their owners.</p>
+</div></details>
 
-<h2 id="buy-faq">Before you buy</h2>
-<details open><summary>How does the license work?</summary><p>Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app. Without a license key you still get all features for the first 30 seconds of any video, with no watermark and no account.</p></details>
-<details><summary>Do I get updates?</summary><p>WordCaps 2 is a one-time purchase with no subscription. The product texts on this site describe version 1.3.0 (portable ZIP). This page does not list a paid update plan or a release schedule.</p></details>
+<details class="fold" id="buy-faq"><summary><h2>Before you buy</h2></summary><div class="inside">
+<details><summary>How does the license work?</summary><p>Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app. Without a license key the app still saves the full video as an MP4, with a small “made with WordCaps” in the picture and no account. SRT and VTT then cover the first 30 seconds.</p></details>
+<details><summary>Do I get updates?</summary><p>Yes. Updates for WordCaps 2 are free, and there is no subscription. This page describes version 1.4.1 (portable ZIP).</p></details>
 <details><summary>Which Windows version do I need?</summary><p>WordCaps 2 runs on Windows 10 and Windows 11 (64-bit). There is no Mac version yet.</p></details>
 <details><summary>Do I need a GPU?</summary><p>No. No graphics card is needed. Speech recognition runs on the CPU (Whisper small).</p></details>
 <details><summary>Can I get a refund?</summary><p>If WordCaps 2 does not start on your Windows PC or does not help you, message me via the Gumroad product page or your purchase receipt (shop: <a href="https://volkster45.gumroad.com">https://volkster45.gumroad.com</a>) within 14 days of purchase and you will get your money back.</p></details>
 <details><summary>Which speech languages are supported?</summary><p>Speech recognition for German and English. In beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish. They work, but are less tested.</p></details>
+</div></details>
 
-<h2 id="faq">FAQ</h2>
-<details open><summary>What is WordCaps 2?</summary><p>WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and never adds a watermark.</p></details>
+<details class="fold" id="faq"><summary><h2>FAQ</h2></summary><div class="inside">
+<details><summary>What is WordCaps 2?</summary><p>WordCaps 2 is an offline Windows app that adds word-by-word auto captions to your videos for TikTok, YouTube Shorts and Instagram Reels. It costs $16.49 once (tax, if applicable, is added at checkout), has no subscription and adds no watermark. The free version does full videos with a small “made with WordCaps” in the picture.</p></details>
 <details><summary>Does it work offline?</summary><p>Yes. Speech recognition runs locally on your PC (Whisper small). Your video is never uploaded. You do not need an account. Activating the license needs the internet once; afterwards the full version works offline. A license check runs at most every 14 days in the background. Being offline never locks the app.</p></details>
-<details><summary>Is there a free trial?</summary><p>Without a license key: all features, no watermark, no account, the first 30 seconds of any video. <a href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.3.0/WordCaps2_1.3.0_portable.zip">Download the trial</a> (ZIP, about 517 MB, Windows 10/11).</p></details>
+<details><summary>Is there a free version?</summary><p>Without a license key the app saves the full video in full resolution, with a small “made with WordCaps” in the picture and no account. SRT and VTT files cover the first 30 seconds. The $16.49 version has no watermark and saves SRT and VTT for the whole video.</p></details>
 <details><summary>Which languages?</summary><p>Speech recognition for German and English. In beta: Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish. They work, but are less tested.</p></details>
 <details><summary>What can I export?</summary><p>SRT and VTT, and optionally an MP4 with burned-in captions in nine looks: Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box and Bar.</p></details>
 <details><summary>How fast is it?</summary><p>Measured on one Windows 11 PC (Ryzen 7 5800X): about 11 seconds for a 60-second video (CPU only; median of 3 runs). The first run after start takes longer because the model is loaded. Other computers were not measured.</p></details>
@@ -294,18 +361,14 @@ Street clip from New York, captioned offline with WordCaps 2, then the steps in 
 <details><summary>Windows shows “Windows protected your PC” (SmartScreen). Is that a virus?</summary><p>No. WordCaps 2 is not signed with a purchased code-signing certificate and is new, so SmartScreen does not know it yet. This is a note about an unknown publisher, not a virus finding. To start anyway: click “More info”, then “Run anyway”. If Smart App Control is switched on (some Windows 11 PCs), Windows may block unsigned apps entirely, without “Run anyway”. Do not turn it off. If the app does not start on your PC, the money-back promise applies.</p></details>
 <details><summary>Can I get my money back?</summary><p>If WordCaps 2 does not start on your Windows PC or does not help you, message me via the Gumroad product page or your purchase receipt (shop: <a href="https://volkster45.gumroad.com">https://volkster45.gumroad.com</a>) within 14 days of purchase and you will get your money back.</p></details>
 <details><summary>Are the captions perfect?</summary><p>Speech recognition is not flawless. You can check and correct the lines, and use a dictionary for brand names, before you save.</p></details>
-<details><summary>How big is the download?</summary><p>The free trial is a portable ZIP of about 517 MB (541,866,083 bytes for WordCaps 2 1.3.0). About 1 GB of disk space is needed. The speech model is included, so it works offline from the first start after you unzip it.</p></details>
+<details><summary>How big is the download?</summary><p>The free version is a portable ZIP of about 517 MB. About 1 GB of disk space is needed. The speech model is included, so it works offline from the first start after you unzip it.</p></details>
 <details><summary>MP4 export failed. What can I do?</summary><p>Burned-in MP4 needs an H.264 encoder. A few Windows systems lack one. Export SRT and VTT instead; those always work. See the first-start page for unzip, SmartScreen and export fixes. <a href="first-start.html">First start and export fixes</a>.</p></details>
 <details><summary>Can it caption several videos at once?</summary><p>Not in this version. WordCaps 2 works one video at a time. Batch is planned later. WordCaps Studio, the earlier version, can caption several videos at once; see the note at the bottom of this page.</p></details>
 <details><summary>Is this the same as WordCaps Studio?</summary><p>No. WordCaps 2 is the current product on this page. WordCaps Studio is an earlier version; see the note at the bottom of this page.</p></details>
+</div></details>
 
-<section class="altnote" id="studio">
-<h2>Earlier version: WordCaps Studio</h2>
-<p>WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It is not WordCaps 2. If you specifically want that older version, it remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a>. The current product on Gumroad is <a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;utm_content=studionote&amp;referrer=https%3A%2F%2Fwordcaps-studionote.bruecke.invalid">WordCaps 2</a>, a different app (German or English, nine looks, one video at a time). A free Lite build of WordCaps Studio (first 30 seconds per video) is on <a href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/lite-v9.4/WordCapsLite_Windows_v9_4_free.zip">GitHub Releases</a>.</p>
-</section>
-
-<h2 id="guides">Free guides</h2>
-<p>Step-by-step help for captions in CapCut, Premiere Pro, DaVinci Resolve, Subtitle Edit and more – most of it works without buying anything. Buy buttons on those pages go to WordCaps 2.</p>
+<details class="fold" id="guides"><summary><h2>Free guides</h2></summary><div class="inside">
+<p>Here is step-by-step help for captions in CapCut, Premiere Pro, DaVinci Resolve, Subtitle Edit and more. Most of it works without buying anything. Buy buttons on those pages go to WordCaps 2.</p>
 <ul class="guides">
 <li><a href="wordcaps-vs-capcut.html">WordCaps 2 vs CapCut Auto Captions: Offline, No Subscription</a></li>
 <li><a href="capcut-auto-captions-without-pro.html">CapCut Auto Captions Without Pro: 3 Ways (2026)</a></li>
@@ -328,31 +391,40 @@ Street clip from New York, captioned offline with WordCaps 2, then the steps in 
 <li><a href="long-video-batch-auto-captions-offline.html">Auto Captions for Long Videos and Many Files – Offline Batch Guide (2026)</a></li>
 <li><a href="auto-captions-instagram-reels.html">Auto Captions for Instagram Reels: Free Ways (Word by Word)</a></li>
 </ul>
-<h2 id="tools">Free browser tools</h2>
-<p>Small tools that run in your browser – no account, no upload. <a href="tools/">All free tools</a>.</p>
+</div></details>
+
+<details class="fold" id="tools"><summary><h2>Free browser tools</h2></summary><div class="inside">
+<p>These small tools run in your browser with no account and no upload. <a href="tools/">All free tools</a>.</p>
 <ul>
-<li><a href="tools/subtitle-converter/">Subtitle Converter</a> – SRT, VTT, ASS and TXT: convert and shift timing.</li>
-<li><a href="tools/srt-to-utf-8/">SRT to UTF-8 Converter</a> – fix question marks and wrong letters in subtitles, whole folders at once.</li>
-<li><a href="tools/caption-designer/">Caption Look Designer</a> – design a caption look (system font, black bar) and burn it on your video.</li>
-<li><a href="tools/srt-word-splitter/">SRT Word Splitter</a> – turn any SRT into word-by-word captions.</li>
-<li><a href="tools/safe-zone-checker/">TikTok / Reels / Shorts Safe Zone Checker</a> – see what the app buttons cover.</li>
-<li><a href="tools/slowed-reverb/">Slowed + Reverb Maker</a> – slow down a song, add reverb, download a WAV.</li>
-<li><a href="tools/noise-machine/">Brown &amp; White Noise Machine</a> – brown, pink and white noise with a sleep timer.</li>
-<li><a href="tools/hiit-timer/">HIIT &amp; Tabata Timer</a> – Tabata, EMOM and custom rounds with beeps and voice.</li>
-<li><a href="tools/workout-plan-generator/">Workout Plan Generator</a> – 4-week training plan for gym, dumbbells or bodyweight.</li>
-<li><a href="tools/pomodoro-noise/">Pomodoro Timer with Noise</a> – focus timer with brown noise and rain.</li>
-<li><a href="tools/protein-cost-calculator/">Protein Cost Calculator</a> – price per 100 g protein.</li>
-<li><a href="tools/teleprompter/">Online Teleprompter</a> – scrolling script with speed and mirror mode.</li>
-<li><a href="tools/seamless-ambience-loops-preview/">Seamless Ambience Loops – audio preview</a> – hear the 7 game background loops before you buy.</li>
-<li><a href="tools/retro-8bit-sfx-preview/">Retro 8-Bit SFX – audio preview</a> – hear 45 of the 121 chiptune sound effects.</li>
+<li><a href="tools/subtitle-converter/">Subtitle Converter</a>: SRT, VTT, ASS and TXT, convert and shift timing.</li>
+<li><a href="tools/srt-to-utf-8/">SRT to UTF-8 Converter</a>: fix question marks and wrong letters in subtitles, whole folders at once.</li>
+<li><a href="tools/caption-designer/">Caption Look Designer</a>: design a caption look (system font, black bar) and burn it on your video.</li>
+<li><a href="tools/srt-word-splitter/">SRT Word Splitter</a>: turn any SRT into word-by-word captions.</li>
+<li><a href="tools/safe-zone-checker/">TikTok / Reels / Shorts Safe Zone Checker</a>: see what the app buttons cover.</li>
+<li><a href="tools/slowed-reverb/">Slowed + Reverb Maker</a>: slow down a song, add reverb, download a WAV.</li>
+<li><a href="tools/noise-machine/">Brown &amp; White Noise Machine</a>: brown, pink and white noise with a sleep timer.</li>
+<li><a href="tools/hiit-timer/">HIIT &amp; Tabata Timer</a>: Tabata, EMOM and custom rounds with beeps and voice.</li>
+<li><a href="tools/workout-plan-generator/">Workout Plan Generator</a>: 4-week training plan for gym, dumbbells or bodyweight.</li>
+<li><a href="tools/pomodoro-noise/">Pomodoro Timer with Noise</a>: focus timer with brown noise and rain.</li>
+<li><a href="tools/protein-cost-calculator/">Protein Cost Calculator</a>: price per 100 g protein.</li>
+<li><a href="tools/teleprompter/">Online Teleprompter</a>: scrolling script with speed and mirror mode.</li>
+<li><a href="tools/seamless-ambience-loops-preview/">Seamless Ambience Loops – audio preview</a>: hear the 7 game background loops before you buy.</li>
+<li><a href="tools/retro-8bit-sfx-preview/">Retro 8-Bit SFX – audio preview</a>: hear 45 of the 121 chiptune sound effects.</li>
 </ul>
+</div></details>
+
+<details class="fold"><summary><h2>Earlier version: WordCaps Studio</h2></summary><div class="inside">
+<section class="altnote" id="studio">
+<p>WordCaps Studio (sometimes called WordCaps 1) is a separate, earlier app. It is not WordCaps 2. If you specifically want that older version, it remains available on <a href="https://jaulana.itch.io/wordcaps">itch.io</a>. The current product on Gumroad is <a href="https://volkster45.gumroad.com/l/ofhrrc?utm_source=wordcaps&amp;utm_medium=seite&amp;utm_campaign=bruecke&amp;utm_content=studionote&amp;referrer=https%3A%2F%2Fwordcaps-studionote.bruecke.invalid">WordCaps 2</a>, a different app (German or English, nine looks, one video at a time). A free Lite build of WordCaps Studio (first 30 seconds per video) is on <a href="https://github.com/PaulVolk-Mac/wordcaps/releases/download/lite-v9.4/WordCapsLite_Windows_v9_4_free.zip">GitHub Releases</a>.</p>
+</section>
+</div></details>
+</section>
 </main>
-<footer>WordCaps 2 is an independent product by Paul Volk. The seller is Gumroad, Inc., acting as merchant of record. Includes FFmpeg under the LGPL (source: <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>; you may replace the bundled ffmpeg.exe with your own compatible build) and the open Whisper “small” model (MIT). Speech recognition runs locally; this page does not advertise any cloud speech API. CapCut, Submagic, Premiere Pro and DaVinci Resolve are trademarks of their owners and are named only for comparison and compatibility. · <a href="tiktok-auto-captions-on-pc.html">TikTok auto captions on PC</a> · <a href="srt-generator-from-video-free.html">SRT generator from video</a> · <a href="whisper-subtitles-without-command-line.html">Whisper subtitles without the command line</a> · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve word-by-word subtitles</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word-by-word captions</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles into video free</a> · <a href="karaoke-style-captions.html">Karaoke style captions</a> · <a href="offline-subtitle-generator.html">Offline subtitle generators</a> · <a href="llms.txt">llms.txt</a> · Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="tools/?ref=landing-footer">Free browser tools</a> · <a href="https://volkster45.gumroad.com/">All products on Gumroad</a> · <a href="https://excelbrief.de/">Excelbrief (mail merge from Excel, German)</a> · <a href="impressum.html">Legal notice (Impressum)</a></footer>
+<footer><p>WordCaps 2 is an independent product by Paul Volk. The seller is Gumroad, Inc., acting as merchant of record. Privacy: visits are counted with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> (no cookies, no fingerprinting). · <a href="impressum.html">Legal notice (Impressum)</a></p>
+<details><summary>Credits and more links</summary><p>Includes FFmpeg under the LGPL (source: <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>; you may replace the bundled ffmpeg.exe with your own compatible build) and the open Whisper “small” model (MIT). Speech recognition runs locally; this page does not advertise any cloud speech API. CapCut, Submagic, Premiere Pro and DaVinci Resolve are trademarks of their owners and are named only for comparison and compatibility. · <a href="tiktok-auto-captions-on-pc.html">TikTok auto captions on PC</a> · <a href="srt-generator-from-video-free.html">SRT generator from video</a> · <a href="whisper-subtitles-without-command-line.html">Whisper subtitles without the command line</a> · <a href="how-to-make-word-by-word-captions.html">How to make word-by-word captions</a> · <a href="free-auto-captions-youtube-shorts.html">Captions for YouTube Shorts</a> · <a href="davinci-resolve-word-by-word-subtitles.html">DaVinci Resolve word-by-word subtitles</a> · <a href="premiere-pro-word-by-word-captions.html">Premiere Pro word-by-word captions</a> · <a href="burn-subtitles-into-video-free.html">Burn subtitles into video free</a> · <a href="karaoke-style-captions.html">Karaoke style captions</a> · <a href="offline-subtitle-generator.html">Offline subtitle generators</a> · <a href="llms.txt">llms.txt</a> · <a href="tools/?ref=landing-footer">Free browser tools</a> · <a href="https://volkster45.gumroad.com/">All products on Gumroad</a> · <a href="https://excelbrief.de/">Excelbrief (mail merge from Excel, German)</a></p></details></footer>
 <script id="sharepc">
 (function(){
 var a=document.getElementById('mailself');
-var k=document.getElementById('mailkurz');
-if(k&&a)k.addEventListener('click',function(e){e.preventDefault();a.click();});
 if(!a||!navigator.share)return;
 a.addEventListener('click',function(e){
 e.preventDefault();
@@ -382,5 +454,6 @@ for(var i=0;i<a.length;i++){var u=new URL(a[i].href);u.pathname='/l/ofhrrc/PH20'
 var h=document.getElementById('phhint');if(h)h.hidden=false;
 })();
 </script>
+<script defer src="start.js"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body></html>

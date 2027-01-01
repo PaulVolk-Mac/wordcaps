@@ -34,7 +34,9 @@ test('es page: honest about beta recognition, the measurement and the interface 
   assert.ok(es.includes('El español está en beta'));
   assert.ok(es.includes('9 de 113 palabras (8 %)'));
   assert.ok(es.includes('La interfaz de la app está en inglés o alemán'));
-  assert.ok(es.includes('alemán e inglés probados, español en beta, 9 looks, un video tras otro'));
+  assert.ok(es.includes('Alemán e inglés probados; en beta: español'));
+  assert.ok(es.includes('un video tras otro'));
+  assert.ok(es.includes('13 looks: nueve van palabra por palabra'));
   assert.ok(es.includes('Clean, Word by word, Pop-in, Marker, Pill, Neon, Karaoke, Box, Bar'));
   assert.ok(es.includes('No hay interfaz en español'));
   assert.doesNotMatch(es, /probado en español|cinco looks|5 looks/i);
@@ -43,7 +45,9 @@ test('es page: honest about beta recognition, the measurement and the interface 
 test('es page: FAQ data equals the visible answers', () => {
   const ld = [...es.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const faq = ld.find((d) => d['@type'] === 'FAQPage');
-  const sichtbar = [...es.matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => [text(m[1]), text(m[2])]);
+  const teil = es.slice(es.indexOf('id="faq">'), es.indexOf('id="guias"'));
+  assert.ok(teil.length > 500, 'FAQ part found');
+  const sichtbar = [...teil.matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => [text(m[1]), text(m[2])]);
   assert.equal(faq.mainEntity.length, sichtbar.length);
   faq.mainEntity.forEach((q, i) => {
     assert.equal(q.name, sichtbar[i][0]);
