@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');
 const cand=[process.argv[2],path.join(__dirname,'index.html'),path.join(__dirname,'..','tools','subtitle-converter','index.html')].filter(Boolean);
 const file=cand.find(p=>fs.existsSync(p));const h=fs.readFileSync(file,'utf8');
 const js=h.split('<script>')[1].split('</script>')[0];const m={exports:{}};new Function('module',js)(m);
-const {convert,parse,ptime,plan,retime,crc32,zip,batch}=m.exports;let ok=0,bad=0;const t=(n,c,i)=>{if(c){ok++}else{bad++;console.log('FAIL',n,i===undefined?'':i)}};
+const {convert,parse,read,ptime,plan,retime,crc32,zip,batch}=m.exports;let ok=0,bad=0;const t=(n,c,i)=>{if(c){ok++}else{bad++;console.log('FAIL',n,i===undefined?'':i)}};
 
 // ---- v1/v2: formats ----
 const srt="﻿1\r\n00:00:01,000 --> 00:00:03,500\r\nHello <i>world</i>\r\n\r\n2\r\n00:01:02,250 --> 00:01:04,000\r\nLine one\r\nLine two\r\n";
@@ -85,12 +85,65 @@ t('zip crc of first entry',dv.getUint32(14,true)===crc32(enc.encode('héllo')));
 t('zip second entry offset',dv.getUint32(co+46+6+42,true)===30+6+6);
 t('zip dos date',dv.getUint16(12,true)===((2026-1980)<<9|11<<5|19));
 
+// ---- transcripts with times ----
+const tx=(s,f='srt',o={text:true})=>convert(s,f,o).out;
+const want='1\n00:00:04,000 --> 00:00:09,000\nHello there\n\n2\n00:00:09,000 --> 01:02:03,000\nSecond line\n\n3\n01:02:03,000 --> 01:02:05,000\nThe end\n';
+t('time on its own line',tx('0:04\nHello there\n0:09\nSecond line\n1:02:03\nThe end')===want,tx('0:04\nHello there\n0:09\nSecond line\n1:02:03\nThe end'));
+t('time and text on one line',tx('0:04 Hello there\r\n0:09\tSecond line\r\n1:02:03 - The end\r\n')===want);
+t('time in brackets',tx('[00:00:04] Hello there\n[00:00:09] Second line\n[01:02:03] The end')===want);
+t('round brackets + blank lines + BOM',tx('\uFEFF(0:04) Hello there\n\n(0:09) Second line\n\n(1:02:03) The end')===want);
+t('single line',tx('0:04 Text').startsWith('1\n00:00:04,000 --> 00:00:06,000\nText'));
+t('transcript -> vtt',tx('0:04 Hi\n0:09 Yo','vtt').startsWith('WEBVTT\n\n00:00:04.000 --> 00:00:09.000\nHi'));
+t('transcript -> ass',tx('0:04 Hi\n0:09 Yo','ass').includes('Dialogue: 0,0:00:04.00,0:00:09.00,Default,,0,0,0,,Hi'));
+t('own TXT with times comes back',tx(convert(srt,'txtt',0).out).startsWith('1\n00:00:01,000 --> 00:01:02,000\nHello world'));
+t('time inside a sentence is text',tx('0:04\nat 0:30 we start\n0:09\nok').includes('00:00:04,000 --> 00:00:09,000\nat 0:30 we start'));
+t('time at a line start, other style = text',tx('0:04\nwe meet at\n0:30 is when we start\n0:40\nok').includes('00:00:04,000 --> 00:00:40,000\nwe meet at\n0:30 is when we start'));
+t('one-line style: a time that goes back is text',tx('5:00 see you at\n4:30 sharp\n5:10 ok').includes('see you at\n4:30 sharp'));
+t('YouTube spoken label is dropped',tx('1:04\n1 minute, 4 seconds\nHello\n1:09\n5 seconds\nx')==='1\n00:01:04,000 --> 00:01:09,000\nHello\n\n2\n00:01:09,000 --> 00:01:11,000\n5 seconds\nx\n',tx('1:04\n1 minute, 4 seconds\nHello\n1:09\n5 seconds\nx'));
+t('title is left out and counted',(()=>{const q=read('My video\nTranscript\n0:04\nHi\n0:09\nYo');return q.lead===2&&q.cues.length===2&&q.kind==='script'})());
+t('same second is merged',tx('0:04 A\n0:04 B\n0:06 C').startsWith('1\n00:00:04,000 --> 00:00:06,000\nA\nB\n\n2'));
+t('end time given',tx('0:04 - 0:06 A\n0:09 - 0:11 B')==='1\n00:00:04,000 --> 00:00:06,000\nA\n\n2\n00:00:09,000 --> 00:00:11,000\nB\n');
+t('minutes over 59 + decimals',tx('75:30.5 A\n76:00 B').startsWith('1\n01:15:30,500 --> 01:16:00,000'));
+t('unsorted is sorted',tx('[0:09] B\n[0:04] A').startsWith('1\n00:00:04,000 --> 00:00:09,000\nA'));
+t('shift + two lines work on transcripts',tx('0:04 A\n0:09 B','srt',{text:true,shift:1.5}).startsWith('1\n00:00:05,500 --> 00:00:10,500'));
+
+const st=(s)=>read(s,true).cues.map(c=>c.a/1000+'|'+c.text.replace(/\n/g,'/')).join(' ');
+t('"Am I" is not a clock time',st('0:01 Am I audible?\n0:09 am Anfang war\n0:12 Yes')==='1|Am I audible? 9|am Anfang war 12|Yes',st('0:01 Am I audible?\n0:09 am Anfang war\n0:12 Yes'));
+t('colon and dot after the time',st('0:04: Hello\n0:09. World')==='4|Hello 9|World',st('0:04: Hello\n0:09. World'));
+t('text with < > { } survives',st('0:04 if a < b and c > d {x}\n0:09 ok')==='4|if a < b and c > d {x} 9|ok');
+t('first time alone, then one-line style',st('0:00\n0:05 Hello\n0:09 World')==='5|Hello 9|World');
+t('German spoken label',st('1:04\n1 Minute, 4 Sekunden\nHallo\n1:09\nDa')==='64|Hallo 69|Da');
+t('microseconds',st('[00:00:04.123456] Hi')==='4.123|Hi');
+t('meeting transcript with names',st('Paul Volk  0:04\nHello\nyou\n\nSpeaker 2 (0:09):\nYes')==='4|Paul Volk: Hello/you 9|Speaker 2: Yes',st('Paul Volk  0:04\nHello\nyou\n\nSpeaker 2 (0:09):\nYes'));
+t('whisper output keeps its end times',tx('[00:00.000 --> 00:04.000]  Hello\n[00:05.000 --> 00:07.000]  World')==='1\n00:00:00,000 --> 00:00:04,000\nHello\n\n2\n00:00:05,000 --> 00:00:07,000\nWorld\n');
+t('one clock time in a text is not a transcript',read('9:00 is when the store opens.\nWe drive there.\nThe end.',true).kind==='text');
+
+// ---- plain text: estimated times ----
+const plain='Hi! at 0:30 we start.\n\nDr. Smith said that this is a much longer sentence, with a comma, and it keeps going on and on until nobody can read it in a single subtitle any more. Short one.\n8:30 am is early\n'+'x'.repeat(200)+'\n这是一个很长的句子。我们再说一遍。';
+const p1=read(plain,true),flat=x=>x.replace(/\s+/g,'');
+t('plain text kind',p1.kind==='text'&&p1.cues.length>6,p1);
+t('plain: starts at 0, no overlap, min 1 s',p1.cues[0].a===0&&p1.cues.every((c,i)=>c.b-c.a>=1000&&(!i||c.a>=p1.cues[i-1].b)));
+t('plain: nothing lost',flat(p1.cues.map(c=>c.text).join(''))===flat(plain),p1.cues.map(c=>c.text));
+t('plain: at most 2 lines / 84 characters',p1.cues.every(c=>c.text.length<=84&&c.text.split('\n').length<=2));
+t('plain: Dr. stays with Smith',p1.cues.some(c=>/^Dr\. Smith/.test(c.text)));
+t('plain -> valid SRT read back',(()=>{const o=tx(plain),b=parse(o);return b.length===p1.cues.length&&b.every((c,i)=>c.a===p1.cues[i].a&&c.b===p1.cues[i].b)})());
+t('plain only when allowed',read('hello').kind===''&&read('hello',true).kind==='text');
+t('broken subtitles are not plain text',read('WEBVTT\n\nhello',true).kind===''&&read('1\n00:00:01 --> x\nhello',true).kind==='');
+t('empty / symbols only',read(' \n ',true).kind===''&&read('---\n***',true).kind==='');
+t('subtitles win over transcript',read('1\n00:00:01,000 --> 00:00:03,000\n0:04 Hi',true).kind==='subs');
+t('large text is fast',(()=>{const a=Date.now();read('This is one of many sentences in a long script. '.repeat(20000),true);return Date.now()-a<3000})());
+t('one huge paragraph without full stops is fast',(()=>{const a=Date.now(),q=read('so this is what we said and '.repeat(12000),true);return q.cues.length>3000&&Date.now()-a<3000})());
+t('CJK gets no extra space',read('今天天气很好。我们去公园吧！',true).cues[0].text==='今天天气很好。我们去公园吧！');
+t('estimated times may be stretched far, real subtitles not',(()=>{const o={text:true,mode:'pts',a1:0,b1:10000,a2:1000,b2:30000};return convert('Hi there\nYou','srt',o).err===''&&convert('0:00 A\n0:01 B','srt',o).err==='range'})());
+t('batch: transcript yes, plain text no',(()=>{const x=batch([{name:'a.txt',text:'0:04 Hi'},{name:'b.txt',text:'hello'}],'srt',0);return x.files.length===1&&x.skipped.join()==='b.txt'})());
+t('page answers the YouTube question',h.includes('<summary>How do I turn a YouTube transcript into an SRT file?</summary>'));
+
 // ---- markup: every id used by the UI exists, no leftovers ----
 const ui=js.split('// ===== UI')[1]||'';const ids=[...new Set([...ui.matchAll(/\$\('([a-zA-Z]+)'\)/g)].map(x=>x[1]))];
 const miss=ids.filter(i=>!h.includes('id="'+i+'"'));t('ids present '+miss.join(','),ids.length>15&&miss.length===0);
 const fm=[...ui.matchAll(/\['(srt|vtt|ass|txt|txtt)',/g)].map(x=>x[1]);t('5 formats',fm.join()==='srt,vtt,ass,txt,txtt');
 t('canonical',h.includes('tools/subtitle-converter/'));t('no placeholder',!h.includes('/*ENGINE*/')&&!h.includes('/*CSS*/'));
-t('wordcaps ref',h.includes('wordcaps/?ref=p01'));t('ui guard',/if\(typeof document!=='undefined'/.test(ui));
+t('wordcaps ref',h.includes('utm_source=tool_subtitle-converter'));t('ui guard',/if\(typeof document!=='undefined'/.test(ui));
 t('file input takes several files',/<input type="file" id="file"[^>]* multiple>/.test(h));
 t('no network call in the engine',!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(js));
 console.log(`Selbsttest P01 (${path.basename(path.dirname(file))}): ${ok} OK, ${bad} FAIL`);process.exit(bad?1:0);
