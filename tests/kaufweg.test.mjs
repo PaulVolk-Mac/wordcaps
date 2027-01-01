@@ -50,6 +50,6 @@ test('phone keeps the hero buy button on screen and still hides the 517 MB zip',
   assert.match(phone, /\.cta-buy #get\{[^}]*width:100%/);
   assert.doesNotMatch(phone, /#get\{[^}]*display:\s*none/);
   for (const file of pages) {
-    assert.match(read(file), /<div class="cta-row cta-buy"><a class="cta" id="get" href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc\?/);
+    assert.match(read(file), /<div class="cta-row cta-buy"><a class="cta" id="trial" [^>]+>[^<]+<\/a><a class="cta" id="mailself" [^>]+>[^<]+<\/a><a class="cta secondary" id="get" href="https:\/\/volkster45\.gumroad\.com\/l\/ofhrrc\?/);
   }
 });

@@ -22,7 +22,7 @@ const BUY_DE = [
   'Bekomme ich Updates?',
   'Welche Windows-Version brauche ich?',
   'Brauche ich eine GPU?',
-  'Gibt es eine Rückgabe?',
+  'Gibt es Geld zurück?',
   'Welche Sprachen erkennt WordCaps 2?',
 ];
 

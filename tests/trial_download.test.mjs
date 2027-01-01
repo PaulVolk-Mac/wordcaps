@@ -7,10 +7,12 @@ const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const html = read('index.html');
 const URL_ZIP = 'https://github.com/PaulVolk-Mac/wordcaps/releases/download/wc2-trial-v1.4.1/WordCaps2_1.4.1_portable.zip';
 
+// Since 01.01.2027 the free version comes first: synthetic buyers chose that order 157 to 79, and nobody finds the price hidden.
 test('hero has exactly one trial download button next to the buy button', () => {
   const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('class="buyfacts"'));
   assert.equal(hero.split(`href="${URL_ZIP}"`).length - 1, 1);
-  assert.ok(hero.indexOf(URL_ZIP) > hero.indexOf('id="get"'), 'buy button stays first');
+  assert.ok(hero.indexOf(URL_ZIP) < hero.indexOf('id="get"'), 'free version comes first');
+  assert.match(hero, /id="get"[^>]+>[^<]*\$16\.49/, 'the price stays on the button next to it');
   assert.match(hero, /Try free \(full videos\)/);
 });
 
