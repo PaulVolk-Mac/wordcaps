@@ -9,16 +9,16 @@
 <!-- seo-meta -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Subtitle Converter – SRT, VTT, ASS &amp; TXT Online">
-<meta property="og:description" content="Convert subtitles between SRT, VTT, ASS and plain text for free. Runs 100% in your browser – no upload, no sign-up, no watermark. Shift timing too.">
+<meta property="og:description" content="Convert SRT, VTT and ASS, or turn a transcript or plain text into an SRT file. Free, runs in your browser – no upload, no sign-up. Shift timing too.">
 <meta property="og:url" content="https://wordcaps.onkeljaulana.com/tools/subtitle-converter/">
 <meta property="og:image" content="https://wordcaps.onkeljaulana.com/tools/subtitle-converter/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wordcaps.onkeljaulana.com/tools/subtitle-converter/og.jpg">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Subtitle Converter", "url": "https://wordcaps.onkeljaulana.com/tools/subtitle-converter/", "description": "Convert subtitles between SRT, VTT, ASS and plain text for free. Runs 100% in your browser – no upload, no sign-up, no watermark. Shift timing too.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://wordcaps.onkeljaulana.com/tools/subtitle-converter/og.jpg"}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Subtitle Converter", "url": "https://wordcaps.onkeljaulana.com/tools/subtitle-converter/", "description": "Convert SRT, VTT and ASS, or turn a transcript or plain text into an SRT file. Free, runs in your browser – no upload, no sign-up. Shift timing too.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://wordcaps.onkeljaulana.com/tools/subtitle-converter/og.jpg"}
 </script>
 <!-- /seo-meta -->
-<meta name="description" content="Convert subtitles between SRT, VTT, ASS and plain text for free. Runs 100% in your browser – no upload, no sign-up, no watermark. Shift timing too.">
+<meta name="description" content="Convert SRT, VTT and ASS, or turn a transcript or plain text into an SRT file. Free, runs in your browser – no upload, no sign-up. Shift timing too.">
 <meta name="theme-color" content="#0a0c11">
 <style>
 :root{--bg:#0a0c11;--panel:#11141b;--panel2:#161a23;--line:#ffffff12;--line2:#ffffff1f;--fg:#eef1f6;--mut:#8a93a5;--dim:#5d6577;
@@ -146,6 +146,7 @@ textarea[readonly]#inp{opacity:.85}
 .buy{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.buy p{margin:0;flex:1 1 240px;font-size:14px;color:var(--mut)}.buy p b{color:var(--fg)}.buy a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}.buy a:hover{background:var(--soft,#ffffff0d)}
 .encrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:13px;color:var(--mut)}.encrow[hidden]{display:none}.encrow>span{flex:1 1 170px;min-width:0;overflow-wrap:anywhere}.encrow b{color:var(--fg);font-weight:600}
 .encrow select{font:inherit;font-size:13px;color:var(--fg);background:var(--soft,#ffffff0d);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;max-width:100%;min-width:0}.encrow select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.est{margin:8px 0 0;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;font-size:13px;color:var(--mut)}.est[hidden]{display:none}.est b{color:var(--fg)}.est a{color:var(--fg);font-weight:600}
 .info{display:grid;gap:10px}
 @media(max-width:560px){h1{font-size:14px}.badge span{display:none}.badge{padding:7px}.card{padding:18px}
 .tiles{grid-template-columns:repeat(6,1fr)}.tile{grid-column:span 2}.tile:nth-child(n+4){grid-column:span 3}textarea{min-height:170px}.acts .btn{flex:1 1 auto}}
@@ -242,7 +243,7 @@ small,.tag,.tile span{font-size:12px!important}
 </style>
 <!-- /handy-ergo -->
 <!-- faq-ld:start (generated from tools/tools.json by scripts/build-tools.mjs - do not edit by hand) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert SRT to VTT?","acceptedAnswer":{"@type":"Answer","text":"Drop or paste the .srt file and pick “VTT”. The result appears right away – press Download. Commas in timestamps become dots and the WEBVTT header is added."}},{"@type":"Question","name":"How do I convert VTT to SRT?","acceptedAnswer":{"@type":"Answer","text":"Same steps with “SRT”. Cue settings (position, align) and styling tags are removed, cues are numbered."}},{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion is plain JavaScript in this page. You can even use it offline after it has loaded."}},{"@type":"Question","name":"My subtitles are out of sync – can I fix that?","acceptedAnswer":{"@type":"Answer","text":"Yes. If they are late or early by the same amount everywhere, use “Shift timing”: a positive number delays all subtitles, a negative number shows them earlier (e.g. -1.5 or -0.25)."}},{"@type":"Question","name":"The subtitles drift – fine at the start, wrong at the end. What now?","acceptedAnswer":{"@type":"Answer","text":"That is a speed problem, usually a frame rate mismatch. Open “Fix drift”. If you know the frame rates, pick “Frame rate” (for example subtitles made for 25 fps, video has 23.976 fps). If you don’t, pick “Two lines”: choose one line near the start and one near the end and type when each is really spoken – the tool stretches everything in between."}},{"@type":"Question","name":"Can I convert several files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose or drop several files. They all get the same format and timing settings and are saved as one ZIP – built in your browser, nothing is uploaded."}},{"@type":"Question","name":"My subtitles show question marks or wrong letters. Can this fix it?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Older subtitle files are not saved as UTF-8. The tool notices that, tells you how it read the file (for example “Greek (windows-1253)”) and lets you pick another encoding. What you download is always UTF-8. For a whole folder, use SRT to UTF-8 : it changes only the encoding and shows two lines of every file."}},{"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Input: SRT, VTT, ASS/SSA. Output: SRT, VTT, ASS (1080×1920, ready for CapCut and Aegisub), text only, text with timestamps. Lines that would end before 0:00 after shifting are removed."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert SRT to VTT?","acceptedAnswer":{"@type":"Answer","text":"Drop or paste the .srt file and pick “VTT”. The result appears right away – press Download. Commas in timestamps become dots and the WEBVTT header is added."}},{"@type":"Question","name":"How do I convert VTT to SRT?","acceptedAnswer":{"@type":"Answer","text":"Same steps with “SRT”. Cue settings (position, align) and styling tags are removed, cues are numbered."}},{"@type":"Question","name":"How do I turn a YouTube transcript into an SRT file?","acceptedAnswer":{"@type":"Answer","text":"On YouTube, open the video description, choose “Show transcript”, then select and copy the text. Paste it here and pick “SRT”. Lines like “0:04”, “0:04 Text” and “[00:00:04] Text” are read as start times, and each subtitle ends where the next one begins. YouTube shows full seconds only, so a line can be up to a second early – correct that with “Shift timing”. Please use only transcripts you are allowed to use."}},{"@type":"Question","name":"Can I make an SRT from plain text without times?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste the text or choose a .txt file. The tool splits it at line breaks and sentence ends and gives each subtitle a time based on reading speed (about 15 characters per second). These times are estimated, because the tool does not hear your audio. “Fix drift” with “Two lines” stretches them to fit your video."}},{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion is plain JavaScript in this page. You can even use it offline after it has loaded."}},{"@type":"Question","name":"My subtitles are out of sync – can I fix that?","acceptedAnswer":{"@type":"Answer","text":"Yes. If they are late or early by the same amount everywhere, use “Shift timing”: a positive number delays all subtitles, a negative number shows them earlier (e.g. -1.5 or -0.25)."}},{"@type":"Question","name":"The subtitles drift – fine at the start, wrong at the end. What now?","acceptedAnswer":{"@type":"Answer","text":"That is a speed problem, usually a frame rate mismatch. Open “Fix drift”. If you know the frame rates, pick “Frame rate” (for example subtitles made for 25 fps, video has 23.976 fps). If you don’t, pick “Two lines”: choose one line near the start and one near the end and type when each is really spoken – the tool stretches everything in between."}},{"@type":"Question","name":"Can I convert several files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose or drop several files. They all get the same format and timing settings and are saved as one ZIP – built in your browser, nothing is uploaded."}},{"@type":"Question","name":"My subtitles show question marks or wrong letters. Can this fix it?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Older subtitle files are not saved as UTF-8. The tool notices that, tells you how it read the file (for example “Greek (windows-1253)”) and lets you pick another encoding. What you download is always UTF-8. For a whole folder, use SRT to UTF-8 : it changes only the encoding and shows two lines of every file."}},{"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Input: SRT, VTT, ASS/SSA, transcripts with times, plain text (.txt). Output: SRT, VTT, ASS (1080×1920, ready for CapCut and Aegisub), text only, text with timestamps. Lines that would end before 0:00 after shifting are removed."}}]}</script>
 <!-- faq-ld:end -->
 </head>
 <body>
@@ -260,8 +261,9 @@ small,.tag,.tile span{font-size:12px!important}
     <input type="file" id="file" accept=".srt,.vtt,.ass,.ssa,.txt" multiple>
   </label>
   <div class="encrow" id="encrow" hidden><span id="enctx" role="status"></span><select id="enc" aria-label="Encoding of the file"></select></div>
-  <textarea id="inp" spellcheck="false" aria-label="Subtitles to convert" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here"></textarea>
-  <div id="stats">Supports SRT, WebVTT and ASS/SSA (Aegisub, CapCut export).</div>
+  <textarea id="inp" spellcheck="false" aria-label="Subtitles to convert" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste subtitles, a transcript or plain text here"></textarea>
+  <div id="stats">Reads SRT, WebVTT, ASS/SSA, transcripts with times and plain text.</div>
+  <p class="est" id="est" hidden><b>Times are estimated</b> from reading speed, not from your audio. To fit them to your video, open “Fix drift” and pick “Two lines”. Need the real time of every word? <a href="#wcbox">WordCaps 2</a> listens to the video (English or German).</p>
 </section>
 <section class="card" aria-label="Output">
   <h2>Convert to</h2>
@@ -291,7 +293,7 @@ small,.tag,.tile span{font-size:12px!important}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<section class="card cta" aria-label="WordCaps 2">
+<section class="card cta" id="wcbox" aria-label="WordCaps 2">
   <div>
     <h2>Want word-by-word captions like TikTok and Shorts?</h2>
     <p>A converter only changes the file type. <b>WordCaps 2</b> creates word-by-word captions from your video – offline on Windows, no subscription, no watermark in the paid version. German + English, 9 looks, one video at a time.</p>
@@ -302,12 +304,14 @@ small,.tag,.tile span{font-size:12px!important}
 <div class="info" id="how">
 <details><summary>How do I convert SRT to VTT?</summary><p>Drop or paste the .srt file and pick “VTT”. The result appears right away – press Download. Commas in timestamps become dots and the WEBVTT header is added.</p></details>
 <details><summary>How do I convert VTT to SRT?</summary><p>Same steps with “SRT”. Cue settings (position, align) and styling tags are removed, cues are numbered.</p></details>
+<details><summary>How do I turn a YouTube transcript into an SRT file?</summary><p>On YouTube, open the video description, choose “Show transcript”, then select and copy the text. Paste it here and pick “SRT”. Lines like “0:04”, “0:04 Text” and “[00:00:04] Text” are read as start times, and each subtitle ends where the next one begins. YouTube shows full seconds only, so a line can be up to a second early – correct that with “Shift timing”. Please use only transcripts you are allowed to use.</p></details>
+<details><summary>Can I make an SRT from plain text without times?</summary><p>Yes. Paste the text or choose a .txt file. The tool splits it at line breaks and sentence ends and gives each subtitle a time based on reading speed (about 15 characters per second). These times are estimated, because the tool does not hear your audio. “Fix drift” with “Two lines” stretches them to fit your video.</p></details>
 <details><summary>Is my file uploaded?</summary><p>No. The conversion is plain JavaScript in this page. You can even use it offline after it has loaded.</p></details>
 <details><summary>My subtitles are out of sync – can I fix that?</summary><p>Yes. If they are late or early by the same amount everywhere, use “Shift timing”: a positive number delays all subtitles, a negative number shows them earlier (e.g. -1.5 or -0.25).</p></details>
 <details><summary>The subtitles drift – fine at the start, wrong at the end. What now?</summary><p>That is a speed problem, usually a frame rate mismatch. Open “Fix drift”. If you know the frame rates, pick “Frame rate” (for example subtitles made for 25 fps, video has 23.976 fps). If you don’t, pick “Two lines”: choose one line near the start and one near the end and type when each is really spoken – the tool stretches everything in between.</p></details>
 <details><summary>Can I convert several files at once?</summary><p>Yes. Choose or drop several files. They all get the same format and timing settings and are saved as one ZIP – built in your browser, nothing is uploaded.</p></details>
 <details><summary>My subtitles show question marks or wrong letters. Can this fix it?</summary><p>Often, yes. Older subtitle files are not saved as UTF-8. The tool notices that, tells you how it read the file (for example “Greek (windows-1253)”) and lets you pick another encoding. What you download is always UTF-8. For a whole folder, use <a href="../srt-to-utf-8/">SRT to UTF-8</a>: it changes only the encoding and shows two lines of every file.</p></details>
-<details><summary>Which formats are supported?</summary><p>Input: SRT, VTT, ASS/SSA. Output: SRT, VTT, ASS (1080×1920, ready for CapCut and Aegisub), text only, text with timestamps. Lines that would end before 0:00 after shifting are removed.</p></details>
+<details><summary>Which formats are supported?</summary><p>Input: SRT, VTT, ASS/SSA, transcripts with times, plain text (.txt). Output: SRT, VTT, ASS (1080×1920, ready for CapCut and Aegisub), text only, text with timestamps. Lines that would end before 0:00 after shifting are removed.</p></details>
 </div>
 </main>
 <!-- related-tools:start (generated from tools/tools.json by scripts/build-tools.mjs - do not edit by hand) -->
@@ -374,6 +378,72 @@ function build(cues,fmt){
   return head+cues.map(c=>'Dialogue: 0,'+ms2ass(c.a)+','+ms2ass(c.b)+',Default,,0,0,0,,'+c.text.replace(/\n/g,'\\N')).join('\n')+'\n';
 }
 
+// ===== Transcripts and plain text -> cues =====
+// Reading speed 15 characters per second (about 150 words a minute). Wide scripts (CJK) count double.
+const CPS=15,MAXW=84;
+const WIDE=/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60]/;
+function width(t){let n=0;for(const c of t)n+=WIDE.test(c)?2:1;return n;}
+function readMs(t){return Math.max(1000,Math.round(width(t)/CPS*1000));}
+// A time counts only at the start of a line: "0:04", "0:04 Text", "[00:00:04] Text", "0:04 - 0:08 Text".
+const CLK='(?:\\d{1,3}:[0-5]\\d:[0-5]\\d|\\d{1,3}:[0-5]\\d)(?:[.,]\\d{1,6})?',DASH='\\s*[-\u2013\u2014]\\s*';
+const STB=new RegExp('^[\\[(]('+CLK+')(?:'+DASH+'('+CLK+'))?[\\])]\\s*(?:[-\u2013\u2014:|.](?:\\s+|$))?(.*)$');
+const STL=new RegExp('^('+CLK+')(?!\\d|:\\d|[ap]m\\b)(?:'+DASH+'('+CLK+')(?!\\d|:\\d))?\\s*(?:[-\u2013\u2014:|.](?:\\s+|$))?(.*)$','i');
+// Meeting transcripts: "Paul Volk  0:04" or "Speaker 1 (00:04):" with the words below. The name stays: "Paul Volk: Hello".
+const STN=new RegExp('^(\\p{Lu}[^\\s:]*(?: [^\\s:]+){0,3})\\s+[\\[(]?('+CLK+')[\\])]?:?$','u');
+function stamp(line){line=line.trim();let m=line.match(STB),kind='bracket';if(!m){m=line.match(STL);kind='line';}
+  if(!m){m=line.match(STN);return m?{kind:'name',a:t2ms(m[2]),b:NaN,text:'',name:m[1]}:null;}
+  if(kind==='line'&&!m[3].trim())kind='bare';
+  return {kind,a:t2ms(m[1]),b:m[2]?t2ms(m[2]):NaN,text:m[3].trim()};}
+// YouTube puts a spoken label ("1 minute, 4 seconds", "1 Minute, 4 Sekunden") under the time when the page is copied.
+function label(line){if(!/^(?:\d+ (?:hours?|minutes?|seconds?|Stunden?|Minuten?|Sekunden?)(?:, | and | und |$))+$/i.test(line))return NaN;
+  let v=0;for(const m of line.matchAll(/(\d+) (h|m|st|s)/gi))v+=m[1]*({h:3600,st:3600,m:60,s:1})[m[2].toLowerCase()];return v*1000;}
+// The first time decides the style, so "0:30 is when we start" inside a transcript of another style stays text.
+// lead = lines before the first time (a title, for example); they have no time and are left out.
+function script(src){
+  const lines=src.split('\n').map(l=>l.trim()).filter(Boolean),st=lines.map(stamp),first=st.findIndex(Boolean),n=st.filter(Boolean).length;
+  if(first<0)return null;
+  let kind=st[first].kind;if(kind==='bare'&&st[first+1]&&st[first+1].kind==='line')kind='line';
+  // One single time is not enough if it could be a sentence: "9:00 is when the store opens."
+  if(n<2&&(first>0||kind==='name'||(kind==='line'&&lines.length>1)))return null;
+  if(kind==='name'&&first>0)return null;
+  const raw=[];let cur=null;
+  for(let i=first;i<lines.length;i++){const x=st[i];
+    if(x&&(kind==='line'?(x.kind==='line'||x.kind==='bare')&&!(cur&&x.a<cur.a):x.kind===kind)){cur={a:x.a,b:x.b,t:x.text?[x.text]:[],name:x.name};raw.push(cur);}
+    else if(!(cur.t.length===0&&Math.abs(label(lines[i])-cur.a)<1000))cur.t.push(cur.name&&!cur.t.length?cur.name+': '+lines[i]:lines[i]);}
+  raw.sort((p,q)=>p.a-q.a);
+  const all=[];for(const c of raw){const p=all[all.length-1];if(p&&p.a===c.a){p.t.push(...c.t);if(!isNaN(c.b))p.b=c.b;}else all.push(c);}
+  const cues=[];all.forEach((c,i)=>{const text=c.t.join('\n');if(!text)return;
+    const next=i+1<all.length?all[i+1].a:Infinity;let b=c.b>c.a?c.b:next;if(b===Infinity)b=c.a+Math.max(2000,readMs(text));
+    cues.push({a:c.a,b:Math.min(b,next),text});});
+  return cues.length?{cues,lead:first}:null;}
+// One line of text -> pieces of at most two subtitle lines: sentence ends first, then commas, then spaces.
+function pieces(line){
+  const sent=line.replace(/([.!?\u2026]["\u201d\u2019')]*)\s+(?=["\u201c\u2018'(\u00bf\u00a1]?[\p{Lu}\d])/gu,(m,e,i)=>/\b(?:Mr|Mrs|Ms|Dr|Prof|St|vs|No)$/.test(line.slice(0,i))?m:e+'\n')
+    .replace(/([\u3002\uff01\uff1f])(?=.)/g,'$1\n').split('\n'),out=[];
+  const cut=t=>{const ch=[...t.trim()],cw=ch.map(width);let left=cw.reduce((a,b)=>a+b,0),at=0;
+    while(left>MAXW){const want=left/Math.ceil(left/MAXW);let w=0,best=at,score=Infinity,i=at;
+      for(;i<ch.length&&w+cw[i]<=MAXW;i++){w+=cw[i];if(ch[i+1]!==' '&&!WIDE.test(ch[i]))continue;
+        const sc=Math.abs(w-want)-(/[,;:\u2013\u2014\u3001\uff0c]/.test(ch[i])?20:0);if(sc<score){score=sc;best=i+1;}}
+      if(best===at)best=i;
+      out.push(ch.slice(at,best).join('').trim());for(;at<best;at++)left-=cw[at];while(ch[at]===' '){left--;at++;}}
+    if(at<ch.length)out.push(ch.slice(at).join(''));};
+  sent.forEach(cut);
+  const res=[];for(const p of out){const l=res[res.length-1];if(l&&width(l)+1+width(p)<=42)res[res.length-1]=l+(WIDE.test(l.slice(-1))?'':' ')+p;else res.push(p);}
+  return res;}
+function wrap(t){if(width(t)<=42||!t.includes(' '))return t;let best=-1;for(let i=t.indexOf(' ');i>=0;i=t.indexOf(' ',i+1))if(best<0||Math.abs(i-t.length/2)<Math.abs(best-t.length/2))best=i;
+  return t.slice(0,best)+'\n'+t.slice(best+1);}
+function guess(src){let at=0;const cues=[];
+  for(const l of src.split('\n'))for(const p of pieces(l.replace(/\s+/g,' ').trim())){const b=at+readMs(p);cues.push({a:at,b,text:wrap(p)});at=b;}
+  return cues;}
+// kind: 'subs' (SRT, VTT, ASS), 'script' (text with times), 'text' (no times, only if plain is true: times are estimated)
+function read(src,plain){
+  // Whisper prints "[00:00.000 --> 00:04.000] Text": a transcript with end times, not a subtitle file
+  src=src.replace(/^([ \t]*\[[\d:.,]+)\s*-->\s*([\d:.,]+\])/gm,'$1 - $2');const cues=parse(src);if(cues.length)return {kind:'subs',cues,lead:0};
+  src=src.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  if(!/-->|^\s*WEBVTT|^\s*\[Script Info\]|^Dialogue:/im.test(src)){const s=script(src);if(s)return {kind:'script',...s};
+    if(plain&&/[\p{L}\p{N}]/u.test(src))return {kind:'text',cues:guess(src),lead:0};}
+  return {kind:'',cues:[],lead:0};}
+
 // ===== Timing: shift, frame rate, two-point sync =====
 // A time typed by a person: "62.5", "1:02.5", "00:01:02,500" -> ms (NaN if it is not a time)
 function ptime(s){s=String(s==null?'':s).trim().replace(',', '.');if(!/^-?\d[\d:.]*$/.test(s))return NaN;
@@ -385,15 +455,16 @@ function plan(o){if(typeof o!=='object'||o===null)o={shift:o};let k=1,d=0,err=''
   else if(o.mode==='pts'){const a1=o.a1,b1=o.b1,a2=o.a2,b2=o.b2;
     if(![a1,b1,a2,b2].every(x=>typeof x==='number'&&isFinite(x)))err='time';
     else if(a1===a2)err='same';
-    else{const kk=(b2-b1)/(a2-a1);if(!(kk>0))err='order';else if(kk<0.5||kk>2)err='range';else{k=kk;d=b1-kk*a1;}}}
+    else{const kk=(b2-b1)/(a2-a1);if(!(kk>0))err='order';else if(kk<(o.loose?0.02:0.5)||kk>(o.loose?50:2))err='range';else{k=kk;d=b1-kk*a1;}}}
   const s=+o.shift;if(isFinite(s))d+=Math.round(s*1000);
   return {k,d,err};}
 // Cues that would end at or before 0:00 are removed (cut), a start before 0:00 is clamped to 0.
 function retime(cues,o){const {k,d,err}=plan(o);const out=[];let cut=0;
   for(const c of cues){const a=Math.round(c.a*k+d),b=Math.round(c.b*k+d);if(b<=0){cut++;continue;}out.push({a:Math.max(0,a),b,text:c.text});}
   return {cues:out,cut,k,d,err};}
-function convert(src,fmt,o){const r=retime(parse(src),o),c=r.cues;
-  return {n:c.length,out:c.length?build(c,fmt):'',cut:r.cut,k:r.k,err:r.err,end:c.length?c[c.length-1].b:0};}
+// o.text: also accept plain text without times
+function convert(src,fmt,o){const q=read(src,!!(o&&o.text)),r=retime(q.cues,q.kind==='text'?Object.assign({},o,{loose:true}):o),c=r.cues;
+  return {kind:q.kind,lead:q.lead,n:c.length,out:c.length?build(c,fmt):'',cut:r.cut,k:r.k,err:r.err,end:c.length?c[c.length-1].b:0};}
 
 // ===== Batch: several files -> one ZIP (stored, no compression, no library) =====
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let i=0;i<8;i++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
@@ -422,12 +493,13 @@ const FM=[['srt','SRT','SubRip','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M
  ['txt','TXT','text only','<path d="M5 6h14M5 11h14M5 16h9"/>'],
  ['txtt','TXT','with times','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
 const FPS=[['23.976',24000/1001],['24',24],['25',25],['29.97',30000/1001],['30',30],['50',50],['59.94',60000/1001],['60',60]];
+const HELP='Reads SRT, WebVTT, ASS/SSA, transcripts with times and plain text.';
 const DROP='Drop files here or click to choose';
 const sv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-let fmt='vtt',name='subtitles',tmr=0,files=[],mode='off',sig='',last=[];
-try{const s=localStorage.getItem('subconv1');if(s&&FM.some(f=>f[0]===s))fmt=s}catch(e){}
+let fmt='vtt',name='subtitles',tmr=0,files=[],mode='off',sig='',last=[],picked=false;
+try{const s=localStorage.getItem('subconv1');if(s&&FM.some(f=>f[0]===s)){fmt=s;picked=true}}catch(e){}
 FM.forEach(([k,l,sub,ic])=>{const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.f=k;b.setAttribute('role','radio');
-  b.innerHTML=sv(ic)+'<span>'+l+'<small>'+sub+'</small></span>';b.onclick=()=>{fmt=k;try{localStorage.setItem('subconv1',k)}catch(e){}run()};$('fmts').appendChild(b)});
+  b.innerHTML=sv(ic)+'<span>'+l+'<small>'+sub+'</small></span>';b.onclick=()=>{fmt=k;picked=true;try{localStorage.setItem('subconv1',k)}catch(e){}run()};$('fmts').appendChild(b)});
 [['ff','25'],['ft','23.976']].forEach(([id,def])=>FPS.forEach(([l])=>{const o=document.createElement('option');o.value=l;o.textContent=l+' fps';o.selected=l===def;$(id).appendChild(o)}));
 const fpsv=id=>(FPS.find(f=>f[0]===$(id).value)||[0,0])[1];
 function detect(s){s=s.replace(/^\uFEFF/,'').trimStart();if(!s)return '';if(/^\[Script Info\]/i.test(s)||/^Dialogue:/m.test(s))return 'ASS';if(/^WEBVTT/.test(s))return 'VTT';if(/\d,\d{3}\s*-->/.test(s))return 'SRT';if(/-->/.test(s))return 'VTT';return '?'}
@@ -439,29 +511,32 @@ function fill(cues){const s=cues.length+'|'+(cues[0]?cues[0].a:'')+'|'+(cues.len
   ['pa','pb'].forEach((id,j)=>{const el=$(id);el.textContent='';cues.forEach((c,i)=>{const o=document.createElement('option');o.value=i;const tx=c.text.replace(/\n/g,' ');
     o.textContent='#'+(i+1)+' · '+ms2(c.a,'.').slice(0,8)+' · '+(tx.length>26?tx.slice(0,25)+'…':tx);el.appendChild(o)});el.value=j?Math.max(0,cues.length-1):0});
   $('ta').value=$('tb').value='';ph()}
-function opts(cues){const o={shift:$('shift').value,mode};
+function opts(cues){const o={shift:$('shift').value,mode,text:files.length<2};
   if(mode==='fps'){o.from=fpsv('ff');o.to=fpsv('ft')}
   if(mode==='pts'&&cues.length){const c1=cues[+$('pa').value]||cues[0],c2=cues[+$('pb').value]||cues[cues.length-1];
     o.a1=c1.a;o.a2=c2.a;o.b1=$('ta').value.trim()?ptime($('ta').value):c1.a;o.b2=$('tb').value.trim()?ptime($('tb').value):c2.a}
   return o}
 const ERR={fps:'Pick both frame rates.',time:'Type the new time like 1:02.5 or 00:01:02,500.',same:'Pick two different lines – ideally one near the start and one near the end.',
   order:'These two times do not fit: the later line must stay after the earlier one.',range:'These two times would make the subtitles more than twice as fast or slow – please check them.'};
+const KIND={script:'transcript',text:'plain text'};
 function run(){
+  const src=$('inp').value,q=read(src,files.length<2),d=KIND[q.kind]||detect(src),tg=$('detected');
+  if(!picked)fmt=KIND[q.kind]?'srt':'vtt';
+  $('est').hidden=q.kind!=='text'||fmt==='txt';
   [...$('fmts').children].forEach(b=>{const on=b.dataset.f===fmt;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   [...$('modes').children].forEach(b=>{const on=b.dataset.m===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('pfps').hidden=mode!=='fps';$('ppts').hidden=mode!=='pts';
   const ext=fmt.startsWith('txt')?'txt':fmt,many=files.length>1;$('dlt').textContent=many?'Download '+files.length+' files (.zip)':'Download .'+ext;
   $('inp').readOnly=many;
-  const src=$('inp').value,d=detect(src),tg=$('detected');
-  if(!d){last=[];fill(last);tg.textContent='no file yet';tg.className='tag';$('out').value='';$('stats').textContent='Supports SRT, WebVTT and ASS/SSA (Aegisub, CapCut export).';msg('');$('dl').disabled=$('cp').disabled=true;return}
-  last=parse(src);fill(last);const r=convert(src,fmt,opts(last)),sh=+$('shift').value;$('out').value=r.out;$('dl').disabled=$('cp').disabled=!r.n;
+  if(!d){last=[];fill(last);tg.textContent='no file yet';tg.className='tag';$('out').value='';$('stats').textContent=HELP;msg('');$('dl').disabled=$('cp').disabled=true;return}
+  last=q.cues;fill(last);const r=convert(src,fmt,opts(last)),sh=+$('shift').value;$('out').value=r.out;$('dl').disabled=$('cp').disabled=!r.n;
   if(r.n){tg.textContent=(d==='?'?'subtitles':d)+' detected';tg.className='tag ok';
-    $('stats').innerHTML='<b>'+r.n+'</b> subtitle'+(r.n>1?'s':'')+' · <b>'+hms(r.end)+'</b> long'+(sh?' · shifted '+(sh>0?'+':'')+sh+' s':'')
+    $('stats').innerHTML='<b>'+r.n+'</b> subtitle'+(r.n>1?'s':'')+' · <b>'+hms(r.end)+'</b> long'+(q.kind==='text'&&fmt!=='txt'?' · estimated times':'')+(q.lead?' · '+q.lead+' line'+(q.lead>1?'s':'')+' before the first time left out':'')+(sh?' · shifted '+(sh>0?'+':'')+sh+' s':'')
       +(r.k!==1?' · stretched ×'+r.k.toFixed(4):'')+(r.cut?' · '+r.cut+' before 0:00 removed':'')+(many?' · preview: file 1 of '+files.length:'');
     if(r.err)msg(ERR[r.err],'bad');
     else{const f=FM.find(x=>x[0]===fmt);msg((many?files.length+' files ready – preview shows the first one. ':'')+r.n+' subtitle'+(r.n>1?'s':'')+' converted to '+f[1]+(fmt==='txtt'?' with timestamps':'')+'.','ok')}}
   else if(last.length){tg.textContent=(d==='?'?'subtitles':d)+' detected';tg.className='tag ok';$('stats').textContent='';msg('With this timing every subtitle would start before 0:00 – use a smaller shift.','bad')}
-  else{tg.textContent='not recognised';tg.className='tag bad';$('stats').textContent='';msg('No subtitles found – is this SRT, VTT or ASS?','bad')}
+  else{tg.textContent='not recognised';tg.className='tag bad';$('stats').textContent='';msg(many?'No subtitles or times found in the first file. Plain text works one file at a time.':'No subtitles found – is this SRT, VTT, ASS or a transcript?','bad')}
 }
 function later(){clearTimeout(tmr);tmr=setTimeout(run,150)}
 function readFiles(list){const fs=[...(list||[])];if(!fs.length)return;
@@ -500,7 +575,7 @@ $('clr').onclick=()=>{$('inp').value='';$('shift').value=0;$('file').value='';fi
 if(location.hash==='#demo'){$('inp').value='1\n00:00:01,000 --> 00:00:03,200\nOkay, so this is the bar everyone\nis talking about.\n\n2\n00:00:03,400 --> 00:00:05,900\n20 grams of protein, 190 calories.\n\n3\n00:00:06,100 --> 00:00:08,800\nLet’s see if it actually tastes good.\n\n4\n00:00:09,000 --> 00:00:12,400\nHonestly? Better than I expected.\n';name='bar_review';$('fname').textContent='bar_review.srt'}
 run();
 }
-if(typeof module!=='undefined')module.exports={parse,build,convert,ptime,plan,retime,crc32,zip,batch,ms2,ms2ass};
+if(typeof module!=='undefined')module.exports={parse,read,build,convert,ptime,plan,retime,crc32,zip,batch,ms2,ms2ass};
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c310764ce891411fbe074a6826875ccf"}'></script>
 </body>
